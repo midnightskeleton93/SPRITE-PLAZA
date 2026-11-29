@@ -72,6 +72,7 @@
   .sidebar-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; }
   .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: background 0.2s; cursor: pointer; }
   .menu-item:hover { background: var(--card-hover); }
+  .menu-img { width: 24px; height: 24px; object-fit: contain; }
   .theme-options { display: flex; flex-direction: column; gap: 8px; }
   .theme-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
   .theme-btn.active { border-color: var(--purple); background: rgba(139, 92, 246, 0.1); }
@@ -91,7 +92,7 @@
   .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
   .menu-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer; position: relative; transition: background 0.2s; }
   .menu-card .icon-bg { background: rgba(139, 92, 246, 0.15); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--purple); }
-  .menu-card .icon-bg svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .menu-card .icon-bg img { width: 24px; height: 24px; object-fit: contain; }
   .menu-card h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 800; }
   .menu-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.2; margin-bottom: 12px; }
   .menu-card .arrow-circle { position: absolute; bottom: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); display: flex; align-items: center; justify-content: center; color: var(--purple); }
@@ -127,6 +128,16 @@
   .progress-text { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
   .progress-track { background: var(--bg); height: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
   .progress-fill { background: var(--purple); height: 100%; width: 0%; transition: width 0.3s ease; border-radius: 10px; }
+
+  /* EXPORT SECTION (FIXED) */
+  .export-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 24px; }
+  .export-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .export-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .export-group { flex: 1; min-width: 140px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .export-group label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .export-group select { width: 100%; background: var(--card-bg); color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 8px; outline: none; font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; }
+  .export-btn { width: 100%; background: var(--purple); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .export-btn:hover { filter: brightness(1.1); }
 
   /* SPRITE CARDS (NEW ROW LAYOUT) */
   .sprite-row { display: flex; align-items: center; gap: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
@@ -218,12 +229,24 @@
   <div class="sidebar-content">
     <div class="sidebar-section">
       <div class="sidebar-title">Sections</div>
-      <div class="menu-item" onclick="switchTab('home'); toggleSidebar()">🏠 Home</div>
-      <div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()">🖼️ Sprite Plaza</div>
-      <div class="menu-item" onclick="switchTab('treasure-hunt'); toggleSidebar()">💰 Treasure Hunt</div>
-      <div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()">🔄 Trading Plaza</div>
-      <div class="menu-item" onclick="switchTab('channels'); toggleSidebar()">🌐 Channels</div>
-      <div class="menu-item" onclick="switchTab('profile'); toggleSidebar()">👤 Profile</div>
+      <div class="menu-item" onclick="switchTab('home'); toggleSidebar()">
+        <img src="Images/menu_home.webp" class="menu-img" onerror="this.outerHTML='🏠'"> Home
+      </div>
+      <div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()">
+        <img src="Images/menu_sprites.webp" class="menu-img" onerror="this.outerHTML='🖼️'"> Sprite Plaza
+      </div>
+      <div class="menu-item" onclick="switchTab('treasure-hunt'); toggleSidebar()">
+        <img src="Images/menu_treasure.webp" class="menu-img" onerror="this.outerHTML='💰'"> Treasure Hunt
+      </div>
+      <div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()">
+        <img src="Images/menu_trading.webp" class="menu-img" onerror="this.outerHTML='🔄'"> Trading Plaza
+      </div>
+      <div class="menu-item" onclick="switchTab('channels'); toggleSidebar()">
+        <img src="Images/menu_channels.webp" class="menu-img" onerror="this.outerHTML='🌐'"> Channels
+      </div>
+      <div class="menu-item" onclick="switchTab('profile'); toggleSidebar()">
+        <img src="Images/menu_profile.webp" class="menu-img" onerror="this.outerHTML='👤'"> Profile
+      </div>
     </div>
     <div class="sidebar-section" style="margin-top:auto;">
       <div class="sidebar-title">Themes</div>
@@ -256,22 +279,22 @@
     </div>
     <div class="menu-grid">
       <div class="menu-card" onclick="switchTab('sprite-plaza')">
-        <div class="icon-bg"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
+        <div class="icon-bg"><img src="Images/home_sprite_icon.webp" onerror="this.outerHTML='🖼️'"></div>
         <h3>Sprite Plaza</h3><p>Browse and collect<br>Fortnite sprites!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
       <div class="menu-card" onclick="switchTab('treasure-hunt')">
-        <div class="icon-bg"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
+        <div class="icon-bg"><img src="Images/home_treasure_icon.webp" onerror="this.outerHTML='💰'"></div>
         <h3>Treasure Hunt</h3><p>Track weekly<br>golden treasures!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
       <div class="menu-card" onclick="switchTab('trading-plaza')">
-        <div class="icon-bg"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></div>
+        <div class="icon-bg"><img src="Images/home_trading_icon.webp" onerror="this.outerHTML='🔄'"></div>
         <h3>Trading Plaza</h3><p>Trade sprites with<br>other players!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
       <div class="menu-card" onclick="switchTab('channels')">
-        <div class="icon-bg"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+        <div class="icon-bg"><img src="Images/home_channels_icon.webp" onerror="this.outerHTML='🌐'"></div>
         <h3>Channels</h3><p>Join our Discord,<br>Telegram, and Bale!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
@@ -340,7 +363,7 @@
   <!-- TREASURE HUNT -->
   <section class="section" id="treasure-hunt">
     <div class="treasure-header">
-      <h1>GREATEST ADVENTURE<br>OF ALL TIME</h1>
+      <h1>GREATEST<br>ADVENTURE<br>OF ALL TIME</h1>
       <p>Open chests in Battle Royale for a chance to find gold treasure. New treasure arrives every week until the End of Chapter Event.</p>
       <div class="treasure-timer">⏱️ Treasure Hours In 5d 22h</div>
     </div>
@@ -473,7 +496,7 @@ function setTheme(theme, btn) { document.documentElement.setAttribute('data-them
 function switchTab(tabId) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.getElementById(tabId).classList.add('active'); const navBtn = document.querySelector(`.nav-item[data-target="${tabId}"]`); if (navBtn) navBtn.classList.add('active'); window.scrollTo(0, 0); }
 
 /* ================= STATE ================= */
-const STORAGE_KEY = "fortnitePlaza.vFinal11";
+const STORAGE_KEY = "fortnitePlaza.vFinal12";
 let store = { ticks: {}, activeSeason: "c7s4", filter: "all" };
 
 function loadStore() {
@@ -551,19 +574,19 @@ const SPRITE_DATA = {
     { id: "jonesy", name: "Jonesy", rarity: "Rare", desc: "Recovers health or shield a short while after you take damage.", image: "Images/s4_jonesy_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
     { id: "adventure", name: "Adventure", rarity: "Rare", desc: "Upgrade a random item in your inventory at each level.", image: "Images/s4_adventure_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
     { id: "bush", name: "Bush", rarity: "Rare", desc: "Spawns a Bush on you after a delay. At max level, gain a Bush on elimination.", image: "Images/s4_bush_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
-    { id: "8bit", name: "8-Bit", rarity: "Rare", desc: "Find an 8-Bit Shotgun in your first Chest and gain a score multiplier for it.", image: "Images/s4_8bit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "stormscout", name: "Storm Scout", rarity: "Rare", desc: "Applies Overdrive after taking enough Storm damage. Reveals future Storm Circles at max level.", image: "Images/s4_stormscout_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
+    { id: "8bit", name: "8-Bit", rarity: "Rare", desc: "Find an 8-Bit Shotgun in your first Chest and gain a score multiplier for it.", image: "Images/s4_8bit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "stormscout", name: "Storm Scout", rarity: "Rare", desc: "Applies Overdrive after taking enough Storm damage. Reveals future Storm Circles at max level.", image: "Images/s4_stormscout_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
     { id: "megaman", name: "Mega Man", rarity: "Rare", desc: "Slide with reduced friction, going farther at each level.", image: "Images/s4_megaman_basic.webp", variants: [{ key: "normal", name: "Base" }] },
-    { id: "overshield", name: "Overshield", rarity: "Epic", desc: "Grants Overshield, with the amount increasing as the Sprite levels up.", image: "Images/s4_overshield_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "onigiri", name: "Onigiri", rarity: "Rare", desc: "Applies Overdrive after eating or drinking a consumable.", image: "Images/s4_onigiri_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "sonic", name: "Sonic", rarity: "Epic", desc: "Gotta Go Fast! Sprint faster with every level.", image: "Images/s4_sonic_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "tails", name: "Tails", rarity: "Epic", desc: "Hover in the air with the help of Tails, faster at each level.", image: "Images/s4_tails_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "shadow", name: "Shadow", rarity: "Epic", desc: "Automatically reloads your unequipped weapons over time.", image: "Images/s4_shadow_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "jackrabbit", name: "Jackrabbit", rarity: "Legendary", desc: "Perform another jump while mid-air.", image: "Images/s4_jackrabbit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "xray", name: "X-Ray", rarity: "Legendary", desc: "Periodically marks enemies around you.", image: "Images/s4_xray_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "killswitch", name: "Killswitch", rarity: "Legendary", desc: "Aim while jumping or falling to enter Hangtime with improved accuracy.", image: "Images/s4_killswitch_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "crown", name: "Crown", rarity: "Mythic", desc: "Only levels up by winning matches. New variants unlock once it is mastered.", image: "Images/s4_crown_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "gold", name: "Gold" }] },
-    { id: "klombo", name: "Klombo", rarity: "Mythic", desc: "Grants a random item at each level, but only levels up when you eat or drink.", image: "Images/s4_klombo_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }, { key: "gold", name: "Gold" }] }
+    { id: "overshield", name: "Overshield", rarity: "Epic", desc: "Grants Overshield, with the amount increasing as the Sprite levels up.", image: "Images/s4_overshield_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "onigiri", name: "Onigiri", rarity: "Rare", desc: "Applies Overdrive after eating or drinking a consumable.", image: "Images/s4_onigiri_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "sonic", name: "Sonic", rarity: "Epic", desc: "Gotta Go Fast! Sprint faster with every level.", image: "Images/s4_sonic_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "tails", name: "Tails", rarity: "Epic", desc: "Hover in the air with the help of Tails, faster at each level.", image: "Images/s4_tails_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "shadow", name: "Shadow", rarity: "Epic", desc: "Automatically reloads your unequipped weapons over time.", image: "Images/s4_shadow_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "jackrabbit", name: "Jackrabbit", rarity: "Legendary", desc: "Perform another jump while mid-air.", image: "Images/s4_jackrabbit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "xray", name: "X-Ray", rarity: "Legendary", desc: "Periodically marks enemies around you.", image: "Images/s4_xray_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "killswitch", name: "Killswitch", rarity: "Legendary", desc: "Aim while jumping or falling to enter Hangtime with improved accuracy.", image: "Images/s4_killswitch_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "crown", name: "Crown", rarity: "Mythic", desc: "Only levels up by winning matches. New variants unlock once it is mastered.", image: "Images/s4_crown_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+    { id: "klombo", name: "Klombo", rarity: "Mythic", desc: "Grants a random item at each level, but only levels up when you eat or drink.", image: "Images/s4_klombo_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] }
   ],
   c7s3: [
     { id: "johnwick", name: "John Wick", rarity: "Mythic", desc: "Knocking a player briefly reveals other enemies nearby.", image: "Images/s3_johnwick_basic.webp", variants: [{ key: "normal", name: "Base" }] },
