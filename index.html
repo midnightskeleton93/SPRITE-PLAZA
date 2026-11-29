@@ -96,6 +96,13 @@
   .menu-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.2; margin-bottom: 12px; }
   .menu-card .arrow-circle { position: absolute; bottom: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); display: flex; align-items: center; justify-content: center; color: var(--purple); }
 
+  /* CHANNELS TAB */
+  .channel-card { display: flex; align-items: center; gap: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 12px; text-decoration: none; color: var(--text); transition: all 0.2s; }
+  .channel-card:hover { border-color: var(--purple); background: var(--card-hover); transform: translateY(-2px); }
+  .channel-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .channel-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .channel-info p { font-size: 0.8rem; color: var(--text-muted); }
+
   /* SPRITE PLAZA TRACKER */
   .season-tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
   .season-tab { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 18px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -153,7 +160,6 @@
   .v-btn::after { content: attr(data-label); position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; font-size: 0.65rem; padding: 4px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 10; text-transform: capitalize; font-weight: 600; border: 1px solid var(--border); }
   .v-btn:hover::after { opacity: 1; }
   
-  /* State Colors */
   .v-btn[data-state="owned"] { border-color: var(--owned); box-shadow: 0 0 8px rgba(34, 197, 94, 0.4); }
   .v-btn[data-state="owned"] img { opacity: 1; }
   .v-btn[data-state="mastered"] { border-color: var(--mastered); box-shadow: 0 0 8px rgba(234, 179, 8, 0.4); }
@@ -162,8 +168,6 @@
   .v-btn[data-state="lost"] img { opacity: 1; }
   .v-btn[data-state="missing"] { opacity: 0.4; filter: grayscale(100%); }
   .v-btn[data-state="missing"]:hover { filter: grayscale(0%); opacity: 1; }
-  .v-btn[data-state="unavailable"] { border-color: #333; background: #222; opacity: 0.3; cursor: not-allowed; }
-  .v-btn[data-state="unavailable"]::before { content: '🚫'; font-size: 12px; position: absolute; }
 
   /* BOTTOM NAV & PROFILE */
   .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; justify-content: space-between; padding: 12px 24px 24px 24px; border-top: 1px solid var(--border); z-index: 100; }
@@ -184,7 +188,6 @@
 </head>
 <body>
 
-<!-- LOGIN GATE -->
 <div id="login-gate">
   <img src="Images/logo.webp" class="gate-logo" onerror="this.style.display='none'">
   <div class="gate-title">Fortnite<br><span>Plaza</span></div>
@@ -195,7 +198,6 @@
   <img src="Images/epic_button.webp" class="epic-btn-img" onclick="loginWithEpic()" onerror="this.outerHTML='<button class=\'gate-btn\' style=\'background:#0074e4\' onclick=\'loginWithEpic()\'>Login with Epic Games</button>'">
 </div>
 
-<!-- SIDEBAR MENU -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">
@@ -208,6 +210,7 @@
       <div class="menu-item" onclick="switchTab('home'); toggleSidebar()">🏠 Home</div>
       <div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()">🖼️ Sprite Plaza</div>
       <div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()">🔄 Trading Plaza</div>
+      <div class="menu-item" onclick="switchTab('channels'); toggleSidebar()">🌐 Channels</div>
       <div class="menu-item" onclick="switchTab('profile'); toggleSidebar()">👤 Profile</div>
     </div>
     <div class="sidebar-section" style="margin-top:auto;">
@@ -250,11 +253,23 @@
         <h3>Trading Plaza</h3><p>Trade sprites with<br>other players!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
+      <div class="menu-card" onclick="switchTab('channels')">
+        <div class="icon-bg"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+        <h3>Channels</h3><p>Join our Discord,<br>Telegram, and Bale!</p>
+        <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
       <div class="menu-card" onclick="switchTab('profile')">
         <div class="icon-bg"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
         <h3>Profile</h3><p>Show off your<br>collection!</p>
         <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
+    </div>
+    <div class="section-header"><h2>Featured Sprites</h2><span class="view-all" onclick="switchTab('sprite-plaza')">View All →</span></div>
+    <div class="featured-row">
+      <div class="featured-item"><img src="Images/s3_peekypeely_basic.webp" onerror="this.src='https://spritecatch.com/images/sprites/peeky-peely.webp'"></div>
+      <div class="featured-item"><img src="Images/s3_boss_basic.webp" onerror="this.src='https://spritecatch.com/images/sprites/boss.webp'"></div>
+      <div class="featured-item"><img src="Images/s3_grim_basic.webp" onerror="this.src='https://spritecatch.com/images/sprites/grim.webp'"></div>
+      <div class="featured-item"><img src="Images/s3_aura_basic.webp" onerror="this.src='https://spritecatch.com/images/sprites/aura.webp'"></div>
     </div>
   </section>
 
@@ -286,7 +301,6 @@
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-    <!-- Export Panel -->
     <div class="export-panel">
       <div class="export-title">📥 Export Collection</div>
       <div class="export-row">
@@ -318,6 +332,32 @@
     <div id="spriteSections"></div>
   </section>
 
+  <!-- CHANNELS -->
+  <section class="section" id="channels">
+    <div class="section-header"><h2>Join Our Community</h2></div>
+    <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="channel-card">
+      <div class="channel-icon" style="background:#5865F2; color:#fff;">🎮</div>
+      <div class="channel-info">
+        <h3>Discord</h3>
+        <p>Join our official server for events and trading.</p>
+      </div>
+    </a>
+    <a href="https://t.me/YOUR_CHANNEL" target="_blank" class="channel-card">
+      <div class="channel-icon" style="background:#0088cc; color:#fff;">✈️</div>
+      <div class="channel-info">
+        <h3>Telegram</h3>
+        <p>Get the latest Fortnite Plaza news and updates.</p>
+      </div>
+    </a>
+    <a href="https://ble.ir/YOUR_CHANNEL" target="_blank" class="channel-card">
+      <div class="channel-icon" style="background:#00A693; color:#fff;">🇮🇷</div>
+      <div class="channel-info">
+        <h3>Bale</h3>
+        <p>Iranian community channel for Persian speakers.</p>
+      </div>
+    </a>
+  </section>
+
   <!-- TRADING -->
   <section class="section" id="trading-plaza">
     <div class="coming-soon"><h2 style="color:var(--purple); margin-bottom:8px;">🚧 Coming Soon</h2><p>The Trading Plaza is currently under construction.</p></div>
@@ -346,6 +386,7 @@
 <nav class="bottom-nav">
   <button class="nav-item active" data-target="home" onclick="switchTab('home')"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</button>
   <button class="nav-item" data-target="sprite-plaza" onclick="switchTab('sprite-plaza')"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>Sprite Plaza</button>
+  <button class="nav-item" data-target="channels" onclick="switchTab('channels')"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Channels</button>
   <button class="nav-item" data-target="profile" onclick="switchTab('profile')"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Profile</button>
   <button class="nav-item" data-target="trading-plaza" onclick="switchTab('trading-plaza')"><svg viewBox="0 0 24 24"><path d="M19 7l-4-4-4 4h3v6H4v2h10v6h3v-6h3v-2h-3V7z"/></svg>Trading</button>
 </nav>
@@ -354,6 +395,8 @@
 /* ================= AUTH & THEME ================= */
 const EPIC_CLIENT_ID = "YOUR_CLIENT_ID_HERE";
 const EPIC_REDIRECT = "https://YOUR-SITE.netlify.app";
+const SITE_NAME = "Fortnite Plaza";
+const SITE_URL = "your-site-url.com"; // Change this to your actual URL
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedUser = localStorage.getItem("fortnitePlazaUser");
@@ -402,7 +445,7 @@ function setTheme(theme, btn) { document.documentElement.setAttribute('data-them
 function switchTab(tabId) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.getElementById(tabId).classList.add('active'); const navBtn = document.querySelector(`.nav-item[data-target="${tabId}"]`); if (navBtn) navBtn.classList.add('active'); window.scrollTo(0, 0); }
 
 /* ================= STATE ================= */
-const STORAGE_KEY = "fortnitePlaza.vFinal8";
+const STORAGE_KEY = "fortnitePlaza.vFinal9";
 let store = { ticks: {}, activeSeason: "c7s4", filter: "all" };
 
 function loadStore() {
@@ -455,8 +498,27 @@ function renderSeasonTabs() {
   });
 }
 
-/* ================= DATA (UPDATED TO MATCH YOUR SCREENSHOT) ================= */
+/* ================= DATA (FULL 69 SPRITES) ================= */
 const SPRITE_DATA = {
+  mini: [
+    { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", image: "Images/th_halfpeeld_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_halfpeeld_basic.webp" }, { key: "gold", name: "Gold", img: "Images/th_halfpeeld_gold.webp" }] },
+    { id: "repete", name: "Re-Pete", rarity: "Rare", image: "Images/th_repete_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_repete_basic.webp" }] },
+    { id: "barryofish", name: "Barry O'Fish", rarity: "Rare", image: "Images/th_barryofish_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_barryofish_basic.webp" }] },
+    { id: "wayfinder", name: "Wayfinder", rarity: "Rare", image: "Images/th_wayfinder_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_wayfinder_basic.webp" }] },
+    { id: "chester", name: "Chester", rarity: "Epic", image: "Images/th_chester_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_chester_basic.webp" }] },
+    { id: "kelper", name: "Kelper", rarity: "Epic", image: "Images/th_kelper_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_kelper_basic.webp" }] },
+    { id: "exmarks", name: "Exmarks", rarity: "Epic", image: "Images/th_exmarks_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_exmarks_basic.webp" }] },
+    { id: "lilsquibbly", name: "Lil' Squibbly", rarity: "Epic", image: "Images/th_lilsquibbly_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_lilsquibbly_basic.webp" }] },
+    { id: "squiplash", name: "Squiplash", rarity: "Epic", image: "Images/th_squiplash_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_squiplash_basic.webp" }] },
+    { id: "lilflacko", name: "Lil' Flacko", rarity: "Legendary", image: "Images/th_lilflacko_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_lilflacko_basic.webp" }] },
+    { id: "liluzi", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", image: "Images/th_liluzi_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_liluzi_basic.webp" }] },
+    { id: "siroscar", name: "Sir Oscar the Second", rarity: "Legendary", image: "Images/th_siroscar_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_siroscar_basic.webp" }] },
+    { id: "transpondersnail", name: "Transponder Snail", rarity: "Legendary", image: "Images/th_transpondersnail_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_transpondersnail_basic.webp" }] },
+    { id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", image: "Images/th_plundarrgh_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_plundarrgh_basic.webp" }] },
+    { id: "minimiku", name: "Mini Miku", rarity: "Mythic", image: "Images/th_minimiku_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_minimiku_basic.webp" }] },
+    { id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", image: "Images/th_sweetdreams_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_sweetdreams_basic.webp" }] },
+    { id: "zee", name: "Zee", rarity: "Mythic", image: "Images/th_zee_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_zee_basic.webp" }] }
+  ],
   c7s4: [
     { id: "bush", name: "Bush", rarity: "Rare", image: "Images/s4_bush_basic.webp", variants: [{ key: "normal", name: "Normal", img: "Images/s4_bush_basic.webp" }, { key: "gold", name: "Gold", img: "Images/s4_bush_gold.webp" }, { key: "cheatmaster", name: "Cheat Master", img: "Images/s4_bush_cheatmaster.webp" }, { key: "loothacker", name: "Loot Hacker", img: "Images/s4_bush_loothacker.webp" }] },
     { id: "adventure", name: "Adventure", rarity: "Rare", image: "Images/s4_adventure_basic.webp", variants: [{ key: "normal", name: "Normal", img: "Images/s4_adventure_basic.webp" }, { key: "gold", name: "Gold", img: "Images/s4_adventure_gold.webp" }, { key: "cheatmaster", name: "Cheat Master", img: "Images/s4_adventure_cheatmaster.webp" }, { key: "loothacker", name: "Loot Hacker", img: "Images/s4_adventure_loothacker.webp" }] },
@@ -505,21 +567,17 @@ function renderSpritePlaza() {
     sprites = SPRITE_DATA[store.activeSeason] || [];
   }
 
-  // Groups: Mastered, Earned, Lost, Missing
   const groups = { mastered: [], owned: [], lost: [], missing: [] };
   
   sprites.forEach(s => {
     if (q && !s.name.toLowerCase().includes(q)) return;
-
     let hasMatch = false;
     s.variants.forEach(v => {
       const st = getVariantState(s.id, v.key);
       if (store.filter === "all" || st === store.filter) hasMatch = true;
     });
-    
     if (!hasMatch) return;
 
-    // Classify by highest state
     const states = s.variants.map(v => getVariantState(s.id, v.key));
     if (states.includes("mastered")) groups.mastered.push(s);
     else if (states.includes("owned")) groups.owned.push(s);
@@ -621,7 +679,7 @@ function renderProfile() {
   document.getElementById("pTotal").textContent = total;
 }
 
-/* ================= EXPORT TEXT (MATCHING SCREENSHOT) ================= */
+/* ================= EXPORT TEXT ================= */
 function exportText() {
   let seasonToExport = document.getElementById("exportTextSeason").value;
   if (seasonToExport === "current") seasonToExport = store.activeSeason;
@@ -646,7 +704,7 @@ function exportText() {
     });
     out += row + "\n";
   });
-  out += `\n${spritesToExport.filter(s => s.variants.some(v => getVariantState(s.id, v.key) !== 'missing')).length}/${spritesToExport.length} collected · track yours at spritelocker.com`;
+  out += `\n${spritesToExport.filter(s => s.variants.some(v => getVariantState(s.id, v.key) !== 'missing')).length}/${spritesToExport.length} collected · track yours at ${SITE_URL}`;
 
   navigator.clipboard.writeText(out).then(() => {
     alert("Table text copied to clipboard!\n\n" + out.substring(0, 150) + "...");
@@ -655,7 +713,7 @@ function exportText() {
   });
 }
 
-/* ================= EXPORT IMAGE (MATCHING SCREENSHOT) ================= */
+/* ================= EXPORT IMAGE ================= */
 function exportImage() {
   let currentSeason = store.activeSeason;
   let spritesToExport = [];
@@ -672,17 +730,14 @@ function exportImage() {
   canvas.height = 1000;
   const ctx = canvas.getContext("2d");
 
-  // Draw Background
-  ctx.fillStyle = "#1A1A1A"; // Dark background
+  ctx.fillStyle = "#1A1A1A"; 
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Header
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "bold 24px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("FORTNITE.GG/SPRITES", canvas.width / 2, 40);
+  ctx.fillText(SITE_NAME.toUpperCase() + " / SPRITES", canvas.width / 2, 40);
 
-  // Stats
   let totalOwned = 0, totalMastered = 0, totalSprites = 0;
   spritesToExport.forEach(s => {
     s.variants.forEach(v => {
@@ -702,7 +757,6 @@ function exportImage() {
   ctx.fillText("OWNED", canvas.width / 2 - 50, 100);
   ctx.fillText("MASTERED", canvas.width / 2 + 50, 100);
 
-  // Grid Settings
   const startX = 60;
   const startY = 140;
   const cardW = 60;
@@ -710,9 +764,6 @@ function exportImage() {
   const gapX = 20;
   const gapY = 40;
   const cols = 16;
-
-  let x = startX;
-  let y = startY;
 
   const imgPromises = [];
 
@@ -726,7 +777,6 @@ function exportImage() {
     const posX = startX + col * (cardW + gapX);
     const posY = startY + row * (cardH + gapY);
 
-    // Load image
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.src = sprite.image;
@@ -749,7 +799,6 @@ function exportImage() {
   });
 
   function drawStatus(ctx, x, y, w, h, states) {
-    // Draw 4 small boxes under the image
     const boxW = 12;
     const boxGap = 2;
     const totalW = (boxW * 4) + (boxGap * 3);
@@ -761,7 +810,6 @@ function exportImage() {
       ctx.fillStyle = st === "mastered" ? "#EAB308" : st === "owned" ? "#22C55E" : st === "lost" ? "#EF4444" : "#333";
       ctx.fillRect(bx, by, boxW, boxW);
       
-      // Draw Checkmark
       if (st === "owned" || st === "mastered") {
         ctx.strokeStyle = "#000"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(bx + 2, by + 6); ctx.lineTo(bx + 5, by + 9); ctx.lineTo(bx + 10, by + 3); ctx.stroke();
@@ -772,7 +820,7 @@ function exportImage() {
 
   Promise.all(imgPromises).then(() => {
     const link = document.createElement("a");
-    link.download = `FortnitePlaza_${currentSeason}_${targetFilter}.png`;
+    link.download = `${SITE_NAME.replace(/\s/g, '')}_${currentSeason}_${targetFilter}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   });
