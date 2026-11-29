@@ -1,26 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Fortnite Plaza</title>
 <style>
-  :root {
-    --bg: #0B0914;
-    --card-bg: #161125;
-    --text: #FFFFFF;
-    --text-muted: #9A8FBC;
-    --purple: #8B5CF6;
-    --purple-light: #A78BFA;
-    --purple-dark: #6D28D9;
-    --border: #2A2144;
-    --owned: #22c55e;
-    --mastered: #eab308;
+  /* ================= THEMES ================= */
+  :root[data-theme="default"] {
+    --bg: #0B0914; --card-bg: #161125; --card-hover: #1E1832;
+    --text: #FFFFFF; --text-muted: #9A8FBC;
+    --purple: #8B5CF6; --purple-light: #A78BFA;
+    --border: #2A2144; --owned: #22c55e; --mastered: #eab308;
+    --lost: #ef4444; --missing: #4B5563;
   }
+  :root[data-theme="dark"] {
+    --bg: #000000; --card-bg: #121212; --card-hover: #1E1E1E;
+    --text: #FFFFFF; --text-muted: #888888;
+    --purple: #6366F1; --purple-light: #818CF8;
+    --border: #2A2A2A; --owned: #22c55e; --mastered: #eab308;
+    --lost: #ef4444; --missing: #374151;
+  }
+  :root[data-theme="light"] {
+    --bg: #F3F4F6; --card-bg: #FFFFFF; --card-hover: #F9FAFB;
+    --text: #111827; --text-muted: #6B7280;
+    --purple: #7C3AED; --purple-light: #8B5CF6;
+    --border: #E5E7EB; --owned: #16a34a; --mastered: #ca8a04;
+    --lost: #dc2626; --missing: #9CA3AF;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
   }
 
   /* ================= LOGIN GATE ================= */
@@ -34,7 +46,6 @@
   .gate-title { font-size: 2rem; font-weight: 900; font-style: italic; margin-bottom: 8px; text-transform: uppercase; }
   .gate-title span { color: var(--purple); }
   .gate-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; max-width: 300px; }
-  
   .gate-input {
     width: 100%; max-width: 320px; background: var(--card-bg); border: 1px solid var(--border);
     color: var(--text); padding: 14px 18px; border-radius: 14px; font-size: 1rem;
@@ -50,24 +61,48 @@
   .epic-btn-img { width: 100%; max-width: 320px; cursor: pointer; transition: transform 0.2s; }
   .epic-btn-img:active { transform: scale(0.98); }
 
-  /* ================= HEADER ================= */
-  header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+  /* ================= HEADER & MENU ================= */
+  header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
   .logo-container { display: flex; align-items: center; gap: 12px; }
   .logo-img { width: 40px; height: 40px; object-fit: contain; }
   .logo-text { font-size: 1.3rem; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1; }
   .logo-text span { color: var(--purple); display: block; }
   .header-actions { display: flex; gap: 8px; }
   .icon-btn {
-    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text);
-    width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+    width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: all 0.2s;
   }
+  .icon-btn:active { transform: scale(0.95); }
+
+  /* SIDEBAR MENU */
+  .sidebar-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6);
+    z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(4px);
+  }
+  .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+  .sidebar {
+    position: fixed; top: 0; right: -300px; width: 280px; height: 100%; background: var(--card-bg);
+    z-index: 1001; transition: right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5); border-left: 1px solid var(--border);
+  }
+  .sidebar.open { right: 0; }
+  .sidebar-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+  .sidebar-header h2 { font-size: 1.1rem; }
+  .sidebar-content { padding: 20px; flex: 1; overflow-y: auto; }
+  .sidebar-section { margin-bottom: 24px; }
+  .sidebar-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; }
+  .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.2s; cursor: pointer; }
+  .menu-item:hover { background: var(--card-hover); }
+  
+  .theme-options { display: flex; flex-direction: column; gap: 8px; }
+  .theme-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  .theme-btn.active { border-color: var(--purple); background: rgba(139, 92, 246, 0.1); }
+  .theme-btn .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); }
 
   /* ================= SCENE TRANSITIONS ================= */
   .section { display: none; padding: 0 20px; }
-  .section.active {
-    display: block;
-    animation: sceneEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
+  .section.active { display: block; animation: sceneEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
   @keyframes sceneEnter {
     0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(5px); }
     100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -85,13 +120,13 @@
   .hero-btn { background: var(--purple); color: #fff; border: none; padding: 12px 20px; border-radius: 25px; font-weight: 700; cursor: pointer; }
 
   .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
-  .menu-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer; position: relative; }
-  .menu-card:active { background: #1E1832; }
+  .menu-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer; position: relative; transition: background 0.2s; }
+  .menu-card:active { background: var(--card-hover); }
   .menu-card .icon-bg { background: rgba(139, 92, 246, 0.15); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--purple); }
   .menu-card .icon-bg svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
   .menu-card h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 800; }
   .menu-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.2; margin-bottom: 12px; }
-  .menu-card .arrow-circle { position: absolute; bottom: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .menu-card .arrow-circle { position: absolute; bottom: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); display: flex; align-items: center; justify-content: center; color: var(--purple); }
 
   /* ================= SECTION HEADERS ================= */
   .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
@@ -110,8 +145,7 @@
   .season-tab { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 18px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .season-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
-  /* FIXED TOOLBAR */
-  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; position: relative; }
   .search-wrapper { flex: 1; position: relative; }
   .search-wrapper input {
     width: 100%; background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
@@ -127,14 +161,43 @@
   .filter-btn.active { border-color: var(--purple); color: var(--purple); background: rgba(139, 92, 246, 0.1); }
   .filter-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 
-  .progress-wrap { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; margin-bottom: 24px; }
+  /* FILTER DROPDOWN */
+  .filter-dropdown {
+    position: absolute; top: 55px; right: 0; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 20;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); min-width: 140px;
+  }
+  .filter-dropdown.show { display: flex; animation: fadeIn 0.2s; }
+  .filter-option {
+    padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s; color: var(--text); display: flex; justify-content: space-between;
+  }
+  .filter-option:hover { background: var(--card-hover); }
+  .filter-option.active { background: rgba(139, 92, 246, 0.15); color: var(--purple); }
+
+  .progress-wrap { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; margin-bottom: 16px; }
   .progress-text { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
-  .progress-track { background: #0B0914; height: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-track { background: var(--bg); height: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
   .progress-fill { background: var(--purple); height: 100%; width: 0%; transition: width 0.3s ease; border-radius: 10px; }
 
+  /* EXPORT SECTION */
+  .export-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 24px; }
+  .export-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .export-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .export-group { flex: 1; min-width: 140px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .export-group label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .export-group select { width: 100%; background: var(--card-bg); color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 8px; outline: none; font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; }
+  .export-btn { width: 100%; background: var(--purple); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .export-btn:hover { filter: brightness(1.1); }
+
+  /* SPRITE SECTIONS */
+  .status-section { margin-bottom: 30px; }
+  .status-header { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .status-count { font-size: 0.8rem; background: var(--border); padding: 2px 8px; border-radius: 10px; color: var(--text-muted); }
+  
   .sprite-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .sprite-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 16px; }
-  .sprite-img { width: 64px; height: 64px; border-radius: 14px; background: rgba(255,255,255,0.03); object-fit: contain; padding: 6px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.05); }
+  .sprite-img { width: 64px; height: 64px; border-radius: 14px; background: var(--bg); object-fit: contain; padding: 6px; flex-shrink: 0; border: 1px solid var(--border); }
   .sprite-info { flex: 1; display: flex; flex-direction: column; gap: 8px; }
   .sprite-title { font-size: 1rem; font-weight: 800; }
   .sprite-rarity { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
@@ -159,12 +222,14 @@
   .v-btn[data-state="owned"] img { opacity: 1; }
   .v-btn[data-state="mastered"] { border-color: var(--mastered); box-shadow: 0 0 8px rgba(234, 179, 8, 0.4); }
   .v-btn[data-state="mastered"] img { opacity: 1; }
+  .v-btn[data-state="lost"] { border-color: var(--lost); box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+  .v-btn[data-state="lost"] img { opacity: 1; }
   .v-btn[data-state="missing"] { opacity: 0.4; filter: grayscale(100%); }
   .v-btn[data-state="missing"]:hover { filter: grayscale(0%); opacity: 1; }
 
   /* ================= BOTTOM NAV ================= */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0F0B1A; display: flex; justify-content: space-between; padding: 12px 24px 24px 24px; border-top: 1px solid var(--border); z-index: 100; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; cursor: pointer; background: none; border: none; width: 60px; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; justify-content: space-between; padding: 12px 24px 24px 24px; border-top: 1px solid var(--border); z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; cursor: pointer; background: none; border: none; width: 60px; transition: color 0.2s; }
   .nav-item.active { color: var(--purple); }
   .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
 
@@ -183,6 +248,7 @@
 </head>
 <body>
 
+<!-- LOGIN GATE -->
 <div id="login-gate">
   <img src="Images/logo.webp" class="gate-logo" onerror="this.style.display='none'">
   <div class="gate-title">Fortnite<br><span>Plaza</span></div>
@@ -193,14 +259,53 @@
   <img src="Images/epic_button.webp" class="epic-btn-img" onclick="loginWithEpic()" onerror="this.outerHTML='<button class=\'gate-btn\' style=\'background:#0074e4\' onclick=\'loginWithEpic()\'>Login with Epic Games</button>'">
 </div>
 
+<!-- SIDEBAR MENU -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>Menu</h2>
+    <button class="icon-btn" onclick="toggleSidebar()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="sidebar-content">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Sections</div>
+      <div class="menu-item" onclick="switchTab('home'); toggleSidebar()">🏠 Home</div>
+      <div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()">🖼️ Sprite Plaza</div>
+      <div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()">🔄 Trading Plaza</div>
+      <div class="menu-item" onclick="switchTab('profile'); toggleSidebar()">👤 Profile</div>
+      <div class="menu-item">👥 Community (Soon)</div>
+      <div class="menu-item">⚙️ Settings (Soon)</div>
+    </div>
+    <div class="sidebar-section" style="margin-top:auto;">
+      <div class="sidebar-title">Themes</div>
+      <div class="theme-options">
+        <button class="theme-btn active" onclick="setTheme('default', this)">
+          <span>Default Purple</span>
+          <div class="color-dot" style="background:#8B5CF6;"></div>
+        </button>
+        <button class="theme-btn" onclick="setTheme('dark', this)">
+          <span>Dark Mode</span>
+          <div class="color-dot" style="background:#000;"></div>
+        </button>
+        <button class="theme-btn" onclick="setTheme('light', this)">
+          <span>Light Mode</span>
+          <div class="color-dot" style="background:#FFF; border-color:#ccc;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="logo-container">
     <img src="Images/logo.webp" class="logo-img" onerror="this.style.display='none'">
     <div class="logo-text">Fortnite<span>Plaza</span></div>
   </div>
   <div class="header-actions">
-    <button class="icon-btn" onclick="switchTab('sprite-plaza')">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <button class="icon-btn" onclick="toggleSidebar()">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
   </div>
 </header>
@@ -246,16 +351,30 @@
 
   <!-- SPRITE PLAZA -->
   <section class="section" id="sprite-plaza">
+    <!-- Season Tabs -->
     <div class="season-tabs" id="seasonTabs"></div>
+    
+    <!-- Search & Filter -->
     <div class="toolbar">
       <div class="search-wrapper">
         <svg class="search-icon" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <input type="text" id="search" placeholder="Search sprites..." oninput="renderGrid()" />
+        <input type="text" id="search" placeholder="Search sprites..." oninput="renderSpritePlaza()" />
       </div>
-      <button class="filter-btn" id="filterBtn" onclick="cycleFilter()" title="Click to change filter">
+      <button class="filter-btn" id="filterBtn" onclick="toggleFilterMenu()" title="Filter">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
+      
+      <!-- Filter Dropdown -->
+      <div class="filter-dropdown" id="filterDropdown">
+        <div class="filter-option" onclick="setFilter('all')">All Statuses</div>
+        <div class="filter-option" onclick="setFilter('owned')">Earned</div>
+        <div class="filter-option" onclick="setFilter('mastered')">Mastered</div>
+        <div class="filter-option" onclick="setFilter('lost')">Lost</div>
+        <div class="filter-option" onclick="setFilter('missing')">Missing</div>
+      </div>
     </div>
+
+    <!-- Progress -->
     <div class="progress-wrap">
       <div class="progress-text">
         <span id="progressText">0 / 0 variants collected</span>
@@ -263,7 +382,40 @@
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
-    <div class="sprite-list" id="grid"></div>
+
+    <!-- Export Panel -->
+    <div class="export-panel">
+      <div class="export-title">📥 Export Collection</div>
+      <div class="export-row">
+        <!-- Text Export -->
+        <div class="export-group">
+          <label>Text Format</label>
+          <select id="exportTextSeason">
+            <option value="current">Current View</option>
+            <option value="all">All Seasons</option>
+            <option value="mini">Treasure Hunters</option>
+            <option value="c7s4">C7 S4</option>
+            <option value="c7s3">C7 S3</option>
+          </select>
+          <button class="export-btn" onclick="exportText()">Download Text</button>
+        </div>
+        <!-- Image Export -->
+        <div class="export-group">
+          <label>Image Format</label>
+          <select id="exportImgFilter">
+            <option value="all">All Statuses</option>
+            <option value="owned">Earned Only</option>
+            <option value="mastered">Mastered Only</option>
+            <option value="lost">Lost Only</option>
+            <option value="missing">Missing Only</option>
+          </select>
+          <button class="export-btn" onclick="exportImage()">Download Image</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sprite List Container -->
+    <div id="spriteSections"></div>
   </section>
 
   <!-- TRADING -->
@@ -284,7 +436,7 @@
       </div>
     </div>
     <div class="profile-stats">
-      <div class="stat-card"><div class="num" id="pOwned">0</div><div class="lbl">Owned</div></div>
+      <div class="stat-card"><div class="num" id="pOwned">0</div><div class="lbl">Earned</div></div>
       <div class="stat-card"><div class="num" id="pMastered">0</div><div class="lbl">Mastered</div></div>
       <div class="stat-card"><div class="num" id="pTotal">0</div><div class="lbl">Total</div></div>
     </div>
@@ -358,173 +510,110 @@ function switchTab(tabId) {
   window.scrollTo(0, 0);
 }
 
-/* ================= FILTER LOGIC ================= */
-let currentFilter = "all"; 
-const filters = ["all", "missing", "owned", "mastered"];
-const filterNames = { all: "All", missing: "Missing", owned: "Owned", mastered: "Mastered" };
-
-function cycleFilter() {
-  let idx = filters.indexOf(currentFilter);
-  currentFilter = filters[(idx + 1) % filters.length];
-  
-  const btn = document.getElementById("filterBtn");
-  if (currentFilter === "all") {
-    btn.classList.remove("active");
-    btn.title = "Filter: All";
-  } else {
-    btn.classList.add("active");
-    btn.title = `Filter: ${filterNames[currentFilter]}`;
-  }
-  renderGrid();
+/* ================= THEME LOGIC ================= */
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("sidebarOverlay").classList.toggle("open");
 }
 
-/* ================= SPRITE DATA ================= */
+function setTheme(theme, btn) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  localStorage.setItem('fortnitePlazaTheme', theme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('fortnitePlazaTheme') || 'default';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.querySelectorAll('.theme-btn').forEach(b => {
+  if(b.textContent.toLowerCase().includes(savedTheme)) b.classList.add('active');
+});
+
+/* ================= STATE ================= */
+const STORAGE_KEY = "fortnitePlaza.vFinal6";
+let store = { ticks: {}, activeSeason: "all", filter: "all" };
+let currentViewSeason = "all"; // For image export
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      store.ticks = p.ticks || {};
+      store.activeSeason = p.activeSeason || "all";
+      store.filter = p.filter || "all";
+    }
+  } catch (e) {}
+}
+function saveStore() { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
+
+function getVariantState(spriteId, variantKey) {
+  return store.ticks[`${spriteId}_${variantKey}`] || "missing";
+}
+
+function cycleVariantState(spriteId, variantKey) {
+  const key = `${spriteId}_${variantKey}`;
+  const cur = getVariantState(spriteId, variantKey);
+  // Cycle: missing -> owned -> mastered -> lost -> missing
+  if (cur === "missing") store.ticks[key] = "owned";
+  else if (cur === "owned") store.ticks[key] = "mastered";
+  else if (cur === "mastered") store.ticks[key] = "lost";
+  else delete store.ticks[key];
+  saveStore();
+}
+
+/* ================= FILTERS ================= */
+function toggleFilterMenu() {
+  document.getElementById("filterDropdown").classList.toggle("show");
+}
+function setFilter(f) {
+  store.filter = f;
+  document.getElementById("filterBtn").classList.toggle("active", f !== "all");
+  document.getElementById("filterDropdown").classList.remove("show");
+  renderSpritePlaza();
+}
+
+/* ================= SEASON TABS ================= */
+const SEASON_LABELS = { all: "All Seasons", mini: "Treasure Hunters", c7s4: "C7 S4", c7s3: "C7 S3" };
+
+function renderSeasonTabs() {
+  const wrap = document.getElementById("seasonTabs");
+  wrap.innerHTML = "";
+  Object.keys(SEASON_LABELS).forEach(key => {
+    const btn = document.createElement("button");
+    btn.className = "season-tab" + (store.activeSeason === key ? " active" : "");
+    btn.textContent = SEASON_LABELS[key];
+    btn.onclick = () => { 
+      store.activeSeason = key; 
+      currentViewSeason = key;
+      saveStore(); 
+      renderSpritePlaza(); 
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+/* ================= DATA ================= */
 const SPRITE_DATA = {
   mini: [
-    { 
-      id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", image: "Images/th_halfpeeld_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_halfpeeld_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_halfpeeld_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_halfpeeld_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_halfpeeld_cursed.webp" }
-      ]
-    },
-    { 
-      id: "repete", name: "Re-Pete", rarity: "Rare", image: "Images/th_repete_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_repete_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_repete_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_repete_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_repete_cursed.webp" }
-      ]
-    },
-    { 
-      id: "barryofish", name: "Barry O'Fish", rarity: "Rare", image: "Images/th_barryofish_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_barryofish_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_barryofish_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_barryofish_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_barryofish_cursed.webp" }
-      ]
-    },
-    { 
-      id: "wayfinder", name: "Wayfinder", rarity: "Rare", image: "Images/th_wayfinder_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_wayfinder_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_wayfinder_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_wayfinder_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_wayfinder_cursed.webp" }
-      ]
-    },
-    { 
-      id: "chester", name: "Chester", rarity: "Epic", image: "Images/th_chester_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_chester_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_chester_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_chester_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_chester_cursed.webp" }
-      ]
-    },
-    { 
-      id: "kelper", name: "Kelper", rarity: "Epic", image: "Images/th_kelper_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_kelper_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_kelper_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_kelper_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_kelper_cursed.webp" }
-      ]
-    },
-    { 
-      id: "exmarks", name: "Exmarks", rarity: "Epic", image: "Images/th_exmarks_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_exmarks_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_exmarks_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_exmarks_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_exmarks_cursed.webp" }
-      ]
-    },
-    { 
-      id: "lilsquibbly", name: "Lil' Squibbly", rarity: "Epic", image: "Images/th_lilsquibbly_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_lilsquibbly_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_lilsquibbly_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_lilsquibbly_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_lilsquibbly_cursed.webp" }
-      ]
-    },
-    { 
-      id: "squiplash", name: "Squiplash", rarity: "Epic", image: "Images/th_squiplash_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_squiplash_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_squiplash_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_squiplash_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_squiplash_cursed.webp" }
-      ]
-    },
-    { 
-      id: "lilflacko", name: "Lil' Flacko", rarity: "Legendary", image: "Images/th_lilflacko_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_lilflacko_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_lilflacko_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_lilflacko_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_lilflacko_cursed.webp" }
-      ]
-    },
-    { 
-      id: "liluzi", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", image: "Images/th_liluzi_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_liluzi_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_liluzi_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_liluzi_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_liluzi_cursed.webp" }
-      ]
-    },
-    { 
-      id: "siroscar", name: "Sir Oscar the Second", rarity: "Legendary", image: "Images/th_siroscar_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_siroscar_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_siroscar_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_siroscar_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_siroscar_cursed.webp" }
-      ]
-    },
-    { 
-      id: "transpondersnail", name: "Transponder Snail", rarity: "Legendary", image: "Images/th_transpondersnail_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_transpondersnail_basic.webp" }
-      ]
-    },
-    { 
-      id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", image: "Images/th_plundarrgh_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_plundarrgh_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_plundarrgh_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_plundarrgh_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_plundarrgh_cursed.webp" }
-      ]
-    },
-    { 
-      id: "minimiku", name: "Mini Miku", rarity: "Mythic", image: "Images/th_minimiku_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_minimiku_basic.webp" },
-        { key: "gold", name: "Gold", img: "Images/th_minimiku_gold.webp" },
-        { key: "fortune", name: "Fortune", img: "Images/th_minimiku_fortune.webp" },
-        { key: "cursed", name: "Cursed", img: "Images/th_minimiku_cursed.webp" }
-      ]
-    },
-    { 
-      id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", image: "Images/th_sweetdreams_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_sweetdreams_basic.webp" }
-      ]
-    },
-    { 
-      id: "zee", name: "Zee", rarity: "Mythic", image: "Images/th_zee_basic.webp", 
-      variants: [
-        { key: "basic", name: "Basic", img: "Images/th_zee_basic.webp" }
-      ]
-    }
+    { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", image: "Images/th_halfpeeld_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_halfpeeld_basic.webp" }, { key: "gold", name: "Gold", img: "Images/th_halfpeeld_gold.webp" }] },
+    { id: "repete", name: "Re-Pete", rarity: "Rare", image: "Images/th_repete_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_repete_basic.webp" }] },
+    { id: "barryofish", name: "Barry O'Fish", rarity: "Rare", image: "Images/th_barryofish_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_barryofish_basic.webp" }] },
+    { id: "wayfinder", name: "Wayfinder", rarity: "Rare", image: "Images/th_wayfinder_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_wayfinder_basic.webp" }] },
+    { id: "chester", name: "Chester", rarity: "Epic", image: "Images/th_chester_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_chester_basic.webp" }] },
+    { id: "kelper", name: "Kelper", rarity: "Epic", image: "Images/th_kelper_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_kelper_basic.webp" }] },
+    { id: "exmarks", name: "Exmarks", rarity: "Epic", image: "Images/th_exmarks_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_exmarks_basic.webp" }] },
+    { id: "lilsquibbly", name: "Lil' Squibbly", rarity: "Epic", image: "Images/th_lilsquibbly_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_lilsquibbly_basic.webp" }] },
+    { id: "squiplash", name: "Squiplash", rarity: "Epic", image: "Images/th_squiplash_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_squiplash_basic.webp" }] },
+    { id: "lilflacko", name: "Lil' Flacko", rarity: "Legendary", image: "Images/th_lilflacko_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_lilflacko_basic.webp" }] },
+    { id: "liluzi", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", image: "Images/th_liluzi_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_liluzi_basic.webp" }] },
+    { id: "siroscar", name: "Sir Oscar the Second", rarity: "Legendary", image: "Images/th_siroscar_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_siroscar_basic.webp" }] },
+    { id: "transpondersnail", name: "Transponder Snail", rarity: "Legendary", image: "Images/th_transpondersnail_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_transpondersnail_basic.webp" }] },
+    { id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", image: "Images/th_plundarrgh_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_plundarrgh_basic.webp" }] },
+    { id: "minimiku", name: "Mini Miku", rarity: "Mythic", image: "Images/th_minimiku_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_minimiku_basic.webp" }] },
+    { id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", image: "Images/th_sweetdreams_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_sweetdreams_basic.webp" }] },
+    { id: "zee", name: "Zee", rarity: "Mythic", image: "Images/th_zee_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/th_zee_basic.webp" }] }
   ],
   c7s4: [
     { id: "jonesy", name: "Jonesy", rarity: "Rare", image: "Images/s4_jonesy_basic.webp", variants: [{ key: "basic", name: "Basic", img: "Images/s4_jonesy_basic.webp" }] },
@@ -584,113 +673,121 @@ const SPRITE_DATA = {
   ]
 };
 
-const SEASON_LABELS = { mini: "Treasure Hunters", c7s4: "C7 S4", c7s3: "C7 S3" };
-const STORAGE_KEY = "fortnitePlaza.vFinal4";
-let store = { ticks: {}, activeSeason: "mini" };
-
-function loadStore() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      store.ticks = p.ticks || {};
-      store.activeSeason = p.activeSeason || "mini";
-    }
-  } catch (e) {}
-}
-function saveStore() { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
-
-function getVariantState(spriteId, variantKey) {
-  return store.ticks[`${spriteId}_${variantKey}`] || "missing";
-}
-
-function cycleVariantState(spriteId, variantKey) {
-  const key = `${spriteId}_${variantKey}`;
-  const cur = getVariantState(spriteId, variantKey);
-  if (cur === "missing") store.ticks[key] = "owned";
-  else if (cur === "owned") store.ticks[key] = "mastered";
-  else delete store.ticks[key];
-  saveStore();
-}
-
-function renderSeasonTabs() {
-  const wrap = document.getElementById("seasonTabs");
-  wrap.innerHTML = "";
-  Object.keys(SEASON_LABELS).forEach(key => {
-    const btn = document.createElement("button");
-    btn.className = "season-tab" + (store.activeSeason === key ? " active" : "");
-    btn.textContent = SEASON_LABELS[key];
-    btn.onclick = () => { store.activeSeason = key; saveStore(); renderAll(); };
-    wrap.appendChild(btn);
-  });
-}
-
-function renderGrid() {
-  const grid = document.getElementById("grid");
+/* ================= RENDER LOGIC ================= */
+function renderSpritePlaza() {
+  renderSeasonTabs();
+  
+  const container = document.getElementById("spriteSections");
+  container.innerHTML = "";
+  
   const q = document.getElementById("search").value.trim().toLowerCase();
   
-  const list = (SPRITE_DATA[store.activeSeason] || []).filter(s => {
-    if (q && !s.name.toLowerCase().includes(q)) return false;
+  // Flatten all sprites from the selected season
+  let sprites = [];
+  if (store.activeSeason === "all") {
+    Object.keys(SPRITE_DATA).forEach(k => { sprites = sprites.concat(SPRITE_DATA[k]); });
+  } else {
+    sprites = SPRITE_DATA[store.activeSeason] || [];
+  }
+
+  // Group by Status
+  const groups = { owned: [], mastered: [], lost: [], missing: [] };
+  
+  sprites.forEach(s => {
+    if (q && !s.name.toLowerCase().includes(q)) return; // Search filter
     
-    if (currentFilter !== "all") {
-      const states = s.variants.map(v => getVariantState(s.id, v.key));
-      if (currentFilter === "missing" && !states.every(st => st === "missing")) return false;
-      if (currentFilter === "owned" && !states.some(st => st === "owned" || st === "mastered")) return false;
-      if (currentFilter === "mastered" && !states.some(st => st === "mastered")) return false;
-    }
-    return true;
-  });
-
-  grid.innerHTML = "";
-  list.forEach(s => {
-    const card = document.createElement("div");
-    card.className = "sprite-card";
-
-    const img = document.createElement("img");
-    img.className = "sprite-img";
-    img.src = s.image;
-    img.onerror = () => { 
-      img.style.display = 'none'; 
-      const fb = document.createElement("div");
-      fb.style = "width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border-radius:14px;font-weight:800;font-size:1.4rem;color:var(--text-muted)";
-      fb.textContent = s.name.charAt(0);
-      card.prepend(fb);
-    };
-
-    const info = document.createElement("div");
-    info.className = "sprite-info";
-    info.innerHTML = `<div class="sprite-title">${s.name}</div><div class="sprite-rarity">${s.rarity}</div>`;
-
-    const vRow = document.createElement("div");
-    vRow.className = "variants-row";
-
+    // Check if sprite has ANY variant matching the filter (or just check all)
+    let hasMatch = false;
     s.variants.forEach(v => {
-      const state = getVariantState(s.id, v.key);
-      const btn = document.createElement("div");
-      btn.className = "v-btn";
-      btn.dataset.state = state;
-      btn.dataset.label = v.name;
-      
-      const vImg = document.createElement("img");
-      vImg.src = v.img;
-      vImg.onerror = () => { vImg.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="; };
-      
-      btn.appendChild(vImg);
-      btn.onclick = () => { cycleVariantState(s.id, v.key); renderAll(); };
-      vRow.appendChild(btn);
+      const st = getVariantState(s.id, v.key);
+      if (store.filter === "all" || st === store.filter) hasMatch = true;
     });
+    
+    if (!hasMatch) return;
 
-    info.appendChild(vRow);
-    card.appendChild(img);
-    card.appendChild(info);
-    grid.appendChild(card);
+    // Determine the dominant state to put it in the right section
+    const states = s.variants.map(v => getVariantState(s.id, v.key));
+    if (states.every(st => st === "missing")) groups.missing.push(s);
+    else if (states.some(st => st === "mastered")) groups.mastered.push(s);
+    else if (states.some(st => st === "owned")) groups.owned.push(s);
+    else if (states.some(st => st === "lost")) groups.lost.push(s);
   });
+
+  // Render Sections
+  const renderSection = (title, list) => {
+    if (list.length === 0) return;
+    
+    const sec = document.createElement("div");
+    sec.className = "status-section";
+    
+    sec.innerHTML = `
+      <div class="status-header">
+        ${title} <span class="status-count">${list.length}</span>
+      </div>
+      <div class="sprite-list" id="list-${title.replace(/\s/g, '')}"></div>
+    `;
+    
+    const listContainer = sec.querySelector(".sprite-list");
+    
+    list.forEach(s => {
+      const card = document.createElement("div");
+      card.className = "sprite-card";
+      
+      const img = document.createElement("img");
+      img.className = "sprite-img";
+      img.src = s.image;
+      img.onerror = () => { img.style.display = 'none'; const fb = document.createElement("div"); fb.style = "width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:var(--border);border-radius:14px;font-weight:800;font-size:1.4rem;color:var(--text-muted)"; fb.textContent = s.name.charAt(0); card.prepend(fb); };
+
+      const info = document.createElement("div");
+      info.className = "sprite-info";
+      info.innerHTML = `<div class="sprite-title">${s.name}</div><div class="sprite-rarity">${s.rarity}</div>`;
+
+      const vRow = document.createElement("div");
+      vRow.className = "variants-row";
+
+      s.variants.forEach(v => {
+        const state = getVariantState(s.id, v.key);
+        // Hide if filtered out
+        if (store.filter !== "all" && state !== store.filter) return; 
+
+        const btn = document.createElement("div");
+        btn.className = "v-btn";
+        btn.dataset.state = state;
+        btn.dataset.label = v.name;
+        
+        const vImg = document.createElement("img");
+        vImg.src = v.img;
+        vImg.onerror = () => { vImg.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="; };
+        
+        btn.appendChild(vImg);
+        btn.onclick = () => { cycleVariantState(s.id, v.key); renderSpritePlaza(); };
+        vRow.appendChild(btn);
+      });
+
+      info.appendChild(vRow);
+      card.appendChild(img);
+      card.appendChild(info);
+      listContainer.appendChild(card);
+    });
+    
+    container.appendChild(sec);
+  };
+
+  renderSection("Earned", groups.owned);
+  renderSection("Mastered", groups.mastered);
+  renderSection("Lost", groups.lost);
+  renderSection("Missing", groups.missing);
+
+  if (container.innerHTML === "") {
+    container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted)">No sprites found matching your filters.</div>`;
+  }
+
+  renderProgress(sprites);
 }
 
-function renderProgress() {
-  const all = SPRITE_DATA[store.activeSeason] || [];
+function renderProgress(sprites) {
   let total = 0, owned = 0, mastered = 0;
-  all.forEach(s => {
+  sprites.forEach(s => {
     s.variants.forEach(v => {
       total++;
       const st = getVariantState(s.id, v.key);
@@ -698,6 +795,7 @@ function renderProgress() {
       if (st === "mastered") mastered++;
     });
   });
+  
   document.getElementById("progressText").textContent = `${owned + mastered} / ${total} variants collected`;
   document.getElementById("masteredText").textContent = `${mastered} mastered`;
   document.getElementById("progressFill").style.width = total ? ((owned + mastered) / total) * 100 + "%" : "0%";
@@ -720,18 +818,127 @@ function renderProfile() {
   document.getElementById("pTotal").textContent = total;
 }
 
-function renderAll() {
-  renderSeasonTabs();
-  renderGrid();
-  renderProgress();
-  renderProfile();
+/* ================= EXPORT LOGIC ================= */
+function exportText() {
+  let seasonToExport = document.getElementById("exportTextSeason").value;
+  if (seasonToExport === "current") seasonToExport = store.activeSeason;
+  
+  let spritesToExport = [];
+  if (seasonToExport === "all") {
+    Object.keys(SPRITE_DATA).forEach(k => { spritesToExport = spritesToExport.concat(SPRITE_DATA[k]); });
+  } else {
+    spritesToExport = SPRITE_DATA[seasonToExport] || [];
+  }
+
+  let out = `FORTNITE PLAZA - EXPORT (${SEASON_LABELS[seasonToExport] || "All"})\n\n`;
+  
+  const groups = { owned: [], mastered: [], lost: [], missing: [] };
+  spritesToExport.forEach(s => {
+    s.variants.forEach(v => {
+      const st = getVariantState(s.id, v.key);
+      groups[st].push(`${s.name} (${v.name})`);
+    });
+  });
+
+  const addSection = (title, arr) => {
+    if (arr.length) out += `== ${title} ==\n- ` + arr.join("\n- ") + "\n\n";
+  };
+
+  addSection("Mastered", groups.mastered);
+  addSection("Earned", groups.owned);
+  addSection("Lost", groups.lost);
+  addSection("Missing", groups.missing);
+
+  const blob = new Blob([out], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `FortnitePlaza_${seasonToExport}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
+function exportImage() {
+  // Grabs the CURRENTLY VIEWED season
+  let currentSeason = store.activeSeason;
+  let spritesToExport = [];
+  if (currentSeason === "all") {
+    Object.keys(SPRITE_DATA).forEach(k => { spritesToExport = spritesToExport.concat(SPRITE_DATA[k]); });
+  } else {
+    spritesToExport = SPRITE_DATA[currentSeason] || [];
+  }
+
+  const targetFilter = document.getElementById("exportImgFilter").value;
+
+  // Create a canvas
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+
+  // Draw Background
+  ctx.fillStyle = "#0B0914"; // Force dark background for image
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Draw Header
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 40px sans-serif";
+  ctx.fillText(`Fortnite Plaza - ${SEASON_LABELS[currentSeason] || "All"}`, 40, 70);
+  
+  ctx.fillStyle = "#8B5CF6";
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText(`Filter: ${targetFilter.toUpperCase()}`, 40, 110);
+
+  // Filter sprites
+  let displayList = [];
+  spritesToExport.forEach(s => {
+    const states = s.variants.map(v => getVariantState(s.id, v.key));
+    if (targetFilter === "all" || states.includes(targetFilter)) {
+      displayList.push(s);
+    }
+  });
+
+  if (displayList.length === 0) {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "30px sans-serif";
+    ctx.fillText("No sprites match this filter.", 40, 200);
+  } else {
+    // Draw Grid of Images (Simple representation)
+    let x = 40, y = 160;
+    ctx.font = "18px sans-serif";
+    
+    displayList.forEach((s, i) => {
+      if (y > 600) return; // Stop drawing if off screen
+      
+      ctx.fillStyle = "#161125";
+      ctx.beginPath();
+      ctx.roundRect(x, y, 80, 80, 12);
+      ctx.fill();
+      
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(s.name, x, y + 100);
+
+      x += 120;
+      if (x > 1000) { x = 40; y += 140; }
+    });
+  }
+
+  // Download
+  const link = document.createElement("a");
+  link.download = `FortnitePlaza_${currentSeason}_${targetFilter}.png`;
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+/* ================= INIT ================= */
 document.addEventListener("DOMContentLoaded", () => {
   loadStore();
-  renderAll();
+  renderSpritePlaza();
+  renderProfile();
   switchTab('home');
+  
+  document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
 });
 </script>
 </body>
-</html>
+  </html>
