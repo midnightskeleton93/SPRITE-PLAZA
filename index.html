@@ -12,7 +12,7 @@
     --purple: #8B5CF6; --purple-light: #A78BFA;
     --border: #2A2144; --owned: #22c55e; --mastered: #eab308;
     --lost: #ef4444; --missing: #4B5563; --gold: #facc15;
-    --normal-bg: rgba(30, 58, 138, 0.4);
+    --basic-bg: rgba(30, 58, 138, 0.4);
     --fortune-bg: rgba(153, 27, 27, 0.4);
     --cursed-bg: rgba(20, 83, 45, 0.4);
     --gold-bg: rgba(120, 53, 15, 0.4);
@@ -23,7 +23,7 @@
     --purple: #6366F1; --purple-light: #818CF8;
     --border: #2A2A2A; --owned: #22c55e; --mastered: #eab308;
     --lost: #ef4444; --missing: #374151; --gold: #facc15;
-    --normal-bg: rgba(30, 58, 138, 0.4);
+    --basic-bg: rgba(30, 58, 138, 0.4);
     --fortune-bg: rgba(153, 27, 27, 0.4);
     --cursed-bg: rgba(20, 83, 45, 0.4);
     --gold-bg: rgba(120, 53, 15, 0.4);
@@ -34,7 +34,7 @@
     --purple: #7C3AED; --purple-light: #8B5CF6;
     --border: #E5E7EB; --owned: #16a34a; --mastered: #ca8a04;
     --lost: #dc2626; --missing: #9CA3AF; --gold: #ca8a04;
-    --normal-bg: rgba(191, 219, 254, 0.5);
+    --basic-bg: rgba(191, 219, 254, 0.5);
     --fortune-bg: rgba(254, 202, 202, 0.5);
     --cursed-bg: rgba(187, 247, 208, 0.5);
     --gold-bg: rgba(253, 230, 138, 0.5);
@@ -152,12 +152,12 @@
   .variant-card:hover { transform: translateY(-2px); }
   
   /* Background colors based on variant */
-  .variant-card[data-type="normal"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--normal-bg) 100%); }
+  .variant-card[data-type="basic"], .variant-card[data-type="normal"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--basic-bg) 100%); }
   .variant-card[data-type="fortune"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--fortune-bg) 100%); }
   .variant-card[data-type="cursed"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--cursed-bg) 100%); }
   .variant-card[data-type="gold"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--gold-bg) 100%); }
-  .variant-card[data-type="cheatmaster"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(88, 28, 135, 0.4) 100%); }
-  .variant-card[data-type="loothacker"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(194, 65, 12, 0.4) 100%); }
+  .variant-card[data-type="cheatmaster"], .variant-card[data-type="loothacker"], .variant-card[data-type="bountyhunter"], .variant-card[data-type="trickortreat"], .variant-card[data-type="quack"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(88, 28, 135, 0.4) 100%); }
+  .variant-card[data-type="gummy"], .variant-card[data-type="galaxy"], .variant-card[data-type="holofoil"], .variant-card[data-type="gem"], .variant-card[data-type="cube"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(194, 65, 12, 0.4) 100%); }
 
   .variant-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .variant-card-name { font-size: 0.65rem; font-weight: 800; color: var(--text); text-transform: uppercase; }
@@ -180,6 +180,35 @@
   .variant-card[data-state="lost"] .variant-card-status { color: var(--lost); }
   .variant-card[data-state="lost"] .variant-card-circle { background: var(--lost); border-color: var(--lost); }
 
+  /* TREASURE HUNT TRACKER (NEW) */
+  .treasure-header { background: linear-gradient(180deg, rgba(26,26,26,0) 0%, #1A1A1A 100%), url('Images/treasure_banner.webp') center/cover; border-radius: 20px; padding: 30px 20px; margin-bottom: 20px; border: 1px solid var(--border); text-align: center; }
+  .treasure-header h1 { font-size: 1.8rem; text-transform: uppercase; font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+  .treasure-header p { font-size: 0.85rem; color: #ccc; max-width: 90%; margin: 0 auto 16px; line-height: 1.3; }
+  .countdown-container { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .countdown-box { background: rgba(0,0,0,0.6); border: 1px solid var(--gold); border-radius: 12px; padding: 8px 12px; min-width: 60px; }
+  .countdown-num { font-size: 1.4rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .countdown-lbl { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
+  
+  .treasure-group { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+  .treasure-group-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+  .treasure-group-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+  .treasure-group-sub { font-size: 0.7rem; color: var(--text-muted); }
+  
+  .treasure-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .treasure-item-card { background: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+  .treasure-item-card:hover { transform: translateY(-2px); }
+  
+  .treasure-item-img { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 8px; display: block; }
+  .treasure-item-name { font-size: 0.75rem; font-weight: 800; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .treasure-item-type { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 6px; }
+  .treasure-item-rate { font-size: 0.6rem; color: #22c55e; font-weight: 700; }
+  
+  .treasure-item-status { font-size: 0.65rem; font-weight: 800; padding: 4px; border-radius: 6px; margin-top: 8px; background: var(--card-hover); color: var(--text-muted); text-transform: uppercase; }
+  
+  /* Treasure States */
+  .treasure-item-card[data-state="owned"] { border-color: var(--owned); }
+  .treasure-item-card[data-state="owned"] .treasure-item-status { background: rgba(34, 197, 94, 0.2); color: var(--owned); }
+
   /* PROFILE & SETTINGS */
   .profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; background: var(--card-bg); padding: 24px; border-radius: 20px; border: 1px solid var(--border); }
   .profile-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--purple); border: 3px solid var(--purple-light); }
@@ -200,23 +229,12 @@
   .btn-suggest { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); }
   .btn-suggest:hover { border-color: var(--purple); }
 
-  /* CHANNELS & TREASURE (Keep same as before) */
+  /* CHANNELS */
   .channel-card { display: flex; align-items: center; gap: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 12px; text-decoration: none; color: var(--text); transition: all 0.2s; }
   .channel-card:hover { border-color: var(--purple); background: var(--card-hover); transform: translateY(-2px); }
   .channel-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; object-fit: contain; }
   .channel-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
   .channel-info p { font-size: 0.8rem; color: var(--text-muted); }
-
-  .treasure-header { background: linear-gradient(180deg, rgba(26,26,26,0) 0%, #1A1A1A 100%), url('Images/treasure_banner.webp') center/cover; border-radius: 20px; padding: 30px 20px; margin-bottom: 20px; border: 1px solid var(--border); }
-  .treasure-header h1 { font-size: 2rem; text-transform: uppercase; font-weight: 900; line-height: 1; margin-bottom: 8px; }
-  .treasure-header p { font-size: 0.85rem; color: #ccc; max-width: 80%; line-height: 1.3; }
-  .treasure-timer { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 20px; margin-top: 16px; font-size: 0.8rem; font-weight: 700; color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.3); }
-  .treasure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-  .treasure-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; transition: all 0.2s; }
-  .treasure-card-img { width: 100%; aspect-ratio: 1; border-radius: 8px; object-fit: contain; background: #000; margin-bottom: 8px; }
-  .treasure-card-name { font-size: 0.8rem; font-weight: 800; margin-bottom: 2px; }
-  .treasure-card-rate { font-size: 0.6rem; color: #22c55e; display: flex; align-items: center; gap: 4px; }
-  .week-title { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; margin: 20px 0 10px; }
 
   /* BOTTOM NAV */
   .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; justify-content: space-between; padding: 12px 24px 24px 24px; border-top: 1px solid var(--border); z-index: 100; }
@@ -354,9 +372,13 @@
     <div class="treasure-header">
       <h1>GREATEST<br>ADVENTURE<br>OF ALL TIME</h1>
       <p>Open chests in Battle Royale for a chance to find gold treasure. New treasure arrives every week until the End of Chapter Event.</p>
-      <div class="treasure-timer">⏱️ Treasure Hours In 5d 22h</div>
+      <div class="countdown-container">
+        <div class="countdown-box"><div class="countdown-num" id="cd-days">0</div><div class="countdown-lbl">Days</div></div>
+        <div class="countdown-box"><div class="countdown-num" id="cd-hours">0</div><div class="countdown-lbl">Hours</div></div>
+        <div class="countdown-box"><div class="countdown-num" id="cd-mins">0</div><div class="countdown-lbl">Mins</div></div>
+        <div class="countdown-box"><div class="countdown-num" id="cd-secs">0</div><div class="countdown-lbl">Secs</div></div>
+      </div>
     </div>
-    <div class="treasure-progress">5 of 25 found</div>
     
     <div id="treasureWeeks"></div>
   </section>
@@ -507,8 +529,8 @@ function setTheme(theme, btn) { document.documentElement.setAttribute('data-them
 function switchTab(tabId) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.getElementById(tabId).classList.add('active'); const navBtn = document.querySelector(`.nav-item[data-target="${tabId}"]`); if (navBtn) navBtn.classList.add('active'); window.scrollTo(0, 0); }
 
 /* ================= STATE ================= */
-const STORAGE_KEY = "fortnitePlaza.vFinal13";
-let store = { ticks: {}, activeSeason: "c7s4", filter: "all" };
+const STORAGE_KEY = "fortnitePlaza.vFinal15";
+let store = { ticks: {}, activeSeason: "mini", filter: "all" };
 
 function loadStore() {
   try {
@@ -516,7 +538,7 @@ function loadStore() {
     if (raw) {
       const p = JSON.parse(raw);
       store.ticks = p.ticks || {};
-      store.activeSeason = p.activeSeason || "c7s4";
+      store.activeSeason = p.activeSeason || "mini";
       store.filter = p.filter || "all";
     }
   } catch (e) {}
@@ -563,23 +585,23 @@ function renderSeasonTabs() {
 /* ================= DATA ================= */
 const SPRITE_DATA = {
   mini: [
-    { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", desc: "Marks eliminations on the map. Effect radius increases with each level.", image: "Images/th_halfpeeld_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "repete", name: "Re-Pete", rarity: "Rare", desc: "Increases reload speed with a chance that reloading refunds ammo.", image: "Images/th_repete_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "barryofish", name: "Barry O'Fish", rarity: "Rare", desc: "Reduces tactical sprint stamina drain when in water. Gain slap effect at max level.", image: "Images/th_barryofish_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "wayfinder", name: "Wayfinder", rarity: "Rare", desc: "Reveals nearby Sprites and grants more items when opening Buried Chests.", image: "Images/th_wayfinder_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "chester", name: "Chester", rarity: "Epic", desc: "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage.", image: "Images/th_chester_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "kelper", name: "Kelper", rarity: "Epic", desc: "Restores health overtime when in water. Increased amount of health with each level.", image: "Images/th_kelper_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "exmarks", name: "Exmarks", rarity: "Epic", desc: "Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at max level.", image: "Images/th_exmarks_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "lilsquibbly", name: "Lil' Squibbly", rarity: "Epic", desc: "Jumping into a fishing hole fishes it and gives some bonus loot.", image: "Images/th_lilsquibbly_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "squiplash", name: "Squiplash", rarity: "Epic", desc: "Activates a healing smoke when your health is low.", image: "Images/th_squiplash_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "lilflacko", name: "Lil' Flacko", rarity: "Legendary", desc: "Creates a small shockwave on landing, knocking back enemies.", image: "Images/th_lilflacko_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "liluzivertjr", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", desc: "Generates a Chug Splash effect when restoring shields.", image: "Images/th_liluzivertjr_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "siroscarthesecond", name: "Sir Oscar the Second", rarity: "Legendary", desc: "Increases Pickaxe damage and gives a temporary speed boost when your Shield breaks.", image: "Images/th_siroscarthesecond_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "transpondersnail", name: "Transponder Snail", rarity: "Legendary", desc: "Grants extra resources on pickup, and teammates with this Sprite get some too.", image: "Images/th_transpondersnail_normal.webp", variants: [{ key: "normal", name: "Normal" }] },
-    { id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", desc: "Opening Chests boosts your Pickaxe and movement speed.", image: "Images/th_plundarrgh_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "minimiku", name: "Mini Miku", rarity: "Mythic", desc: "Grants a Friendship Bubble when you emote with other players.", image: "Images/th_minimiku_normal.webp", variants: [{ key: "normal", name: "Normal" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
-    { id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", desc: "Grants a random item at each level, exploding at Mythic rarity and extracting.", image: "Images/th_sweetdreams_normal.webp", variants: [{ key: "normal", name: "Normal" }] },
-    { id: "zee", name: "Zee", rarity: "Mythic", desc: "Grants regenerating Zero Point dash charges.", image: "Images/th_zee_normal.webp", variants: [{ key: "normal", name: "Normal" }] }
+    { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", desc: "Marks eliminations on the map. Effect radius increases with each level.", image: "Images/th_halfpeeld_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "repete", name: "Re-Pete", rarity: "Rare", desc: "Increases reload speed with a chance that reloading refunds ammo.", image: "Images/th_repete_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "barryofish", name: "Barry O'Fish", rarity: "Rare", desc: "Reduces tactical sprint stamina drain when in water. Gain slap effect at max level.", image: "Images/th_barryofish_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "wayfinder", name: "Wayfinder", rarity: "Rare", desc: "Reveals nearby Sprites and grants more items when opening Buried Chests.", image: "Images/th_wayfinder_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "chester", name: "Chester", rarity: "Epic", desc: "Grants a chance to spawn extra loot from Treasure Chests and nullifies fall damage.", image: "Images/th_chester_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "kelper", name: "Kelper", rarity: "Epic", desc: "Restores health overtime when in water. Increased amount of health with each level.", image: "Images/th_kelper_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "exmarks", name: "Exmarks", rarity: "Epic", desc: "Reveals Treasure Maps and Wanted Posters. Spawns a Treasure Map at max level.", image: "Images/th_exmarks_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "lilsquibbly", name: "Lil' Squibbly", rarity: "Epic", desc: "Jumping into a fishing hole fishes it and gives some bonus loot.", image: "Images/th_lilsquibbly_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "squiplash", name: "Squiplash", rarity: "Epic", desc: "Activates a healing smoke when your health is low.", image: "Images/th_squiplash_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "lilflacko", name: "Lil' Flacko", rarity: "Legendary", desc: "Creates a small shockwave on landing, knocking back enemies.", image: "Images/th_lilflacko_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "liluzivertjr", name: "Lil' Uzi Vert Jr.", rarity: "Legendary", desc: "Generates a Chug Splash effect when restoring shields.", image: "Images/th_liluzivertjr_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "siroscarthesecond", name: "Sir Oscar the Second", rarity: "Legendary", desc: "Increases Pickaxe damage and gives a temporary speed boost when your Shield breaks.", image: "Images/th_siroscarthesecond_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "transpondersnail", name: "Transponder Snail", rarity: "Legendary", desc: "Grants extra resources on pickup, and teammates with this Sprite get some too.", image: "Images/th_transpondersnail_basic.webp", variants: [{ key: "basic", name: "Basic" }] },
+    { id: "plundarrgh", name: "Plundarrgh", rarity: "Mythic", desc: "Opening Chests boosts your Pickaxe and movement speed.", image: "Images/th_plundarrgh_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "minimiku", name: "Mini Miku", rarity: "Mythic", desc: "Grants a Friendship Bubble when you emote with other players.", image: "Images/th_minimiku_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
+    { id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", desc: "Grants a random item at each level, exploding at Mythic rarity and extracting.", image: "Images/th_sweetdreams_basic.webp", variants: [{ key: "basic", name: "Basic" }] },
+    { id: "zee", name: "Zee", rarity: "Mythic", desc: "Grants regenerating Zero Point dash charges.", image: "Images/th_zee_basic.webp", variants: [{ key: "basic", name: "Basic" }] }
   ],
   c7s4: [
     { id: "jonesy", name: "Jonesy", rarity: "Rare", desc: "Recovers health or shield a short while after you take damage.", image: "Images/s4_jonesy_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
@@ -626,7 +648,51 @@ const SPRITE_DATA = {
   ]
 };
 
-/* ================= RENDER LOGIC ================= */
+/* ================= TREASURE DATA ================= */
+const TREASURE_DATA = [
+  { week: 1, title: "WEEK 1", items: [
+    { name: "Solid Gold Rugahand", type: "Outfit", rate: "1 in 781,250", img: "Images/treasure_rugahand.webp" },
+    { name: "Golden Llama Crew", type: "Car", rate: "1 in 7,813", img: "Images/treasure_llama_car.webp" },
+    { name: "Solid Gold Gauntlets", type: "Pickaxe", rate: "1 in 568", img: "Images/treasure_gauntlets.webp" },
+    { name: "NO TRESPASSING", type: "Jam Track", rate: "1 in 381", img: "Images/treasure_notrespassing.webp" },
+    { name: "Plunder in Paradise", type: "Loading Screen", rate: "1 in 272", img: "Images/treasure_plunder.webp" },
+    { name: "Pirate Shop Access", type: "Item Shop Token x2", rate: "1 in 137,500", img: "Images/treasure_pirate_shop.webp" }
+  ]},
+  { week: 2, title: "WEEK 2", items: [
+    { name: "Solid Gold Lil Uzi Vert", type: "Outfit", rate: "1 in 781,250", img: "Images/treasure_uzi.webp" },
+    { name: "Golden Llama Crew", type: "Car", rate: "1 in 7,813", img: "Images/treasure_llama_car.webp" },
+    { name: "Diamond and Gold", type: "Back Bling", rate: "1 in 568", img: "Images/treasure_diamond.webp" },
+    { name: "London", type: "Jam Track", rate: "1 in 381", img: "Images/treasure_london.webp" },
+    { name: "So Kawaii", type: "Loading Screen", rate: "1 in 272", img: "Images/treasure_kawaii.webp" },
+    { name: "Pirate Shop Access", type: "Item Shop Token x2", rate: "1 in 137,500", img: "Images/treasure_pirate_shop.webp" }
+  ]},
+  { week: 3, title: "WEEK 3", items: [
+    { name: "Solid Gold Miku", type: "Outfit", rate: "1 in 781,250", img: "Images/treasure_miku.webp" },
+    { name: "Golden Llama Crew", type: "Car", rate: "1 in 7,813", img: "Images/treasure_llama_car.webp" },
+    { name: "Miku's Takarabako", type: "Back Bling", rate: "1 in 568", img: "Images/treasure_miku_box.webp" },
+    { name: "PPPP", type: "Jam Track", rate: "1 in 381", img: "Images/treasure_pppp.webp" },
+    { name: "May Fortune Find You", type: "Loading Screen", rate: "1 in 272", img: "Images/treasure_fortune.webp" },
+    { name: "Pirate Shop Access", type: "Item Shop Token x2", rate: "1 in 137,500", img: "Images/treasure_pirate_shop.webp" }
+  ]},
+  { week: 4, title: "WEEK 4", items: [
+    { name: "Solid Gold Kasane Teto", type: "Outfit", rate: "1 in 781,250", img: "Images/treasure_teto.webp" },
+    { name: "Golden Llama Crew", type: "Car", rate: "1 in 7,813", img: "Images/treasure_llama_car.webp" },
+    { name: "Solid Gold High Tide and Wavecutter", type: "Back Bling", rate: "1 in 568", img: "Images/treasure_hightide.webp" },
+    { name: "Wellerman", type: "Jam Track", rate: "1 in 381", img: "Images/treasure_wellerman.webp" },
+    { name: "Oscar's Wraps", type: "Loading Screen", rate: "1 in 272", img: "Images/treasure_oscar.webp" },
+    { name: "Pirate Shop Access", type: "Item Shop Token x2", rate: "1 in 137,500", img: "Images/treasure_pirate_shop.webp" }
+  ]},
+  { week: 5, title: "WEEK 5", items: [
+    { name: "Solid Gold Captain X", type: "Outfit", rate: "1 in 781,250", img: "Images/treasure_captain.webp" },
+    { name: "Golden Llama Crew - Sleek", type: "Car", rate: "1 in 7,813", img: "Images/treasure_llama_sleek.webp" },
+    { name: "Solid Gold Roasted Meat", type: "Back Bling", rate: "1 in 568", img: "Images/treasure_meat.webp" },
+    { name: "I Follow Rivers (The Magician Remix)", type: "Jam Track", rate: "1 in 381", img: "Images/treasure_rivers.webp" },
+    { name: "Jones and the Straw Hats", type: "Loading Screen", rate: "1 in 272", img: "Images/treasure_jones.webp" },
+    { name: "Pirate Shop Access", type: "Item Shop Token x2", rate: "1 in 137,500", img: "Images/treasure_pirate_shop.webp" }
+  ]}
+];
+
+/* ================= RENDER SPRITES ================= */
 function renderSpritePlaza() {
   renderSeasonTabs();
   const container = document.getElementById("spriteSections");
@@ -644,7 +710,6 @@ function renderSpritePlaza() {
   sprites.forEach(s => {
     if (q && !s.name.toLowerCase().includes(q)) return;
     
-    // Check if any variant matches filter
     let hasMatch = false;
     s.variants.forEach(v => {
       const st = getVariantState(s.id, v.key);
@@ -678,7 +743,6 @@ function renderSpritePlaza() {
       card.dataset.type = v.key;
       card.dataset.state = state;
 
-      // If the specific variant image fails, fallback to the main sprite image
       const imgSrc = `Images/${store.activeSeason === 'mini' ? 'th' : store.activeSeason === 'c7s4' ? 's4' : 's3'}_${s.id}_${v.key}.webp`;
 
       card.innerHTML = `
@@ -744,41 +808,88 @@ function renderProfile() {
   document.getElementById("pTotal").textContent = total;
 }
 
+/* ================= RENDER TREASURE (NEW TICK SYSTEM) ================= */
 function renderTreasureHunt() {
   const wrap = document.getElementById("treasureWeeks");
   wrap.innerHTML = "";
   
   TREASURE_DATA.forEach(week => {
-    const sec = document.createElement("div");
-    sec.className = "week-section";
+    const group = document.createElement("div");
+    group.className = "treasure-group";
     
-    sec.innerHTML = `
-      <div class="week-title">${week.title}</div>
-      <div class="treasure-grid"></div>
+    group.innerHTML = `
+      <div class="treasure-group-header">
+        <div>
+          <div class="treasure-group-title">${week.title}</div>
+        </div>
+      </div>
+      <div class="treasure-cards-grid"></div>
     `;
     
-    const grid = sec.querySelector(".treasure-grid");
+    const grid = group.querySelector(".treasure-cards-grid");
     
-    week.items.forEach(item => {
+    week.items.forEach((item, index) => {
+      const itemKey = `treasure_${week.week}_${index}`;
+      const isFound = store.ticks[itemKey] === "found";
+      
       const card = document.createElement("div");
-      card.className = "treasure-card";
+      card.className = "treasure-item-card";
+      card.dataset.state = isFound ? "owned" : "missing";
       
       card.innerHTML = `
-        <img src="${item.img}" class="treasure-card-img" onerror="this.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='">
-        <div class="treasure-card-name">${item.name}</div>
-        <div class="treasure-card-rate">📦 ${item.rate}</div>
+        <img src="${item.img}" class="treasure-item-img" onerror="this.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='">
+        <div class="treasure-item-name">${item.name}</div>
+        <div class="treasure-item-type">${item.type}</div>
+        <div class="treasure-item-rate">📦 ${item.rate}</div>
+        <div class="treasure-item-status">${isFound ? "FOUND ✅" : "MISSING"}</div>
       `;
       
-      if (item.found) {
-        card.style.borderColor = "var(--gold)";
-        card.style.background = "rgba(250, 204, 21, 0.05)";
-      }
+      card.onclick = () => {
+        if (store.ticks[itemKey] === "found") {
+          delete store.ticks[itemKey];
+        } else {
+          store.ticks[itemKey] = "found";
+        }
+        saveStore();
+        renderTreasureHunt();
+      };
       
       grid.appendChild(card);
     });
     
-    wrap.appendChild(sec);
+    wrap.appendChild(group);
   });
+}
+
+/* ================= COUNTDOWN LOGIC ================= */
+function startCountdown() {
+  // Set the date we're counting down to (Dec 5, 2026 22:30:00)
+  const countDownDate = new Date("Dec 5, 2026 22:30:00").getTime();
+
+  // Update the count down every 1 second
+  const x = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = countDownDate - now;
+
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("cd-days").innerText = "0";
+      document.getElementById("cd-hours").innerText = "0";
+      document.getElementById("cd-mins").innerText = "0";
+      document.getElementById("cd-secs").innerText = "0";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("cd-days").innerText = days;
+    document.getElementById("cd-hours").innerText = hours;
+    document.getElementById("cd-mins").innerText = minutes;
+    document.getElementById("cd-secs").innerText = seconds;
+  }, 1000);
 }
 
 /* ================= MODAL ================= */
@@ -799,6 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSpritePlaza();
   renderProfile();
   renderTreasureHunt();
+  startCountdown();
   switchTab('home');
   document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
 });
