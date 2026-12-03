@@ -239,7 +239,7 @@ transition: all 0.2s;
 
 /* PROFILE & SETTINGS */
 .profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; background: var(--card-bg); padding: 24px; border-radius: 20px; border: 1px solid var(--border); }
-.profile-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--purple); border: 3px solid var(--purple-light); }
+.profile-avatar { width: 88px; height: 88px; flex:0 0 88px; border-radius: 50%; object-fit: cover; background: var(--purple); border: 3px solid var(--purple-light); }
 .profile-name-container { display: flex; align-items: center; gap: 8px; }
 .profile-name { font-size: 1.4rem; font-weight: 800; }
 .verified-tick { width: 20px; height: 20px; object-fit: contain; display: none; }
@@ -281,8 +281,10 @@ transition: all 0.2s;
 .modal-rarity { font-size: 0.9rem; color: var(--purple-light); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
 .modal-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
 
-.epic-link-action { padding:6px 12px; min-height:48px; max-width:230px; width:100%; }
-.epic-link-action img { display:block; width:100%; max-width:190px; height:34px; object-fit:contain; margin:auto; }
+.epic-link-action { padding:8px 14px; min-height:76px; max-width:430px; width:100%; margin:0 auto; background:#fff; }
+.epic-button-image { display:block; width:100%; max-width:390px; height:auto; max-height:62px; object-fit:contain; margin:auto; }
+.profile-upload-btn { background:var(--card-bg); border:1px solid var(--border); color:var(--text); }
+.profile-upload-btn:hover { border-color:var(--purple); }
 .guide-sprite-image { display:block; width:100%; max-width:190px; height:150px; object-fit:contain; margin:8px auto 16px; }
 .guide-step { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin-top:12px; }
 .guide-variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
@@ -305,7 +307,7 @@ transition: all 0.2s;
 <input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
 <button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
 <div class="divider"><span>OR</span></div>
-<button class="epic-signin" type="button" onclick="loginWithEpic()"><span class="epic-mark"><strong>EPIC</strong><small>GAMES</small></span><span>Sign in with Epic</span></button>
+<button class="epic-signin" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-button-image" src="Images/epic_button.webp" alt="Sign in with Epic"></button>
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
@@ -433,21 +435,21 @@ transition: all 0.2s;
 <!-- CHANNELS -->
 <section class="section" id="channels">
 <div class="section-header"><h2>Join Our Community</h2></div>
-<a href="https://discord.gg/YOUR_INVITE" target="_blank" class="channel-card">
+<a href="https://discord.gg/qhnKhA5aBs" target="_blank" rel="noopener" class="channel-card">
 <img src="Images/discord_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#5865F2; color:#fff;'>🎮</div>'">
 <div class="channel-info">
 <h3>Discord</h3>
 <p>Join our official server for events and trading.</p>
 </div>
 </a>
-<a href="https://t.me/YOUR_CHANNEL" target="_blank" class="channel-card">
+<a href="https://t.me/Fortnite_Plaza_Official" target="_blank" rel="noopener" class="channel-card">
 <img src="Images/telegram_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#0088cc; color:#fff;'>✈️</div>'">
 <div class="channel-info">
 <h3>Telegram</h3>
 <p>Get the latest Fortnite Plaza news and updates.</p>
 </div>
 </a>
-<a href="https://ble.ir/YOUR_CHANNEL" target="_blank" class="channel-card">
+<a href="https://ble.ir/Fortnite_Plaza_Official" target="_blank" rel="noopener" class="channel-card">
 <img src="Images/bale_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#00A693; color:#fff;'>🇮🇷</div>'">
 <div class="channel-info">
 <h3>Bale</h3>
@@ -459,7 +461,7 @@ transition: all 0.2s;
 <!-- PROFILE -->
 <section class="section" id="profile">
 <div class="profile-header">
-<img src="Images/profile.webp" class="profile-avatar" onerror="this.src='https://spritecatch.com/images/sprites/jonesy.webp'">
+<img src="Images/profile.webp" class="profile-avatar" id="profileAvatar" alt="Profile picture" onerror="this.onerror=null; this.src='https://spritecatch.com/images/sprites/jonesy.webp'">
 <div>
 <div class="profile-name-container">
 <div class="profile-name" id="displayName">Guest</div>
@@ -475,7 +477,9 @@ transition: all 0.2s;
 </div>
 
 <div class="action-btns">
-<button class="action-btn epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><span class="epic-mark"><strong>EPIC</strong><small>GAMES</small></span><span class="epic-label">Sign in with Epic</span></button>
+<input type="file" id="profileAvatarInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
+<button class="action-btn profile-upload-btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 Upload Profile Picture</button>
+<button class="action-btn epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-button-image" src="Images/epic_button.webp" alt="Sign in with Epic"></button>
 <button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
 </div>
@@ -550,13 +554,43 @@ function setTheme(theme, button) {
   document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn === button || btn.textContent.toLowerCase().includes(theme)));
 }
 
-function updateProfileUI(name, isVerified) {
+function updateProfileUI(name, isVerified, avatar) {
   const nameEl = document.getElementById("displayName");
   const typeEl = document.getElementById("displayType");
   const tick = document.getElementById("verifiedTick");
   if (nameEl) nameEl.textContent = name || "Guest";
   if (typeEl) typeEl.textContent = isVerified ? "Epic Games Account" : "Guest Account";
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
+  const avatarEl = document.getElementById("profileAvatar");
+  if (avatarEl && avatar) avatarEl.src = avatar;
+}
+
+function uploadProfilePicture(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { alert("Please choose an image file."); event.target.value = ""; return; }
+  if (file.size > 5 * 1024 * 1024) { alert("Please choose an image smaller than 5 MB."); event.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 512 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      const avatar = canvas.toDataURL("image/jpeg", 0.82);
+      const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
+      saved.avatar = avatar;
+      localStorage.setItem("fortnitePlazaUser", JSON.stringify(saved));
+      const avatarEl = document.getElementById("profileAvatar");
+      if (avatarEl) avatarEl.src = avatar;
+    };
+    image.onerror = () => alert("Could not load that image. Please try another one.");
+    image.src = reader.result;
+  };
+  reader.onerror = () => alert("Could not read that image. Please try again.");
+  reader.readAsDataURL(file);
 }
 
 function logoutUser() {
@@ -579,7 +613,7 @@ const savedUser = localStorage.getItem("fortnitePlazaUser");
 if (savedUser) {
 const user = JSON.parse(savedUser);
 document.getElementById("login-gate").classList.add("hidden");
-updateProfileUI(user.name, user.isVerified);
+updateProfileUI(user.name, user.isVerified, user.avatar);
 }
 
 const savedTheme = localStorage.getItem('fortnitePlazaTheme') || 'dark';
@@ -592,7 +626,7 @@ if(b.textContent.toLowerCase().includes(savedTheme)) b.classList.add('active');
 function enterAsGuest() {
 const nameInput = document.getElementById("guestNameInput").value.trim();
 if (!nameInput) return alert("Please enter a guest name.");
-const user = { name: nameInput, isVerified: false };
+const user = { name: nameInput, isVerified: false, avatar: "" };
 localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
 document.getElementById("login-gate").classList.add("hidden");
 updateProfileUI(user.name, false);
@@ -1038,4 +1072,4 @@ document.getElementById("filterBtn").classList.toggle("active", store.filter !==
 });
 </script>
 </body>
-  </html>
+</html>
