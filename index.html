@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
+<meta ="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Fortnite Plaza</title>
 <style>
@@ -63,8 +63,13 @@ padding: 24px; text-align: center; transition: opacity 0.4s;
 .divider { display: flex; align-items: center; width: 100%; max-width: 320px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.8rem; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .divider span { padding: 0 12px; }
-.epic-signin { display:flex; align-items:center; justify-content:center; gap:16px; width:min(100%, 430px); min-height:88px; margin:0 auto 18px; padding:12px 20px; border:1px solid #333; border-radius:14px; background:#fff; color:#111; font-size:clamp(1.05rem,4vw,1.8rem); font-weight:900; cursor:pointer; }
+.epic-signin { display:flex; align-items:center; justify-content:center; gap:18px; width:min(100%, 540px); min-height:104px; margin:0 auto 18px; padding:14px 28px; border:1px solid #333; border-radius:24px; background:#fff; color:#111; font-size:clamp(1.2rem,4.5vw,2rem); font-weight:900; cursor:pointer; box-sizing:border-box; }
 .epic-signin:hover { filter:brightness(.94); }
+.epic-signin .epic-logo-image { display:block; width:76px; height:76px; flex:0 0 76px; object-fit:contain; }
+.epic-signin .epic-button-label { display:block; line-height:1.1; text-align:left; white-space:nowrap; }
+.epic-link-action { max-width:540px; width:100%; min-height:104px; margin:0 auto; }
+.profile-reset-btn { background:transparent; border:1px solid var(--border); color:var(--text-muted); }
+.profile-reset-btn:hover { border-color:var(--purple); color:var(--text); }
 .epic-mark { width:58px; height:58px; flex:0 0 58px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#242424; color:#fff; border-radius:7px; clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%); font-weight:1000; line-height:1; }
 .epic-mark strong { font-size:1.35rem; letter-spacing:-1px; }
 .epic-mark small { font-size:.62rem; margin-top:4px; letter-spacing:.3px; }
@@ -292,7 +297,7 @@ transition: all 0.2s;
 .suggestion-contacts { display:grid; gap:10px; margin-top:16px; }
 .suggestion-submit { width:100%; padding:15px; border:0; border-radius:12px; background:var(--purple); color:white; font-weight:800; font-size:1rem; cursor:pointer; }
 .suggestion-note { color:var(--text-muted); font-size:.8rem; line-height:1.45; margin-top:10px; }
-@media (max-width:380px) { .treasure-cards-grid { grid-template-columns:minmax(0,1fr); } .epic-signin { gap:10px; padding:10px; } }
+@media (max-width:380px) { .treasure-cards-grid { grid-template-columns:minmax(0,1fr); } .epic-signin { gap:12px; padding:12px 16px; min-height:88px; } .epic-signin .epic-logo-image { width:64px; height:64px; flex-basis:64px; } .epic-signin .epic-button-label { font-size:1.15rem; } }
 .suggestion-contact { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:700; }
 .suggestion-contact:hover { border-color:var(--purple); }
 
@@ -307,7 +312,7 @@ transition: all 0.2s;
 <input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
 <button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
 <div class="divider"><span>OR</span></div>
-<button class="epic-signin" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-button-image" src="Images/epic_button.webp" alt="Sign in with Epic"></button>
+<button class="epic-signin" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-logo-image" src="Images/epic_button.webp" alt=""><span class="epic-button-label">Sign in with Epic</span></button>
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
@@ -479,7 +484,8 @@ transition: all 0.2s;
 <div class="action-btns">
 <input type="file" id="profileAvatarInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
 <button class="action-btn profile-upload-btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 Upload Profile Picture</button>
-<button class="action-btn epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-button-image" src="Images/epic_button.webp" alt="Sign in with Epic"></button>
+<button class="action-btn profile-reset-btn" type="button" onclick="resetProfilePicture()">↩️ Use Default Profile Picture</button>
+<button class="action-btn epic-signin epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-logo-image" src="Images/epic_button.webp" alt=""><span class="epic-button-label">Sign in with Epic</span></button>
 <button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
 </div>
@@ -562,7 +568,7 @@ function updateProfileUI(name, isVerified, avatar) {
   if (typeEl) typeEl.textContent = isVerified ? "Epic Games Account" : "Guest Account";
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
   const avatarEl = document.getElementById("profileAvatar");
-  if (avatarEl && avatar) avatarEl.src = avatar;
+  if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
 }
 
 function uploadProfilePicture(event) {
@@ -591,6 +597,16 @@ function uploadProfilePicture(event) {
   };
   reader.onerror = () => alert("Could not read that image. Please try again.");
   reader.readAsDataURL(file);
+}
+
+function resetProfilePicture() {
+  const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
+  delete saved.avatar;
+  localStorage.setItem("fortnitePlazaUser", JSON.stringify(saved));
+  const avatarEl = document.getElementById("profileAvatar");
+  if (avatarEl) avatarEl.src = "Images/profile.webp";
+  const input = document.getElementById("profileAvatarInput");
+  if (input) input.value = "";
 }
 
 function logoutUser() {
