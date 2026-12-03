@@ -63,7 +63,16 @@ padding: 24px; text-align: center; transition: opacity 0.4s;
 .divider { display: flex; align-items: center; width: 100%; max-width: 320px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.8rem; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .divider span { padding: 0 12px; }
-.epic-btn-img { display:block; width:auto; max-width:min(210px, 78vw); height:42px; object-fit:contain; cursor:pointer; transition:transform .2s; margin:0 auto 18px; }
+.epic-signin { display:flex; align-items:center; justify-content:center; gap:16px; width:min(100%, 430px); min-height:88px; margin:0 auto 18px; padding:12px 20px; border:1px solid #333; border-radius:14px; background:#fff; color:#111; font-size:clamp(1.05rem,4vw,1.8rem); font-weight:900; cursor:pointer; }
+.epic-signin:hover { filter:brightness(.94); }
+.epic-mark { width:58px; height:58px; flex:0 0 58px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#242424; color:#fff; border-radius:7px; clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%); font-weight:1000; line-height:1; }
+.epic-mark strong { font-size:1.35rem; letter-spacing:-1px; }
+.epic-mark small { font-size:.62rem; margin-top:4px; letter-spacing:.3px; }
+.epic-link-action { display:flex; align-items:center; justify-content:center; width:100%; max-width:430px; min-height:76px; padding:10px 16px; background:#fff; color:#111; border:1px solid #333; border-radius:14px; }
+.epic-link-action .epic-mark { width:48px; height:48px; flex-basis:48px; }
+.epic-link-action .epic-mark strong { font-size:1.08rem; }
+.epic-link-action .epic-mark small { font-size:.52rem; }
+.epic-link-action .epic-label { color:#111; font-size:clamp(1rem,3.8vw,1.5rem); font-weight:900; white-space:normal; }
 
 /* HEADER & MENU */
 header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
@@ -213,12 +222,12 @@ transition: all 0.2s;
 .treasure-group-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
 .treasure-group-sub { font-size: 0.7rem; color: var(--text-muted); }
 
-.treasure-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.treasure-item-card { background: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+.treasure-cards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; min-width:0; }
+.treasure-item-card { min-width:0; width:100%; box-sizing:border-box; overflow:hidden; background: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
 .treasure-item-card:hover { transform: translateY(-2px); }
 
-.treasure-item-img { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 8px; display: block; }
-.treasure-item-name { font-size: 0.75rem; font-weight: 800; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.treasure-item-img { width:min(100%,80px); height:80px; object-fit:contain; margin:0 auto 8px; display:block; }
+.treasure-item-name { font-size:0.75rem; font-weight:800; margin-bottom:2px; white-space:normal; overflow-wrap:anywhere; line-height:1.25; min-height:2.5em; }
 .treasure-item-type { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 6px; }
 .treasure-item-rate { font-size: 0.6rem; color: #22c55e; font-weight: 700; }
 
@@ -279,6 +288,9 @@ transition: all 0.2s;
 .guide-variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .guide-variant { background:rgba(124,0,255,.12); border:1px solid var(--purple); border-radius:9px; padding:7px 10px; font-size:.78rem; font-weight:700; }
 .suggestion-contacts { display:grid; gap:10px; margin-top:16px; }
+.suggestion-submit { width:100%; padding:15px; border:0; border-radius:12px; background:var(--purple); color:white; font-weight:800; font-size:1rem; cursor:pointer; }
+.suggestion-note { color:var(--text-muted); font-size:.8rem; line-height:1.45; margin-top:10px; }
+@media (max-width:380px) { .treasure-cards-grid { grid-template-columns:minmax(0,1fr); } .epic-signin { gap:10px; padding:10px; } }
 .suggestion-contact { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:700; }
 .suggestion-contact:hover { border-color:var(--purple); }
 
@@ -293,7 +305,7 @@ transition: all 0.2s;
 <input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
 <button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
 <div class="divider"><span>OR</span></div>
-<img src="Images/epic_button.webp" class="epic-btn-img" onclick="loginWithEpic()" onerror="this.onerror=null; this.outerHTML='<button class=\"gate-btn\" style=\"background:#0074e4\" onclick=\"loginWithEpic()\">Login with Epic Games</button>'">
+<button class="epic-signin" type="button" onclick="loginWithEpic()"><span class="epic-mark"><strong>EPIC</strong><small>GAMES</small></span><span>Sign in with Epic</span></button>
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
@@ -463,7 +475,7 @@ transition: all 0.2s;
 </div>
 
 <div class="action-btns">
-<button class="action-btn btn-epic epic-link-action" onclick="loginWithEpic()" aria-label="Link Epic Account"><img src="Images/epic_button.webp" alt="Link Epic Account"></button>
+<button class="action-btn epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><span class="epic-mark"><strong>EPIC</strong><small>GAMES</small></span><span class="epic-label">Sign in with Epic</span></button>
 <button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
 </div>
@@ -473,11 +485,8 @@ transition: all 0.2s;
 <section class="section" id="suggestions">
 <div class="section-header"><h2>Suggestions & Bug Reports</h2></div>
 <textarea id="suggestionText" style="width:100%; min-height:150px; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:16px; color:var(--text); outline:none; font-family:inherit;" placeholder="Write your suggestion or bug report..."></textarea>
-<div class="suggestion-contacts">
-<a class="suggestion-contact" id="suggestionEmail" href="#" onclick="return sendSuggestionEmail()">✉️ Send by Email</a>
-<a class="suggestion-contact" href="https://ble.ir/midnightskeleton" target="_blank" rel="noopener">💬 Contact on Bale · @midnightskeleton</a>
-<a class="suggestion-contact" href="https://t.me/MidnightSkeleton" target="_blank" rel="noopener">✈️ Contact on Telegram · @MidnightSkeleton</a>
-</div>
+<button class="suggestion-submit" type="button" onclick="submitSuggestion()">Submit suggestion</button>
+<p class="suggestion-note">Your suggestion will be delivered to the site owner's email, Bale and Telegram after the secure submission endpoint is configured.</p>
 </section>
 </main>
 
@@ -609,18 +618,35 @@ function loginWithEpic() {
   window.location.href = `https://www.epicgames.com/id/authorize?${params.toString()}`;
 }
 
-// Edit this address to receive suggestions by email.
-const SUGGESTION_EMAIL = "YOUR_EMAIL_HERE";
-function sendSuggestionEmail() {
-  const message = document.getElementById("suggestionText").value.trim();
-  if (!message) { alert("Please write your suggestion first."); return false; }
-  if (!SUGGESTION_EMAIL || SUGGESTION_EMAIL === "YOUR_EMAIL_HERE") {
-    alert("Please add your email address to SUGGESTION_EMAIL in the code first.");
-    return false;
+// Configure this with your deployed backend endpoint. A static GitHub Pages site
+// cannot securely send the same message to email, Bale and Telegram by itself.
+const SUGGESTION_API_URL = "YOUR_BACKEND_ENDPOINT_HERE";
+async function submitSuggestion() {
+  const field = document.getElementById("suggestionText");
+  const message = field.value.trim();
+  if (!message) { alert("Please write your suggestion first."); return; }
+  if (!SUGGESTION_API_URL || SUGGESTION_API_URL === "YOUR_BACKEND_ENDPOINT_HERE") {
+    alert("Suggestion delivery is not connected yet. A backend endpoint is required to send to email, Bale and Telegram without redirecting users.");
+    return;
   }
-  const subject = encodeURIComponent("Fortnite Plaza Suggestion / Bug Report");
-  window.location.href = `mailto:${SUGGESTION_EMAIL}?subject=${subject}&body=${encodeURIComponent(message)}`;
-  return false;
+  const button = document.querySelector(".suggestion-submit");
+  button.disabled = true;
+  button.textContent = "Sending...";
+  try {
+    const response = await fetch(SUGGESTION_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+    if (!response.ok) throw new Error("Submission failed");
+    field.value = "";
+    alert("Suggestion submitted successfully!");
+  } catch (error) {
+    alert("Could not send your suggestion. Please try again later.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit suggestion";
+  }
 }
 
 /* ================= STATE ================= */
@@ -905,6 +931,7 @@ function renderTreasureHunt() {
   TREASURE_DATA.forEach(week => {
     const group = document.createElement("div");
     group.className = "treasure-group";
+    group.dataset.week = String(week.week);
     group.innerHTML = `<div class="treasure-group-header"><div><div class="treasure-group-title">${week.title}</div></div></div><div class="treasure-cards-grid"></div>`;
     const grid = group.querySelector(".treasure-cards-grid");
     week.items.forEach((item, index) => {
@@ -913,7 +940,7 @@ function renderTreasureHunt() {
       const card = document.createElement("div");
       card.className = "treasure-item-card";
       card.dataset.state = isFound ? "owned" : "missing";
-      card.innerHTML = `<img src="${item.img}" class="treasure-item-img" alt="${item.name}" onerror="this.onerror=null;this.style.opacity='.25'"><div class="treasure-item-name">${item.name}</div><div class="treasure-item-type">${item.type}</div><div class="treasure-item-rate">📦 ${item.rate}</div><div class="treasure-item-status">${isFound ? "FOUND ✅" : "MISSING"}</div>`;
+      card.innerHTML = `<img src="${item.img}" class="treasure-item-img" alt="${item.name}" onerror="this.onerror=null;this.style.display='none'"><div class="treasure-item-name">${item.name}</div><div class="treasure-item-type">${item.type}</div><div class="treasure-item-rate">📦 ${item.rate}</div><div class="treasure-item-status">${isFound ? "FOUND ✅" : "MISSING"}</div>`;
       card.addEventListener("click", () => {
         if (item.name === "Pirate Shop Access" || item.type.toLowerCase().includes("token")) {
           const tokenKeys = [];
@@ -1011,4 +1038,4 @@ document.getElementById("filterBtn").classList.toggle("active", store.filter !==
 });
 </script>
 </body>
-</html>
+  </html>
