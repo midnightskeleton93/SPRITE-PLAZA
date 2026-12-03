@@ -63,7 +63,7 @@ padding: 24px; text-align: center; transition: opacity 0.4s;
 .divider { display: flex; align-items: center; width: 100%; max-width: 320px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.8rem; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .divider span { padding: 0 12px; }
-.epic-btn-img { width: 100%; max-width: 320px; cursor: pointer; transition: transform 0.2s; }
+.epic-btn-img { display:block; width:auto; max-width:min(210px, 78vw); height:42px; object-fit:contain; cursor:pointer; transition:transform .2s; margin:0 auto 18px; }
 
 /* HEADER & MENU */
 header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
@@ -272,9 +272,15 @@ transition: all 0.2s;
 .modal-rarity { font-size: 0.9rem; color: var(--purple-light); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
 .modal-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
 
-.epic-link-action { padding: 8px; min-height: 58px; background: #0074e4; }
-.epic-link-action img { display:block; width:100%; max-width:260px; max-height:44px; object-fit:contain; margin:auto; }
-.suggestion-status { color:var(--text-muted); font-size:.8rem; margin-top:10px; line-height:1.4; }
+.epic-link-action { padding:6px 12px; min-height:48px; max-width:230px; width:100%; }
+.epic-link-action img { display:block; width:100%; max-width:190px; height:34px; object-fit:contain; margin:auto; }
+.guide-sprite-image { display:block; width:100%; max-width:190px; height:150px; object-fit:contain; margin:8px auto 16px; }
+.guide-step { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin-top:12px; }
+.guide-variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.guide-variant { background:rgba(124,0,255,.12); border:1px solid var(--purple); border-radius:9px; padding:7px 10px; font-size:.78rem; font-weight:700; }
+.suggestion-contacts { display:grid; gap:10px; margin-top:16px; }
+.suggestion-contact { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:700; }
+.suggestion-contact:hover { border-color:var(--purple); }
 
 </style>
 </head>
@@ -287,7 +293,7 @@ transition: all 0.2s;
 <input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
 <button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
 <div class="divider"><span>OR</span></div>
-<img src="Images/epic_button.webp" class="epic-btn-img" onclick="loginWithEpic()" onerror="this.outerHTML='<button class='gate-btn' style='background:#0074e4' onclick='loginWithEpic()'>Login with Epic Games</button>'">
+<img src="Images/epic_button.webp" class="epic-btn-img" onclick="loginWithEpic()" onerror="this.onerror=null; this.outerHTML='<button class=\"gate-btn\" style=\"background:#0074e4\" onclick=\"loginWithEpic()\">Login with Epic Games</button>'">
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
@@ -466,11 +472,12 @@ transition: all 0.2s;
 <!-- SUGGESTIONS -->
 <section class="section" id="suggestions">
 <div class="section-header"><h2>Suggestions & Bug Reports</h2></div>
-<p style="color:var(--text-muted); margin-bottom: 20px;">Have an idea for the site or found a bug? Let us know!</p>
-<textarea id="suggestionText" style="width:100%; min-height:150px; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:16px; color:var(--text); outline:none; font-family:inherit; margin-bottom:16px;" placeholder="Describe your idea or the bug you found..."></textarea>
-<button class="action-btn btn-epic" onclick="submitSuggestion()">📤 Save Suggestion</button>
-<p class="suggestion-status" id="suggestionStatus">Suggestions are saved on this device. They are not sent to the site owner until a submission service or email address is configured.</p>
-<button class="action-btn btn-suggest" style="margin-top:10px" onclick="exportSuggestions()">⬇️ Export My Suggestions</button>
+<textarea id="suggestionText" style="width:100%; min-height:150px; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:16px; color:var(--text); outline:none; font-family:inherit;" placeholder="Write your suggestion or bug report..."></textarea>
+<div class="suggestion-contacts">
+<a class="suggestion-contact" id="suggestionEmail" href="#" onclick="return sendSuggestionEmail()">✉️ Send by Email</a>
+<a class="suggestion-contact" href="https://ble.ir/midnightskeleton" target="_blank" rel="noopener">💬 Contact on Bale · @midnightskeleton</a>
+<a class="suggestion-contact" href="https://t.me/MidnightSkeleton" target="_blank" rel="noopener">✈️ Contact on Telegram · @MidnightSkeleton</a>
+</div>
 </section>
 </main>
 
@@ -480,11 +487,9 @@ transition: all 0.2s;
     <button class="guide-close" type="button" onclick="closeGuide()" aria-label="Close">×</button>
     <h2 id="guideTitle">Sprite Guide</h2>
     <div id="guideRarity" class="sprite-header-rarity"></div>
-    <p id="guideDescription"></p>
-    <div class="guide-step"><strong>Variant status</strong>
-      <ul><li><b>Missing</b> — not collected yet.</li><li><b>Owned</b> — you have collected it.</li><li><b>Mastered</b> — you have mastered this variant.</li><li><b>Lost</b> — mark a variant you no longer have.</li></ul>
-    </div>
-    <div class="guide-step"><strong>How to update it</strong><p>Tap a variant card to cycle through Missing → Owned → Mastered → Lost → Missing. Your progress is saved on this device.</p></div>
+    <img id="guideSpriteImage" class="guide-sprite-image" alt="Sprite">
+    <div class="guide-step"><strong>Sprite Ability</strong><p id="guideDescription"></p></div>
+    <div class="guide-step"><strong>Variant Ability</strong><div id="guideVariants" class="guide-variants"></div></div>
   </div>
 </div>
 
@@ -558,52 +563,18 @@ function loginWithEpic() {
   window.location.href = `https://www.epicgames.com/id/authorize?${params.toString()}`;
 }
 
-function submitSuggestion() {
-  const field = document.getElementById("suggestionText");
-  const message = field.value.trim();
-  if (!message) { alert("Please write a suggestion first."); return; }
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem("fortnitePlazaSuggestions") || "[]"); } catch (e) {}
-  list.push({ message, createdAt: new Date().toISOString(), user: localStorage.getItem("fortnitePlazaUser") || "Guest" });
-  localStorage.setItem("fortnitePlazaSuggestions", JSON.stringify(list));
-  field.value = "";
-  document.getElementById("suggestionStatus").textContent = `Saved on this device (${list.length} saved). Use Export My Suggestions to send the file to the site owner.`;
-}
-function exportSuggestions() {
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem("fortnitePlazaSuggestions") || "[]"); } catch (e) {}
-  if (!list.length) { alert("You have no saved suggestions yet."); return; }
-  const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a"); a.href = url; a.download = "fortnite-plaza-suggestions.json"; a.click();
-  URL.revokeObjectURL(url);
-}
-
-function logoutUser() {
-localStorage.removeItem("fortnitePlazaUser");
-document.getElementById("login-gate").classList.remove("hidden");
-document.getElementById("displayName").textContent = "Guest";
-document.getElementById("displayType").textContent = "Guest Account";
-document.getElementById("verifiedTick").style.display = "none";
-}
-
-function updateProfileUI(name, isVerified) {
-document.getElementById("displayName").textContent = name;
-document.getElementById("displayType").textContent = isVerified ? "Verified Trader" : "Guest Account";
-document.getElementById("verifiedTick").style.display = isVerified ? "block" : "none";
-}
-
-function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); document.getElementById("sidebarOverlay").classList.toggle("open"); }
-function setTheme(theme, btn) { document.documentElement.setAttribute('data-theme', theme); document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); localStorage.setItem('fortnitePlazaTheme', theme); }
-function switchTab(tabId) {
-  document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-  const target = document.getElementById(tabId);
-  if (!target) return;
-  target.classList.add('active');
-  const navBtn = document.querySelector(`.nav-item[data-target="${tabId}"]`);
-  if (navBtn) navBtn.classList.add('active');
-  window.scrollTo(0, 0);
+// Edit this address to receive suggestions by email.
+const SUGGESTION_EMAIL = "YOUR_EMAIL_HERE";
+function sendSuggestionEmail() {
+  const message = document.getElementById("suggestionText").value.trim();
+  if (!message) { alert("Please write your suggestion first."); return false; }
+  if (!SUGGESTION_EMAIL || SUGGESTION_EMAIL === "YOUR_EMAIL_HERE") {
+    alert("Please add your email address to SUGGESTION_EMAIL in the code first.");
+    return false;
+  }
+  const subject = encodeURIComponent("Fortnite Plaza Suggestion / Bug Report");
+  window.location.href = `mailto:${SUGGESTION_EMAIL}?subject=${subject}&body=${encodeURIComponent(message)}`;
+  return false;
 }
 
 /* ================= STATE ================= */
@@ -898,7 +869,14 @@ function renderTreasureHunt() {
       card.dataset.state = isFound ? "owned" : "missing";
       card.innerHTML = `<img src="${item.img}" class="treasure-item-img" alt="${item.name}" onerror="this.onerror=null;this.style.opacity='.25'"><div class="treasure-item-name">${item.name}</div><div class="treasure-item-type">${item.type}</div><div class="treasure-item-rate">📦 ${item.rate}</div><div class="treasure-item-status">${isFound ? "FOUND ✅" : "MISSING"}</div>`;
       card.addEventListener("click", () => {
-        if (store.ticks[itemKey] === "found") delete store.ticks[itemKey];
+        if (item.name === "Pirate Shop Access" || item.type.toLowerCase().includes("token")) {
+          const tokenKeys = [];
+          TREASURE_DATA.forEach(w => w.items.forEach((entry, i) => {
+            if (entry.name === "Pirate Shop Access" || entry.type.toLowerCase().includes("token")) tokenKeys.push(`treasure_${w.week}_${i}`);
+          }));
+          const allFound = tokenKeys.every(key => store.ticks[key] === "found");
+          tokenKeys.forEach(key => { if (allFound) delete store.ticks[key]; else store.ticks[key] = "found"; });
+        } else if (store.ticks[itemKey] === "found") delete store.ticks[itemKey];
         else store.ticks[itemKey] = "found";
         saveStore();
         renderTreasureHunt();
@@ -945,6 +923,18 @@ function openGuide(sprite) {
   document.getElementById("guideTitle").textContent = sprite.name;
   document.getElementById("guideRarity").textContent = sprite.rarity;
   document.getElementById("guideDescription").textContent = sprite.desc;
+  const guideImage = document.getElementById("guideSpriteImage");
+  guideImage.src = sprite.image;
+  guideImage.onerror = function(){ this.onerror=null; this.style.display="none"; };
+  guideImage.style.display = "block";
+  const variants = document.getElementById("guideVariants");
+  variants.innerHTML = "";
+  sprite.variants.forEach(variant => {
+    const chip = document.createElement("span");
+    chip.className = "guide-variant";
+    chip.textContent = variant.name;
+    variants.appendChild(chip);
+  });
   document.getElementById("spriteGuide").classList.add("show");
 }
 function closeGuide() { document.getElementById("spriteGuide").classList.remove("show"); }
@@ -975,4 +965,4 @@ document.getElementById("filterBtn").classList.toggle("active", store.filter !==
 });
 </script>
 </body>
-</html>
+  </html>
