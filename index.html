@@ -271,6 +271,11 @@ transition: all 0.2s;
 .modal-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 4px; }
 .modal-rarity { font-size: 0.9rem; color: var(--purple-light); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
 .modal-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+
+.epic-link-action { padding: 8px; min-height: 58px; background: #0074e4; }
+.epic-link-action img { display:block; width:100%; max-width:260px; max-height:44px; object-fit:contain; margin:auto; }
+.suggestion-status { color:var(--text-muted); font-size:.8rem; margin-top:10px; line-height:1.4; }
+
 </style>
 </head>
 <body>
@@ -300,7 +305,7 @@ transition: all 0.2s;
 <div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()"><img src="Images/menu_trading.webp" class="menu-img" onerror="this.outerHTML='🔄'"> Trading Plaza</div>
 <div class="menu-item" onclick="switchTab('channels'); toggleSidebar()"><img src="Images/menu_channels.webp" class="menu-img" onerror="this.outerHTML='🌐'"> Channels</div>
 <div class="menu-item" onclick="switchTab('profile'); toggleSidebar()"><img src="Images/menu_profile.webp" class="menu-img" onerror="this.outerHTML='👤'"> Profile</div>
-<div class="menu-item" onclick="switchTab('suggestions'); toggleSidebar()"><span style="font-size:1.2rem">💡</span> Suggestions</div>
+<div class="menu-item" onclick="switchTab('suggestions'); toggleSidebar()"><img src="Images/menu_suggestions.webp" class="menu-img" alt="" onerror="this.outerHTML='📤'"> Suggestions</div>
 </div>
 <div class="sidebar-section" style="margin-top:auto;">
 <div class="sidebar-title">Themes</div>
@@ -452,7 +457,7 @@ transition: all 0.2s;
 </div>
 
 <div class="action-btns">
-<button class="action-btn btn-epic" onclick="loginWithEpic()">🔗 Link Epic Account</button>
+<button class="action-btn btn-epic epic-link-action" onclick="loginWithEpic()" aria-label="Link Epic Account"><img src="Images/epic_button.webp" alt="Link Epic Account"></button>
 <button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
 </div>
@@ -462,8 +467,10 @@ transition: all 0.2s;
 <section class="section" id="suggestions">
 <div class="section-header"><h2>Suggestions & Bug Reports</h2></div>
 <p style="color:var(--text-muted); margin-bottom: 20px;">Have an idea for the site or found a bug? Let us know!</p>
-<textarea style="width:100%; min-height:150px; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:16px; color:var(--text); outline:none; font-family:inherit; margin-bottom:16px;" placeholder="Describe your idea or the bug you found..."></textarea>
-<button class="action-btn btn-epic" onclick="alert('Thank you! Your suggestion has been sent.')">Submit Suggestion</button>
+<textarea id="suggestionText" style="width:100%; min-height:150px; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:16px; color:var(--text); outline:none; font-family:inherit; margin-bottom:16px;" placeholder="Describe your idea or the bug you found..."></textarea>
+<button class="action-btn btn-epic" onclick="submitSuggestion()">📤 Save Suggestion</button>
+<p class="suggestion-status" id="suggestionStatus">Suggestions are saved on this device. They are not sent to the site owner until a submission service or email address is configured.</p>
+<button class="action-btn btn-suggest" style="margin-top:10px" onclick="exportSuggestions()">⬇️ Export My Suggestions</button>
 </section>
 </main>
 
@@ -532,15 +539,44 @@ updateProfileUI(user.name, false);
 }
 
 function loginWithEpic() {
-if (EPIC_CLIENT_ID === "YOUR_CLIENT_ID_HERE") {
-alert("Simulating Epic Login. You are now a Verified Trader!");
-const user = { name: "Verified_Player", isVerified: true };
-localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
-document.getElementById("login-gate").classList.add("hidden");
-updateProfileUI(user.name, true);
-return;
+  // Real Epic sign-in cannot be completed by a static HTML file alone.
+  // Configure a registered Epic OAuth application and a trusted backend first.
+  if (!EPIC_CLIENT_ID || EPIC_CLIENT_ID === "YOUR_CLIENT_ID_HERE" ||
+      !EPIC_REDIRECT || EPIC_REDIRECT.includes("YOUR-SITE")) {
+    alert("Epic sign-in is not connected yet. The site owner must configure an Epic Games OAuth app and secure backend. No fake login will be performed.");
+    return;
+  }
+  const state = crypto.randomUUID();
+  sessionStorage.setItem("epicOAuthState", state);
+  const params = new URLSearchParams({
+    client_id: EPIC_CLIENT_ID,
+    response_type: "code",
+    scope: "basic_profile",
+    redirect_uri: EPIC_REDIRECT,
+    state
+  });
+  window.location.href = `https://www.epicgames.com/id/authorize?${params.toString()}`;
 }
-window.location.href = `https://www.epicgames.com/id/authorize?client_id=${EPIC_CLIENT_ID}&response_type=code&scope=basic_profile&redirect_uri=${encodeURIComponent(EPIC_REDIRECT)}`;
+
+function submitSuggestion() {
+  const field = document.getElementById("suggestionText");
+  const message = field.value.trim();
+  if (!message) { alert("Please write a suggestion first."); return; }
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("fortnitePlazaSuggestions") || "[]"); } catch (e) {}
+  list.push({ message, createdAt: new Date().toISOString(), user: localStorage.getItem("fortnitePlazaUser") || "Guest" });
+  localStorage.setItem("fortnitePlazaSuggestions", JSON.stringify(list));
+  field.value = "";
+  document.getElementById("suggestionStatus").textContent = `Saved on this device (${list.length} saved). Use Export My Suggestions to send the file to the site owner.`;
+}
+function exportSuggestions() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("fortnitePlazaSuggestions") || "[]"); } catch (e) {}
+  if (!list.length) { alert("You have no saved suggestions yet."); return; }
+  const blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = "fortnite-plaza-suggestions.json"; a.click();
+  URL.revokeObjectURL(url);
 }
 
 function logoutUser() {
@@ -783,7 +819,7 @@ function renderSpritePlaza() {
       card.dataset.type = variant.key;
       card.dataset.state = state;
       const seasonPrefix = store.activeSeason === 'mini' ? 'th' : store.activeSeason === 'c7s4' ? 's4' : 's3';
-      const imgSrc = `Images/${seasonPrefix}_latex${sprite.id}_${variant.key}.webp`;
+      const imgSrc = `Images/${seasonPrefix}_${sprite.id}_${variant.key}.webp`;
       const image = document.createElement('img');
       image.src = imgSrc;
       image.alt = `${sprite.name} ${variant.name}`;
