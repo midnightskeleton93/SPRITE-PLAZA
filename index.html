@@ -301,56 +301,6 @@ transition: all 0.2s;
 .suggestion-contact { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:700; }
 .suggestion-contact:hover { border-color:var(--purple); }
 
-
-/* PROFILE TAB REDESIGN */
-#profile { max-width: 760px; margin: 0 auto; padding-bottom: 28px; }
-#profile .profile-header {
-  position: relative; overflow: hidden; min-height: 150px;
-  background: radial-gradient(circle at 90% 10%, rgba(139,92,246,.24), transparent 42%), var(--card-bg);
-  border: 1px solid var(--border); border-radius: 22px; padding: 22px;
-  gap: 18px; margin: 8px 0 16px;
-}
-#profile .profile-header::after {
-  content: ""; position: absolute; width: 140px; height: 140px;
-  right: -55px; bottom: -75px; border-radius: 50%;
-  border: 1px solid rgba(167,139,250,.22); pointer-events: none;
-}
-#profile .profile-avatar {
-  width: 92px; height: 92px; flex-basis: 92px; border-radius: 50%;
-  border: 3px solid var(--purple-light); box-shadow: 0 0 0 5px rgba(139,92,246,.13);
-}
-#profile .profile-name { font-size: 1.55rem; letter-spacing: -.4px; }
-#profile .profile-stats { gap: 10px; margin-bottom: 16px; }
-#profile .stat-card {
-  background: linear-gradient(160deg, var(--card-bg), var(--bg));
-  border-radius: 18px; padding: 17px 10px; min-width: 0;
-}
-#profile .stat-card .num { font-size: clamp(1.35rem, 5vw, 1.8rem); }
-#profile .stat-card .lbl { letter-spacing: .5px; }
-.profile-progress-card {
-  background: var(--card-bg); border: 1px solid var(--border);
-  border-radius: 18px; padding: 17px; margin-bottom: 18px;
-}
-.profile-progress-top { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:11px; }
-.profile-progress-title { font-weight:800; font-size:.95rem; }
-.profile-progress-value { color:var(--purple-light); font-weight:900; font-size:.9rem; }
-.profile-progress-track { height:10px; border-radius:20px; background:var(--bg); overflow:hidden; border:1px solid var(--border); }
-.profile-progress-fill { height:100%; width:0; border-radius:20px; background:linear-gradient(90deg,var(--purple),var(--purple-light)); transition:width .35s ease; }
-.profile-progress-caption { margin-top:9px; color:var(--text-muted); font-size:.78rem; }
-#profile .action-btns { gap:10px; }
-#profile .action-btn { min-height:54px; border-radius:15px; }
-#profile .profile-upload-btn { background:var(--purple); border-color:var(--purple); color:white; }
-#profile .profile-reset-btn { background:var(--card-bg); }
-#profile .btn-suggest { background:var(--card-bg); }
-#profile .btn-logout { margin-top:4px; }
-@media (max-width:420px) {
-  #profile .profile-header { padding:18px 15px; gap:14px; }
-  #profile .profile-avatar { width:78px; height:78px; flex-basis:78px; }
-  #profile .profile-name { font-size:1.3rem; }
-  #profile .stat-card { padding:14px 6px; }
-  #profile .stat-card .lbl { font-size:.65rem; }
-}
-
 </style>
 </head>
 <body>
@@ -529,15 +479,6 @@ transition: all 0.2s;
 <div class="stat-card"><div class="num" id="pOwned">0</div><div class="lbl">Earned</div></div>
 <div class="stat-card"><div class="num" id="pMastered">0</div><div class="lbl">Mastered</div></div>
 <div class="stat-card"><div class="num" id="pTotal">0</div><div class="lbl">Total</div></div>
-</div>
-
-<div class="profile-progress-card">
-  <div class="profile-progress-top">
-    <span class="profile-progress-title">Collection Progress</span>
-    <span class="profile-progress-value" id="pProgressValue">0%</span>
-  </div>
-  <div class="profile-progress-track"><div class="profile-progress-fill" id="pProgressFill"></div></div>
-  <p class="profile-progress-caption" id="pProgressCaption">0 of 0 variants collected</p>
 </div>
 
 <div class="action-btns">
@@ -1031,13 +972,6 @@ if (st === "mastered") mastered++;
 document.getElementById("pOwned").textContent = collected;
 document.getElementById("pMastered").textContent = mastered;
 document.getElementById("pTotal").textContent = total;
-const percent = total ? Math.round(((collected + mastered) / total) * 100) : 0;
-const progressValue = document.getElementById("pProgressValue");
-const progressFill = document.getElementById("pProgressFill");
-const progressCaption = document.getElementById("pProgressCaption");
-if (progressValue) progressValue.textContent = percent + "%";
-if (progressFill) progressFill.style.width = percent + "%";
-if (progressCaption) progressCaption.textContent = `${collected + mastered} of ${total} variants collected`;
 }
 
 /* ================= RENDER TREASURE (NEW TICK SYSTEM) ================= */
