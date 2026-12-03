@@ -513,6 +513,52 @@ transition: all 0.2s;
 </nav>
 
 <script>
+/* ================= CORE NAVIGATION & UI ================= */
+function switchTab(tabId) {
+  const target = document.getElementById(tabId);
+  if (!target) { console.warn("Unknown tab:", tabId); return; }
+  document.querySelectorAll("main .section").forEach(section => section.classList.toggle("active", section.id === tabId));
+  document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.target === tabId));
+  if (tabId === "sprite-plaza") renderSpritePlaza();
+  if (tabId === "profile") renderProfile();
+  if (tabId === "treasure-hunt") renderTreasureHunt();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleSidebar(force) {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  if (!sidebar || !overlay) return;
+  const shouldOpen = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
+  sidebar.classList.toggle("open", shouldOpen);
+  overlay.classList.toggle("open", shouldOpen);
+}
+
+function setTheme(theme, button) {
+  if (!["dark", "darker", "light"].includes(theme)) return;
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("fortnitePlazaTheme", theme);
+  document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn === button || btn.textContent.toLowerCase().includes(theme)));
+}
+
+function updateProfileUI(name, isVerified) {
+  const nameEl = document.getElementById("displayName");
+  const typeEl = document.getElementById("displayType");
+  const tick = document.getElementById("verifiedTick");
+  if (nameEl) nameEl.textContent = name || "Guest";
+  if (typeEl) typeEl.textContent = isVerified ? "Epic Games Account" : "Guest Account";
+  if (tick) tick.style.display = isVerified ? "inline-block" : "none";
+}
+
+function logoutUser() {
+  localStorage.removeItem("fortnitePlazaUser");
+  updateProfileUI("Guest", false);
+  const input = document.getElementById("guestNameInput");
+  if (input) input.value = "";
+  document.getElementById("login-gate").classList.remove("hidden");
+  switchTab("home");
+}
+
 /* ================= AUTH & THEME ================= */
 const EPIC_CLIENT_ID = "YOUR_CLIENT_ID_HERE";
 const EPIC_REDIRECT = "https://YOUR-SITE.netlify.app";
@@ -965,4 +1011,4 @@ document.getElementById("filterBtn").classList.toggle("active", store.filter !==
 });
 </script>
 </body>
-  </html>
+</html>
