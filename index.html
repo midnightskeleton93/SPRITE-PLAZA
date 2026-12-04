@@ -1105,7 +1105,8 @@ function renderSpritePlaza() {
       card.dataset.type = variant.key;
       card.dataset.state = state;
       const seasonPrefix = sprite._season === 'mini' ? 'th' : sprite._season === 'c7s4' ? 's4' : 's3';
-      const imgSrc = `Images/${seasonPrefix}_${sprite.id}_${variant.key}.webp`;
+      const spriteImageKey = sprite.id === "crashbandicoot" ? "crash" : sprite.id === "thedeer" ? "deer" : sprite.id;
+      const imgSrc = `Images/${seasonPrefix}_${spriteImageKey}_${variant.key}.webp`;
       const image = document.createElement('img');
       image.src = imgSrc;
       image.alt = `${sprite.name} ${variant.name}`;
@@ -1465,4 +1466,4 @@ document.getElementById("filterBtn").classList.toggle("active", store.filter !==
 });
 </script>
 </body>
-  </html>
+                                                                                                                                            </html>
