@@ -201,7 +201,7 @@ transition: all 0.2s;
 .sprite-guide-btn { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 50%; background: rgba(139,92,246,.16); color: var(--purple-light); font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .sprite-guide-btn:active { transform: scale(.94); }
 .variant-card { min-width: 0; }
-.variant-card img { cursor: pointer; }
+.variant-card img { cursor: zoom-in; }
 .empty-state { text-align:center; padding:40px; color:var(--text-muted); }
 @media (max-width: 390px) { .variant-grid { gap: 7px; } .variant-card { padding: 8px 5px; } .variant-card img { width: 54px; height: 54px; } .variant-card-name { font-size: .58rem; } }
 .guide-overlay { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(5px); }
@@ -387,34 +387,24 @@ transition: all 0.2s;
 @media(max-width:420px){.profile-season-grid{gap:6px}.profile-season-item{padding:10px 7px}.profile-season-item span{font-size:.62rem}#profile .action-btns{grid-template-columns:1fr}.suggestion-panel{padding:14px}.suggestion-form-bottom{font-size:.62rem}}
 
 
-.export-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.export-btn {
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card-bg);
-  color: var(--text);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.export-btn.primary {
-  background: #7545d8;
-  color: white;
-  border: none;
-}
-
-@media(max-width:420px) {
-  .export-actions {
-    grid-template-columns: 1fr;
-  }
-}
+/* COLLECTION EXPORTS */
+.collection-export { margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, var(--card-bg), rgba(112, 67, 190, .13)); }
+.collection-export-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.collection-export-heading strong { display:block; font-size:.98rem; font-weight:850; }
+.collection-export-heading span:not(.export-crown) { display:block; color:var(--text-muted); font-size:.74rem; margin-top:4px; }
+.export-crown { color:#eab308; font-size:1.8rem; }
+.collection-export-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.collection-export-btn { min-width:0; display:flex; align-items:center; gap:10px; padding:12px 10px; border:1px solid var(--border); border-radius:13px; color:var(--text); background:var(--bg); text-align:left; cursor:pointer; }
+.collection-export-btn:active { transform:scale(.98); }
+.collection-export-btn > span:first-child { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:10px; background:rgba(139,92,246,.18); color:var(--purple-light); font-size:1.25rem; }
+.collection-export-btn b { display:block; font-size:.76rem; line-height:1.2; }
+.collection-export-btn small { display:block; margin-top:4px; color:var(--text-muted); font-size:.62rem; }
+.collection-export-btn.image-export { border-color:rgba(139,92,246,.55); background:rgba(139,92,246,.10); }
+.export-feedback { min-height:1em; margin-top:9px; color:var(--purple-light); font-size:.72rem; text-align:center; }
+.variant-card[data-state="unavailable"] { border-color:#64748b; opacity:.72; }
+.variant-card[data-state="unavailable"] .variant-card-status { color:#94a3b8; }
+.variant-card[data-state="unavailable"] .variant-card-circle { background:#64748b; border-color:#64748b; }
+@media(max-width:360px) { .collection-export-actions { grid-template-columns:1fr; } }
 
 </style>
 </head>
@@ -517,6 +507,7 @@ transition: all 0.2s;
 <div class="filter-option" onclick="setFilter('mastered')">👑 Mastered</div>
 <div class="filter-option" onclick="setFilter('lost')">👻 Lost</div>
 <div class="filter-option" onclick="setFilter('missing')">❌ Need</div>
+<div class="filter-option" onclick="setFilter('unavailable')">🚫 Not available</div>
 </div>
 </div>
 
@@ -528,18 +519,17 @@ transition: all 0.2s;
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 </div>
 
-<div class="export-actions">
-  <button class="export-btn primary"
-    onclick="exportCollectionImage()">
-    🖼️ Export as Image
-  </button>
-
-  <button class="export-btn"
-    onclick="exportCollectionText()">
-    📄 Export as Text
-  </button>
+<div class="collection-export">
+  <div class="collection-export-heading">
+    <div><strong>Share your collection</strong><span>Copy a Discord-ready list or a shareable image</span></div>
+    <span class="export-crown">♛</span>
+  </div>
+  <div class="collection-export-actions">
+    <button type="button" class="collection-export-btn text-export" onclick="copyDiscordCollection()"><span>▤</span><span><b>Copy Discord Text</b><small>Formatted sprite table</small></span></button>
+    <button type="button" class="collection-export-btn image-export" onclick="copyCollectionImage()"><span>▧</span><span><b>Copy Collection Image</b><small>Full collection poster</small></span></button>
+  </div>
+  <p class="export-feedback" id="exportFeedback" aria-live="polite"></p>
 </div>
-
 
 <div id="spriteSections"></div>
 </section>
@@ -911,6 +901,7 @@ const cur = getVariantState(spriteId, variantKey);
 if (cur === "missing") store.ticks[key] = "owned";
 else if (cur === "owned") store.ticks[key] = "mastered";
 else if (cur === "mastered") store.ticks[key] = "lost";
+else if (cur === "lost") store.ticks[key] = "unavailable";
 else delete store.ticks[key];
 saveStore();
 }
@@ -1119,13 +1110,16 @@ function renderSpritePlaza() {
       image.src = imgSrc;
       image.alt = `${sprite.name} ${variant.name}`;
       image.onerror = function () { this.onerror = null; this.src = sprite.image; this.style.opacity = '0.5'; };
-
+      image.addEventListener('click', event => {
+        event.stopPropagation();
+        openModal(sprite.name, sprite.rarity, sprite.desc, sprite.image);
+      });
       const top = document.createElement('div');
       top.className = 'variant-card-top';
       top.innerHTML = `<span class="variant-card-name">${variant.name}</span><span class="variant-card-circle"></span>`;
       const status = document.createElement('div');
       status.className = 'variant-card-status';
-      status.textContent = state === 'owned' ? 'OWNED' : state === 'mastered' ? 'MASTERED' : state === 'lost' ? 'LOST' : 'MISSING';
+      status.textContent = state === 'owned' ? 'OWNED' : state === 'mastered' ? 'MASTERED' : state === 'lost' ? 'LOST' : state === 'unavailable' ? 'NOT AVAILABLE' : 'MISSING';
       card.append(top, image, status);
       card.addEventListener('click', () => {
         cycleVariantState(sprite.id, variant.key);
@@ -1154,6 +1148,157 @@ function renderProgress(sprites) {
   document.getElementById("progressText").textContent = `${owned + mastered} / ${total} collected`;
   document.getElementById("masteredText").textContent = `${mastered} mastered`;
   document.getElementById("progressFill").style.width = total ? ((owned + mastered) / total) * 100 + "%" : "0%";
+}
+
+/* ================= COLLECTION EXPORTS ================= */
+const EXPORT_STATUS = {
+  owned: { icon: "✅", label: "Have" },
+  mastered: { icon: "👑", label: "Mastered" },
+  lost: { icon: "👻", label: "Lost — needs re-summon" },
+  missing: { icon: "❌", label: "Need" },
+  unavailable: { icon: "🚫", label: "Not available" }
+};
+
+function getCompleteCollection() {
+  return Object.keys(SPRITE_DATA).map(seasonKey => ({
+    key: seasonKey,
+    label: seasonKey === "c7s4" ? "CHAPTER 7 · SEASON 4" : seasonKey === "c7s3" ? "CHAPTER 7 · SEASON 3" : "TREASURE HUNTERS",
+    sprites: SPRITE_DATA[seasonKey]
+  }));
+}
+
+function makeDiscordCollectionText() {
+  const sections = getCompleteCollection();
+  const lines = ["👑 FORTNITE PLAZA — MY SPRITE COLLECTION", ""];
+  let collected = 0, total = 0;
+  sections.forEach(section => {
+    const variants = [];
+    section.sprites.forEach(sprite => sprite.variants.forEach(variant => {
+      if (!variants.some(item => item.key === variant.key)) variants.push(variant);
+    }));
+    const nameWidth = Math.max(12, ...section.sprites.map(sprite => sprite.name.length));
+    const variantWidths = variants.map(variant => Math.max(variant.name.length, 4));
+    const header = `|${"SPRITE".padEnd(nameWidth)}|` + variants.map((v, i) => v.name.toUpperCase().padEnd(variantWidths[i])).join("|") + "|";
+    const divider = `|${"-".repeat(nameWidth)}|` + variantWidths.map(width => "-".repeat(width)).join("|") + "|";
+    lines.push(`━━ ${section.label} ━━`, "```", header, divider);
+    section.sprites.forEach(sprite => {
+      const cells = variants.map(variant => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        if (!actual) return "—";
+        total++;
+        const state = getVariantState(sprite.id, actual.key);
+        if (state === "owned" || state === "mastered") collected++;
+        return EXPORT_STATUS[state]?.icon || "❌";
+      });
+      lines.push(`|${sprite.name.padEnd(nameWidth)}|` + cells.map((cell, i) => cell.padEnd(variantWidths[i])).join("|") + "|");
+    });
+    lines.push("```", "");
+  });
+  lines.push("✅ Have   👑 Mastered   👻 Lost — needs re-summon", "❌ Need   🚫 Not available", "", `${collected}/${total} collected · Track yours at fortniteplaza.vercel.app`);
+  return lines.join("\n");
+}
+
+async function copyDiscordCollection() {
+  const output = makeDiscordCollectionText();
+  const feedback = document.getElementById("exportFeedback");
+  try {
+    await navigator.clipboard.writeText(output);
+    if (feedback) feedback.textContent = "Discord collection text copied! Paste it into your server.";
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = output;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    if (feedback) feedback.textContent = copied ? "Discord collection text copied!" : "Copy was blocked by your browser.";
+  }
+}
+
+function buildCollectionCanvas() {
+  const sections = getCompleteCollection();
+  const width = 1800, pad = 76, titleHeight = 245, rowHeight = 58, sectionGap = 54;
+  const sectionLayouts = sections.map(section => {
+    const variants = [];
+    section.sprites.forEach(sprite => sprite.variants.forEach(variant => {
+      if (!variants.some(item => item.key === variant.key)) variants.push(variant);
+    }));
+    return { ...section, variants, rowHeight };
+  });
+  const height = titleHeight + sectionLayouts.reduce((sum, section) => sum + 92 + section.sprites.length * rowHeight + sectionGap, 0) + 100;
+  const canvas = document.createElement("canvas");
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  const bg = ctx.createLinearGradient(0, 0, width, height);
+  bg.addColorStop(0, "#100b20"); bg.addColorStop(.55, "#1c1233"); bg.addColorStop(1, "#0b1020");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = "#a78bfa"; ctx.fillRect(pad, 62, 9, 112);
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 68px Arial"; ctx.fillText("FORTNITE PLAZA", pad + 32, 112);
+  ctx.fillStyle = "#c4b5fd"; ctx.font = "700 34px Arial"; ctx.fillText("MY SPRITE COLLECTION", pad + 34, 166);
+  ctx.fillStyle = "#a99cbd"; ctx.font = "24px Arial"; ctx.fillText("YOUR COLLECTION · ALL SEASONS · ALL VARIANTS", pad + 34, 211);
+  let y = titleHeight, total = 0, collected = 0;
+  sectionLayouts.forEach(section => {
+    const left = pad, innerWidth = width - pad * 2;
+    ctx.fillStyle = "#8b5cf6"; ctx.fillRect(left, y, 7, 42);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 31px Arial"; ctx.fillText(section.label, left + 24, y + 32);
+    y += 64;
+    const nameW = 370, colW = (innerWidth - nameW) / section.variants.length;
+    ctx.fillStyle = "#30234d"; ctx.fillRect(left, y, innerWidth, 48);
+    ctx.fillStyle = "#ddd2f7"; ctx.font = "700 18px Arial"; ctx.textAlign = "left"; ctx.fillText("SPRITE", left + 18, y + 31);
+    section.variants.forEach((variant, i) => {
+      ctx.textAlign = "center"; ctx.fillStyle = "#ddd2f7";
+      let label = variant.name.toUpperCase();
+      if (label.length > 13) label = label.slice(0, 12) + "…";
+      ctx.font = "700 16px Arial"; ctx.fillText(label, left + nameW + colW * i + colW / 2, y + 30);
+    });
+    y += 48;
+    section.sprites.forEach((sprite, row) => {
+      ctx.fillStyle = row % 2 ? "#1b1530" : "#241b3d";
+      ctx.fillRect(left, y, innerWidth, rowHeight);
+      ctx.fillStyle = "#f4f0ff"; ctx.textAlign = "left"; ctx.font = "600 20px Arial"; ctx.fillText(sprite.name, left + 18, y + 36);
+      section.variants.forEach((variant, i) => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        let icon = "—", state = "missing";
+        if (actual) {
+          total++; state = getVariantState(sprite.id, actual.key);
+          icon = EXPORT_STATUS[state]?.icon || "❌";
+          if (state === "owned" || state === "mastered") collected++;
+        }
+        ctx.textAlign = "center"; ctx.font = "25px Arial";
+        ctx.fillStyle = !actual ? "#657087" : state === "mastered" ? "#facc15" : state === "owned" ? "#4ade80" : state === "lost" ? "#c4b5fd" : state === "unavailable" ? "#94a3b8" : "#f87171";
+        ctx.fillText(icon, left + nameW + colW * i + colW / 2, y + 37);
+      });
+      y += rowHeight;
+    });
+    y += sectionGap;
+  });
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 30px Arial"; ctx.textAlign = "left";
+  ctx.fillText(`${collected}/${total} VARIANTS COLLECTED`, pad, y + 8);
+  ctx.fillStyle = "#c4b5fd"; ctx.font = "20px Arial";
+  ctx.fillText("✅ Have   👑 Mastered   👻 Lost   ❌ Need   🚫 Not available", pad, y + 48);
+  ctx.fillStyle = "#a99cbd"; ctx.font = "18px Arial";
+  ctx.fillText("fortniteplaza.vercel.app", pad, y + 83);
+  return canvas;
+}
+
+async function copyCollectionImage() {
+  const feedback = document.getElementById("exportFeedback");
+  const canvas = buildCollectionCanvas();
+  try {
+    if (!navigator.clipboard || !window.ClipboardItem) throw new Error("Image clipboard unavailable");
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Could not create image");
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    if (feedback) feedback.textContent = "Collection image copied! You can paste it into Discord.";
+  } catch (error) {
+    const imageWindow = window.open();
+    if (imageWindow) {
+      imageWindow.document.write(`<title>Fortnite Plaza Collection</title><body style="margin:0;background:#100b20;display:grid;place-items:start center"><img alt="Fortnite Plaza collection" style="width:100%;height:auto" src="${canvas.toDataURL("image/png")}"></body>`);
+      if (feedback) feedback.textContent = "Image opened. Long-press it and choose Copy image.";
+    } else if (feedback) feedback.textContent = "Your browser blocked image copying. Allow pop-ups, then try again.";
+  }
 }
 
 function renderProfile() {
@@ -1303,101 +1448,6 @@ switchTab('home');
 document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
     document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.toLowerCase().includes(savedTheme || "dark")));
 });
-
-function getExportData() {
-  const result = [];
-
-  Object.keys(SPRITE_DATA).forEach(season => {
-    SPRITE_DATA[season].forEach(sprite => {
-      sprite.variants.forEach(variant => {
-        const state = getVariantState(sprite.id, variant.key);
-
-        if (state !== "missing") {
-          result.push({
-            season,
-            sprite: sprite.name,
-            variant: variant.name,
-            state
-          });
-        }
-      });
-    });
-  });
-
-  return result;
-}
-
-function downloadExport(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-function exportCollectionText() {
-  const sprites = getExportData();
-
-  let text = "FORTNITE PLAZA COLLECTION\n\n";
-
-  sprites.forEach(sprite => {
-    text += `[${sprite.state.toUpperCase()}] `;
-    text += `${sprite.sprite} - ${sprite.variant}`;
-    text += ` (${sprite.season})\n`;
-  });
-
-  downloadExport(
-    new Blob([text], {type: "text/plain;charset=utf-8"}),
-    "fortnite-plaza-collection.txt"
-  );
-}
-
-function exportCollectionImage() {
-  const sprites = getExportData();
-
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-
-  canvas.width = 1200;
-  canvas.height = Math.max(500, 220 + sprites.length * 38);
-
-  ctx.fillStyle = "#160e2b";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 48px Arial";
-  ctx.fillText("FORTNITE PLAZA", 55, 85);
-
-  ctx.font = "bold 30px Arial";
-  ctx.fillText("MY COLLECTION", 55, 140);
-
-  ctx.font = "23px Arial";
-
-  let y = 210;
-
-  sprites.forEach(sprite => {
-    ctx.fillStyle =
-      sprite.state === "mastered" ? "#facc15" : "#c4b5fd";
-
-    ctx.fillText(
-      `${sprite.sprite} - ${sprite.variant} [${sprite.state}]`,
-      55,
-      y
-    );
-
-    y += 38;
-  });
-
-  canvas.toBlob(blob => {
-    if (blob) {
-      downloadExport(blob, "fortnite-plaza-collection.png");
-    }
-  }, "image/png");
-}
-
 </script>
 </body>
   </html>
