@@ -201,7 +201,7 @@ transition: all 0.2s;
 .sprite-guide-btn { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 50%; background: rgba(139,92,246,.16); color: var(--purple-light); font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .sprite-guide-btn:active { transform: scale(.94); }
 .variant-card { min-width: 0; }
-.variant-card img { cursor: pointer; }
+.variant-card img { cursor: zoom-in; }
 .empty-state { text-align:center; padding:40px; color:var(--text-muted); }
 @media (max-width: 390px) { .variant-grid { gap: 7px; } .variant-card { padding: 8px 5px; } .variant-card img { width: 54px; height: 54px; } .variant-card-name { font-size: .58rem; } }
 .guide-overlay { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(5px); }
@@ -387,34 +387,24 @@ transition: all 0.2s;
 @media(max-width:420px){.profile-season-grid{gap:6px}.profile-season-item{padding:10px 7px}.profile-season-item span{font-size:.62rem}#profile .action-btns{grid-template-columns:1fr}.suggestion-panel{padding:14px}.suggestion-form-bottom{font-size:.62rem}}
 
 
-.export-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.export-btn {
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card-bg);
-  color: var(--text);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.export-btn.primary {
-  background: #7545d8;
-  color: white;
-  border: none;
-}
-
-@media(max-width:420px) {
-  .export-actions {
-    grid-template-columns: 1fr;
-  }
-}
+/* COLLECTION EXPORTS */
+.collection-export { margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, var(--card-bg), rgba(112, 67, 190, .13)); }
+.collection-export-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.collection-export-heading strong { display:block; font-size:.98rem; font-weight:850; }
+.collection-export-heading span:not(.export-crown) { display:block; color:var(--text-muted); font-size:.74rem; margin-top:4px; }
+.export-crown { color:#eab308; font-size:1.8rem; }
+.collection-export-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.collection-export-btn { min-width:0; display:flex; align-items:center; gap:10px; padding:12px 10px; border:1px solid var(--border); border-radius:13px; color:var(--text); background:var(--bg); text-align:left; cursor:pointer; }
+.collection-export-btn:active { transform:scale(.98); }
+.collection-export-btn > span:first-child { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:10px; background:rgba(139,92,246,.18); color:var(--purple-light); font-size:1.25rem; }
+.collection-export-btn b { display:block; font-size:.76rem; line-height:1.2; }
+.collection-export-btn small { display:block; margin-top:4px; color:var(--text-muted); font-size:.62rem; }
+.collection-export-btn.image-export { border-color:rgba(139,92,246,.55); background:rgba(139,92,246,.10); }
+.export-feedback { min-height:1em; margin-top:9px; color:var(--purple-light); font-size:.72rem; text-align:center; }
+.variant-card[data-state="unavailable"] { border-color:#64748b; opacity:.72; }
+.variant-card[data-state="unavailable"] .variant-card-status { color:#94a3b8; }
+.variant-card[data-state="unavailable"] .variant-card-circle { background:#64748b; border-color:#64748b; }
+@media(max-width:360px) { .collection-export-actions { grid-template-columns:1fr; } }
 
 </style>
 </head>
@@ -517,6 +507,7 @@ transition: all 0.2s;
 <div class="filter-option" onclick="setFilter('mastered')">👑 Mastered</div>
 <div class="filter-option" onclick="setFilter('lost')">👻 Lost</div>
 <div class="filter-option" onclick="setFilter('missing')">❌ Need</div>
+<div class="filter-option" onclick="setFilter('unavailable')">🚫 Not available</div>
 </div>
 </div>
 
@@ -528,18 +519,17 @@ transition: all 0.2s;
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 </div>
 
-<div class="export-actions">
-  <button class="export-btn primary"
-    onclick="exportCollectionImage()">
-    🖼️ Export as Image
-  </button>
-
-  <button class="export-btn"
-    onclick="exportCollectionText()">
-    📄 Export as Text
-  </button>
+<div class="collection-export">
+  <div class="collection-export-heading">
+    <div><strong>Share your collection</strong><span>Copy a Discord-ready list or a shareable image</span></div>
+    <span class="export-crown">♛</span>
+  </div>
+  <div class="collection-export-actions">
+    <button type="button" class="collection-export-btn text-export" onclick="copyDiscordCollection()"><span>▤</span><span><b>Copy Discord Text</b><small>Formatted sprite table</small></span></button>
+    <button type="button" class="collection-export-btn image-export" onclick="copyCollectionImage()"><span>▧</span><span><b>Download Collection PNG</b><small>Fortnite Plaza collection poster</small></span></button>
+  </div>
+  <p class="export-feedback" id="exportFeedback" aria-live="polite"></p>
 </div>
-
 
 <div id="spriteSections"></div>
 </section>
@@ -770,7 +760,15 @@ function resetProfilePicture() {
   if (input) input.value = "";
 }
 
-function logoutUser() {
+async function logoutUser() {
+  try {
+    await fetch("/api/epic?action=logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+  } catch (error) {
+    console.error("Epic logout request failed:", error);
+  }
   localStorage.removeItem("fortnitePlazaUser");
   updateProfileUI("Guest", false);
   const input = document.getElementById("guestNameInput");
@@ -780,53 +778,99 @@ function logoutUser() {
 }
 
 /* ================= AUTH & THEME ================= */
-const EPIC_CLIENT_ID = "YOUR_CLIENT_ID_HERE";
-const EPIC_REDIRECT = "https://YOUR-SITE.netlify.app";
 const SITE_NAME = "Fortnite Plaza";
-const SITE_URL = "your-site-url.com";
+const SITE_URL = "https://fortniteplaza.vercel.app";
 
-document.addEventListener("DOMContentLoaded", () => {
-const savedUser = localStorage.getItem("fortnitePlazaUser");
-if (savedUser) {
-const user = JSON.parse(savedUser);
-document.getElementById("login-gate").classList.add("hidden");
-updateProfileUI(user.name, user.isVerified, user.avatar);
-}
+document.addEventListener("DOMContentLoaded", async () => {
+  // Preserve the saved theme.
+  const savedTheme = localStorage.getItem("fortnitePlazaTheme") || "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    if (button.textContent.toLowerCase().includes(savedTheme)) {
+      button.classList.add("active");
+    }
+  });
 
-const savedTheme = localStorage.getItem('fortnitePlazaTheme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-document.querySelectorAll('.theme-btn').forEach(b => {
-if(b.textContent.toLowerCase().includes(savedTheme)) b.classList.add('active');
-});
+  // Handle Epic's redirect back to the site's root URL.
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const state = params.get("state");
+
+  if (params.has("error")) {
+    history.replaceState({}, "", window.location.pathname);
+    alert("Epic login was cancelled or failed.");
+  } else if (code) {
+    // Remove the one-time authorization code from the address bar.
+    history.replaceState({}, "", window.location.pathname);
+    try {
+      const response = await fetch("/api/epic?action=callback", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, state })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Epic login failed.");
+
+      const user = { name: result.name, isVerified: true, avatar: "" };
+      localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
+      document.getElementById("login-gate").classList.add("hidden");
+      updateProfileUI(user.name, true, "");
+    } catch (error) {
+      console.error("Epic login error:", error);
+      alert("Epic login failed: " + error.message);
+    }
+    return;
+  }
+
+  // Restore a valid server-side Epic session, if one exists.
+  try {
+    const response = await fetch("/api/epic?action=me", {
+      credentials: "same-origin"
+    });
+    if (response.ok) {
+      const account = await response.json();
+      const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
+      const user = {
+        name: account.name,
+        isVerified: true,
+        avatar: saved.avatar || ""
+      };
+      localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
+      document.getElementById("login-gate").classList.add("hidden");
+      updateProfileUI(user.name, true, user.avatar);
+      return;
+    }
+  } catch (error) {
+    console.error("Could not restore Epic session:", error);
+  }
+
+  // Fall back to the existing guest profile stored on this device.
+  const savedUser = localStorage.getItem("fortnitePlazaUser");
+  if (savedUser) {
+    try {
+      const user = JSON.parse(savedUser);
+      if (user && user.name) {
+        document.getElementById("login-gate").classList.add("hidden");
+        updateProfileUI(user.name, !!user.isVerified, user.avatar || "");
+      }
+    } catch {
+      localStorage.removeItem("fortnitePlazaUser");
+    }
+  }
 });
 
 function enterAsGuest() {
-const nameInput = document.getElementById("guestNameInput").value.trim();
-if (!nameInput) return alert("Please enter a guest name.");
-const user = { name: nameInput, isVerified: false, avatar: "" };
-localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
-document.getElementById("login-gate").classList.add("hidden");
-updateProfileUI(user.name, false);
+  const nameInput = document.getElementById("guestNameInput").value.trim();
+  if (!nameInput) return alert("Please enter a guest name.");
+  const user = { name: nameInput, isVerified: false, avatar: "" };
+  localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
+  document.getElementById("login-gate").classList.add("hidden");
+  updateProfileUI(user.name, false);
 }
 
 function loginWithEpic() {
-  // Real Epic sign-in cannot be completed by a static HTML file alone.
-  // Configure a registered Epic OAuth application and a trusted backend first.
-  if (!EPIC_CLIENT_ID || EPIC_CLIENT_ID === "YOUR_CLIENT_ID_HERE" ||
-      !EPIC_REDIRECT || EPIC_REDIRECT.includes("YOUR-SITE")) {
-    alert("Epic sign-in is not connected yet. The site owner must configure an Epic Games OAuth app and secure backend. No fake login will be performed.");
-    return;
-  }
-  const state = crypto.randomUUID();
-  sessionStorage.setItem("epicOAuthState", state);
-  const params = new URLSearchParams({
-    client_id: EPIC_CLIENT_ID,
-    response_type: "code",
-    scope: "basic_profile",
-    redirect_uri: EPIC_REDIRECT,
-    state
-  });
-  window.location.href = `https://www.epicgames.com/id/authorize?${params.toString()}`;
+  window.location.href = "/api/epic?action=login";
 }
 
 // Configure this with your deployed backend endpoint. A static GitHub Pages site
@@ -911,6 +955,7 @@ const cur = getVariantState(spriteId, variantKey);
 if (cur === "missing") store.ticks[key] = "owned";
 else if (cur === "owned") store.ticks[key] = "mastered";
 else if (cur === "mastered") store.ticks[key] = "lost";
+else if (cur === "lost") store.ticks[key] = "unavailable";
 else delete store.ticks[key];
 saveStore();
 }
@@ -960,61 +1005,61 @@ mini: [
 { id: "zee", name: "Zee", rarity: "Mythic", desc: "Grants regenerating Zero Point dash charges.", image: "Images/th_zee_basic.webp", variants: [{ key: "basic", name: "Basic" }] }
 ],
 c7s4: [
-{ id: "jonesy", name: "Jonesy", rarity: "Rare", desc: "Recovers health or shield a short while after you take damage.", image: "Images/s4_jonesy_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
-{ id: "adventure", name: "Adventure", rarity: "Rare", desc: "Upgrade a random item in your inventory at each level.", image: "Images/s4_adventure_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
-{ id: "bush", name: "Bush", rarity: "Rare", desc: "Spawns a Bush on you after a delay. At max level, gain a Bush on elimination.", image: "Images/s4_bush_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
-{ id: "8bit", name: "8-Bit", rarity: "Rare", desc: "Find an 8-Bit Shotgun in your first Chest and gain a score multiplier for it.", image: "Images/s4_8bit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "stormscout", name: "Storm Scout", rarity: "Rare", desc: "Applies Overdrive after taking enough Storm damage. Reveals future Storm Circles at max level.", image: "Images/s4_stormscout_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "megaman", name: "Mega Man", rarity: "Rare", desc: "Slide with reduced friction, going farther at each level.", image: "Images/s4_megaman_basic.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "overshield", name: "Overshield", rarity: "Epic", desc: "Grants Overshield, with the amount increasing as the Sprite levels up.", image: "Images/s4_overshield_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "onigiri", name: "Onigiri", rarity: "Rare", desc: "Applies Overdrive after eating or drinking a consumable.", image: "Images/s4_onigiri_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "sonic", name: "Sonic", rarity: "Epic", desc: "Gotta Go Fast! Sprint faster with every level.", image: "Images/s4_sonic_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "tails", name: "Tails", rarity: "Epic", desc: "Hover in the air with the help of Tails, faster at each level.", image: "Images/s4_tails_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "shadow", name: "Shadow", rarity: "Epic", desc: "Automatically reloads your unequipped weapons over time.", image: "Images/s4_shadow_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "jackrabbit", name: "Jackrabbit", rarity: "Legendary", desc: "Perform another jump while mid-air.", image: "Images/s4_jackrabbit_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "xray", name: "X-Ray", rarity: "Legendary", desc: "Periodically marks enemies around you.", image: "Images/s4_xray_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "killswitch", name: "Killswitch", rarity: "Legendary", desc: "Aim while jumping or falling to enter Hangtime with improved accuracy.", image: "Images/s4_killswitch_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "crown", name: "Crown", rarity: "Mythic", desc: "Only levels up by winning matches. New variants unlock once it is mastered.", image: "Images/s4_crown_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
-{ id: "klombo", name: "Klombo", rarity: "Mythic", desc: "Grants a random item at each level, but only levels up when you eat or drink.", image: "Images/s4_klombo_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
-{ id: "birthday", name: "Birthday", rarity: "Epic", desc: "A celebratory Sprite added to the C7S4 collection.", image: "Images/s4_birthday_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "pond", name: "Pond", rarity: "Epic", desc: "A pond-themed Sprite in the C7S4 collection.", image: "Images/s4_pond_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "morgana", name: "Morgana", rarity: "Epic", desc: "A mysterious Sprite in the C7S4 collection.", image: "Images/s4_morgana_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "dumpsterdive", name: "Dumpster Dive", rarity: "Epic", desc: "A scavenging-themed Sprite in the C7S4 collection.", image: "Images/s4_dumpsterdive_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "honey", name: "Honey", rarity: "Epic", desc: "A honey-themed Sprite in the C7S4 collection.", image: "Images/s4_honey_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "crashbandicoot", name: "Crash Bandicoot", rarity: "Legendary", desc: "A crossover Sprite in the C7S4 collection.", image: "Images/s4_crashbandicoot_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "blinky", name: "Blinky", rarity: "Legendary", desc: "A character Sprite in the C7S4 collection.", image: "Images/s4_blinky_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "thedeer", name: "The Deer", rarity: "Legendary", desc: "A deer-themed Sprite in the C7S4 collection.", image: "Images/s4_thedeer_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "vampire", name: "Vampire", rarity: "Legendary", desc: "A vampire-themed Sprite in the C7S4 collection.", image: "Images/s4_vampire_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
-{ id: "spookydash", name: "Spooky Dash", rarity: "Mythic", desc: "A spooky Mythic Sprite in the C7S4 collection.", image: "Images/s4_spookydash_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }, { key: "quack", name: "Quack" }] },
-{ id: "onewishwillow", name: "One Wish Willow", rarity: "Mythic", desc: "A Mythic Sprite in the C7S4 collection.", image: "Images/s4_onewishwillow_basic.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] }
+{ id: "jonesy", name: "Jonesy", rarity: "Rare", desc: "Recovers health or shield a short while after you take damage.", image: "Images/s4_jonesy_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
+{ id: "adventure", name: "Adventure", rarity: "Rare", desc: "Upgrade a random item in your inventory at each level.", image: "Images/s4_adventure_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
+{ id: "bush", name: "Bush", rarity: "Rare", desc: "Spawns a Bush on you after a delay. At max level, gain a Bush on elimination.", image: "Images/s4_bush_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
+{ id: "8bit", name: "8-Bit", rarity: "Rare", desc: "Find an 8-Bit Shotgun in your first Chest and gain a score multiplier for it.", image: "Images/s4_8bit_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "stormscout", name: "Storm Scout", rarity: "Rare", desc: "Applies Overdrive after taking enough Storm damage. Reveals future Storm Circles at max level.", image: "Images/s4_stormscout_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "megaman", name: "Mega Man", rarity: "Rare", desc: "Slide with reduced friction, going farther at each level.", image: "Images/s4_megaman_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "overshield", name: "Overshield", rarity: "Epic", desc: "Grants Overshield, with the amount increasing as the Sprite levels up.", image: "Images/s4_overshield_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "onigiri", name: "Onigiri", rarity: "Rare", desc: "Applies Overdrive after eating or drinking a consumable.", image: "Images/s4_onigiri_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "sonic", name: "Sonic", rarity: "Epic", desc: "Gotta Go Fast! Sprint faster with every level.", image: "Images/s4_sonic_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "tails", name: "Tails", rarity: "Epic", desc: "Hover in the air with the help of Tails, faster at each level.", image: "Images/s4_tails_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "shadow", name: "Shadow", rarity: "Epic", desc: "Automatically reloads your unequipped weapons over time.", image: "Images/s4_shadow_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "jackrabbit", name: "Jackrabbit", rarity: "Legendary", desc: "Perform another jump while mid-air.", image: "Images/s4_jackrabbit_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "xray", name: "X-Ray", rarity: "Legendary", desc: "Periodically marks enemies around you.", image: "Images/s4_xray_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "killswitch", name: "Killswitch", rarity: "Legendary", desc: "Aim while jumping or falling to enter Hangtime with improved accuracy.", image: "Images/s4_killswitch_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "crown", name: "Crown", rarity: "Mythic", desc: "Only levels up by winning matches. New variants unlock once it is mastered.", image: "Images/s4_crown_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }] },
+{ id: "klombo", name: "Klombo", rarity: "Mythic", desc: "Grants a random item at each level, but only levels up when you eat or drink.", image: "Images/s4_klombo_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
+{ id: "birthday", name: "Birthday", rarity: "Epic", desc: "A celebratory Sprite added to the C7S4 collection.", image: "Images/s4_birthday_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "pond", name: "Pond", rarity: "Epic", desc: "A pond-themed Sprite in the C7S4 collection.", image: "Images/s4_pond_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "morgana", name: "Morgana", rarity: "Epic", desc: "A mysterious Sprite in the C7S4 collection.", image: "Images/s4_morgana_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "dumpsterdive", name: "Dumpster Dive", rarity: "Epic", desc: "A scavenging-themed Sprite in the C7S4 collection.", image: "Images/s4_dumpsterdive_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "honey", name: "Honey", rarity: "Epic", desc: "A honey-themed Sprite in the C7S4 collection.", image: "Images/s4_honey_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "crashbandicoot", name: "Crash Bandicoot", rarity: "Legendary", desc: "A crossover Sprite in the C7S4 collection.", image: "Images/s4_crash_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "blinky", name: "Blinky", rarity: "Legendary", desc: "A character Sprite in the C7S4 collection.", image: "Images/s4_blinky_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "thedeer", name: "The Deer", rarity: "Legendary", desc: "A deer-themed Sprite in the C7S4 collection.", image: "Images/s4_deer_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "vampire", name: "Vampire", rarity: "Legendary", desc: "A vampire-themed Sprite in the C7S4 collection.", image: "Images/s4_vampire_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] },
+{ id: "spookydash", name: "Spooky Dash", rarity: "Mythic", desc: "A spooky Mythic Sprite in the C7S4 collection.", image: "Images/s4_spookydash_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }, { key: "quack", name: "Quack" }] },
+{ id: "onewishwillow", name: "One Wish Willow", rarity: "Mythic", desc: "A Mythic Sprite in the C7S4 collection.", image: "Images/s4_onewishwillow_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] }
 ],
 c7s3: [
-{ id: "johnwick", name: "John Wick", rarity: "Mythic", desc: "Knocking a player briefly reveals other enemies nearby.", image: "Images/wick_basic.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "batman", name: "Batman", rarity: "Mythic", desc: "Deploy the Bat Cape midair to glide, and find rare Sprites in Chests more often.", image: "Images/s3_batman_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "cube", name: "Cube" }] },
-{ id: "water", name: "Water", rarity: "Rare", desc: "Replenishes shields while in water, extending to nearby squad members.", image: "Images/s3_water_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "quack", name: "Quack" }] },
-{ id: "earth", name: "Earth", rarity: "Rare", desc: "Chance for extra rare items when opening chests.", image: "Images/s3_earth_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
-{ id: "fire", name: "Fire", rarity: "Rare", desc: "Unleashes a fiery damage burst after you deal enough damage.", image: "Images/s3_fire_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
-{ id: "duck", name: "Duck", rarity: "Epic", desc: "Regenerates shield when emoting or jamming.", image: "Images/s3_duck_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
-{ id: "ghost", name: "Ghost", rarity: "Epic", desc: "Briefly cloaks you when reloading.", image: "Images/s3_ghost_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
-{ id: "demon", name: "Demon", rarity: "Epic", desc: "Siphons health and shield on eliminations.", image: "Images/s3_demon_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
-{ id: "king", name: "King", rarity: "Epic", desc: "Increases pickaxe damage.", image: "Images/s3_king_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
-{ id: "vini", name: "Vini Jr.", rarity: "Mythic", desc: "Sprinting briefly makes your slide destructive; slide-kicking boosts fire rate and reload speed.", image: "Images/s3_vinijr_normal.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "zero", name: "Zero Point", rarity: "Mythic", desc: "Spawns a Shield Bubble Jr. when you use healing items.", image: "Images/s3_zeropoint_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
-{ id: "burnt", name: "Burnt Peanut", rarity: "Mythic", desc: "Extra loot on eliminations, scaling up to a Mythic chance at max level.", image: "Images/s3_burntpeanut_normal.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "fishy", name: "Fishy", rarity: "Rare", desc: "Boosts swim speed and grants movement speed when damaged.", image: "Images/s3_fishy_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
-{ id: "striker", name: "Striker", rarity: "Epic", desc: "Grants Overdrive from mantling and hurdling.", image: "Images/s3_striker_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
-{ id: "aura", name: "Aura", rarity: "Epic", desc: "Charges a Shock Rock as you deal damage.", image: "Images/s3_aura_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
-{ id: "boss", name: "Boss", rarity: "Legendary", desc: "Increases maximum health and shield.", image: "Images/s3_boss_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
-{ id: "grim", name: "Grim", rarity: "Mythic", desc: "Marks players who attack you for a short duration.", image: "Images/s3_grim_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }] },
-{ id: "air", name: "Air", rarity: "Rare", desc: "Sprint faster, jump higher while sprinting, and take no fall damage.", image: "Images/s3_air_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
-{ id: "ironmouse", name: "Ironmouse", rarity: "Mythic", desc: "Regenerates health when you are low, with Cloak and low gravity while it heals.", image: "Images/s3_ironmouse_normal.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "seven", name: "Seven", rarity: "Legendary", desc: "Reveals enemy footsteps so your whole squad can track them.", image: "Images/s3_seven_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
-{ id: "pollo", name: "Pollo", rarity: "Mythic", desc: "Replenishes shield for you and nearby squad after an elimination.", image: "Images/s3_pollo_normal.webp", variants: [{ key: "normal", name: "Base" }] },
-{ id: "llama", name: "Lootin' Llama", rarity: "Legendary", desc: "Chance of a weapon upgrade when you open an ammo box.", image: "Images/s3_lootinllama_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
-{ id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites — and marks you on the map in return.", image: "Images/s3_peekypeely_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] }
+{ id: "johnwick", name: "John Wick", rarity: "Mythic", desc: "Knocking a player briefly reveals other enemies nearby.", image: "Images/johnwick_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "batman", name: "Batman", rarity: "Mythic", desc: "Deploy the Bat Cape midair to glide, and find rare Sprites in Chests more often.", image: "Images/batman_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "cube", name: "Cube" }] },
+{ id: "water", name: "Water", rarity: "Rare", desc: "Replenishes shields while in water, extending to nearby squad members.", image: "Images/water_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "quack", name: "Quack" }] },
+{ id: "earth", name: "Earth", rarity: "Rare", desc: "Chance for extra rare items when opening chests.", image: "Images/earth_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
+{ id: "fire", name: "Fire", rarity: "Rare", desc: "Unleashes a fiery damage burst after you deal enough damage.", image: "Images/fire_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
+{ id: "duck", name: "Duck", rarity: "Epic", desc: "Regenerates shield when emoting or jamming.", image: "Images/duck_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
+{ id: "ghost", name: "Ghost", rarity: "Epic", desc: "Briefly cloaks you when reloading.", image: "Images/ghost_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
+{ id: "demon", name: "Demon", rarity: "Epic", desc: "Siphons health and shield on eliminations.", image: "Images/demon_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
+{ id: "king", name: "King", rarity: "Epic", desc: "Increases pickaxe damage.", image: "Images/king_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
+{ id: "vini", name: "Vini Jr.", rarity: "Mythic", desc: "Sprinting briefly makes your slide destructive; slide-kicking boosts fire rate and reload speed.", image: "Images/vinijr_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "zero", name: "Zero Point", rarity: "Mythic", desc: "Spawns a Shield Bubble Jr. when you use healing items.", image: "Images/zeropoint_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }] },
+{ id: "burnt", name: "Burnt Peanut", rarity: "Mythic", desc: "Extra loot on eliminations, scaling up to a Mythic chance at max level.", image: "Images/burntpeanut_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "fishy", name: "Fishy", rarity: "Rare", desc: "Boosts swim speed and grants movement speed when damaged.", image: "Images/fishy_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }] },
+{ id: "striker", name: "Striker", rarity: "Epic", desc: "Grants Overdrive from mantling and hurdling.", image: "Images/striker_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
+{ id: "aura", name: "Aura", rarity: "Epic", desc: "Charges a Shock Rock as you deal damage.", image: "Images/aura_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
+{ id: "boss", name: "Boss", rarity: "Legendary", desc: "Increases maximum health and shield.", image: "Images/boss_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
+{ id: "grim", name: "Grim", rarity: "Mythic", desc: "Marks players who attack you for a short duration.", image: "Images/grim_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" }, { key: "cube", name: "Cube" }] },
+{ id: "air", name: "Air", rarity: "Rare", desc: "Sprint faster, jump higher while sprinting, and take no fall damage.", image: "Images/air_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
+{ id: "ironmouse", name: "Ironmouse", rarity: "Mythic", desc: "Regenerates health when you are low, with Cloak and low gravity while it heals.", image: "Images/ironmouse_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "seven", name: "Seven", rarity: "Legendary", desc: "Reveals enemy footsteps so your whole squad can track them.", image: "Images/seven_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
+{ id: "pollo", name: "Pollo", rarity: "Mythic", desc: "Replenishes shield for you and nearby squad after an elimination.", image: "Images/pollo_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
+{ id: "llama", name: "Lootin' Llama", rarity: "Legendary", desc: "Chance of a weapon upgrade when you open an ammo box.", image: "Images/lootinllama_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
+{ id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites — and marks you on the map in return.", image: "Images/peekypeely_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] }
 ,
-{ id: "dream", name: "Dream", rarity: "Legendary", desc: "Grants a random item each time the Sprite levels up. At max level, it bursts with high-rarity loot and extracts.", image: "Images/s3_dream_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
-{ id: "punk", name: "Punk", rarity: "Legendary", desc: "Unlocks its special effect at Level 5.", image: "Images/s3_punk_normal.webp", variants: [{ key: "normal", name: "Base" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] }
+{ id: "dream", name: "Dream", rarity: "Legendary", desc: "Grants a random item each time the Sprite levels up. At max level, it bursts with high-rarity loot and extracts.", image: "Images/dream_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
+{ id: "punk", name: "Punk", rarity: "Legendary", desc: "Unlocks its special effect at Level 5.", image: "Images/punk_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] }
 
 ]
 };
@@ -1113,19 +1158,26 @@ function renderSpritePlaza() {
       card.className = "variant-card";
       card.dataset.type = variant.key;
       card.dataset.state = state;
-      const seasonPrefix = sprite._season === 'mini' ? 'th' : sprite._season === 'c7s4' ? 's4' : 's3';
-      const imgSrc = `Images/${seasonPrefix}_${sprite.id}_${variant.key}.webp`;
+      // Build variant paths from each sprite's actual BASIC image filename.
+      // C7S3: Images/(name)_(variant).webp — no s3_ prefix.
+      // Gummy uses the filename suffix "candy".
+      // C7S4/mini keep their existing s4_/th_ prefixes from sprite.image.
+      const imageVariantKey = variant.key === 'normal' ? 'basic' : variant.key === 'gummy' ? 'candy' : variant.key;
+      const imgSrc = sprite.image.replace(/_basic\.webp$/i, `_${imageVariantKey}.webp`);
       const image = document.createElement('img');
       image.src = imgSrc;
       image.alt = `${sprite.name} ${variant.name}`;
       image.onerror = function () { this.onerror = null; this.src = sprite.image; this.style.opacity = '0.5'; };
-
+      image.addEventListener('click', event => {
+        event.stopPropagation();
+        openModal(sprite.name, sprite.rarity, sprite.desc, sprite.image);
+      });
       const top = document.createElement('div');
       top.className = 'variant-card-top';
       top.innerHTML = `<span class="variant-card-name">${variant.name}</span><span class="variant-card-circle"></span>`;
       const status = document.createElement('div');
       status.className = 'variant-card-status';
-      status.textContent = state === 'owned' ? 'OWNED' : state === 'mastered' ? 'MASTERED' : state === 'lost' ? 'LOST' : 'MISSING';
+      status.textContent = state === 'owned' ? 'OWNED' : state === 'mastered' ? 'MASTERED' : state === 'lost' ? 'LOST' : state === 'unavailable' ? 'NOT AVAILABLE' : 'MISSING';
       card.append(top, image, status);
       card.addEventListener('click', () => {
         cycleVariantState(sprite.id, variant.key);
@@ -1154,6 +1206,172 @@ function renderProgress(sprites) {
   document.getElementById("progressText").textContent = `${owned + mastered} / ${total} collected`;
   document.getElementById("masteredText").textContent = `${mastered} mastered`;
   document.getElementById("progressFill").style.width = total ? ((owned + mastered) / total) * 100 + "%" : "0%";
+}
+
+/* ================= COLLECTION EXPORTS ================= */
+const EXPORT_STATUS = {
+  owned: { icon: "✅", label: "Have" },
+  mastered: { icon: "👑", label: "Mastered" },
+  lost: { icon: "👻", label: "Lost — needs re-summon" },
+  missing: { icon: "❌", label: "Need" },
+  unavailable: { icon: "🚫", label: "Not available" }
+};
+
+function getSelectedCollection() {
+  // Export only the currently selected season. If "All Seasons" is selected,
+  // keep the export scoped to all seasons because that is the active selection.
+  const keys = store.activeSeason === "all" ? Object.keys(SPRITE_DATA) : [store.activeSeason];
+  return keys.filter(key => SPRITE_DATA[key]).map(key => ({
+    key,
+    label: key === "c7s4" ? "CHAPTER 7 · SEASON 4" : key === "c7s3" ? "CHAPTER 7 · SEASON 3" : "TREASURE HUNTERS",
+    sprites: SPRITE_DATA[key] || []
+  }));
+}
+
+function getExportVariantColumns(section) {
+  const variants = [];
+  section.sprites.forEach(sprite => sprite.variants.forEach(variant => {
+    if (!variants.some(item => item.key === variant.key)) variants.push(variant);
+  }));
+  return variants;
+}
+
+function makeDiscordCollectionText() {
+  const sections = getSelectedCollection();
+  const lines = [];
+  let collected = 0, total = 0;
+  sections.forEach(section => {
+    const variants = getExportVariantColumns(section);
+    const nameWidth = Math.max(12, ...section.sprites.map(sprite => sprite.name.length));
+    lines.push("|" + variants.map(v => v.name.toUpperCase()).join("|") + "|");
+    lines.push("✅Have", "👑Mastered", "👻Lost — needs re-summon", "❌Need", "🚫Not available");
+    lines.push("----------------------");
+    section.sprites.forEach(sprite => {
+      const cells = variants.map(variant => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        if (!actual) return "—";
+        total++;
+        const state = getVariantState(sprite.id, actual.key);
+        if (state === "owned" || state === "mastered") collected++;
+        return EXPORT_STATUS[state]?.icon || "❌";
+      });
+      lines.push(sprite.name.padEnd(nameWidth) + " |" + cells.join("|") + "|");
+    });
+  });
+  lines.push("", `${collected}/${total} collected · track yours at`, "https://fortniteplaza.vercel.app/");
+  return lines.join("\n");
+}
+
+async function copyDiscordCollection() {
+  const output = makeDiscordCollectionText();
+  const feedback = document.getElementById("exportFeedback");
+  try {
+    await navigator.clipboard.writeText(output);
+    if (feedback) feedback.textContent = "Selected season's Discord text copied!";
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = output;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    if (feedback) feedback.textContent = copied ? "Selected season's text copied!" : "Copy was blocked by your browser.";
+  }
+}
+
+async function buildCollectionCanvas() {
+  const sections = getSelectedCollection();
+  const width = 1600, pad = 76, titleHeight = 290, rowHeight = 62, sectionGap = 54;
+  const layouts = sections.map(section => ({ ...section, variants: getExportVariantColumns(section) }));
+  const maxRows = layouts.reduce((n, section) => n + section.sprites.length, 0);
+  const height = titleHeight + layouts.reduce((sum, section) => sum + 112 + section.sprites.length * rowHeight + sectionGap, 0) + 115;
+  const canvas = document.createElement("canvas");
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  const bg = ctx.createLinearGradient(0, 0, width, height);
+  bg.addColorStop(0, "#11101b"); bg.addColorStop(.55, "#20183a"); bg.addColorStop(1, "#111827");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+  // Subtle framed header, branded only as Fortnite Plaza.
+  ctx.fillStyle = "#8b5cf6"; ctx.fillRect(pad, 48, 8, 166);
+  try {
+    const logo = new Image();
+    logo.src = "Images/logo.webp";
+    await new Promise((resolve, reject) => { logo.onload = resolve; logo.onerror = reject; });
+    ctx.drawImage(logo, pad + 26, 56, 132, 132);
+  } catch (_) { /* Text branding remains if the logo file is unavailable. */ }
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 68px Arial"; ctx.textAlign = "left";
+  ctx.fillText("FORTNITE PLAZA", pad + 184, 112);
+  ctx.fillStyle = "#c4b5fd"; ctx.font = "700 34px Arial";
+  ctx.fillText("SPRITE COLLECTION", pad + 188, 164);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "24px Arial";
+  ctx.fillText("fortniteplaza.vercel.app", pad + 188, 207);
+  let y = titleHeight, total = 0, collected = 0;
+  layouts.forEach(section => {
+    const left = pad, innerWidth = width - pad * 2;
+    ctx.fillStyle = "#a78bfa"; ctx.fillRect(left, y, 7, 42);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 31px Arial"; ctx.fillText(section.label, left + 24, y + 32);
+    y += 62;
+    const nameW = Math.min(390, innerWidth * .30);
+    const colW = (innerWidth - nameW) / Math.max(1, section.variants.length);
+    ctx.fillStyle = "#33284e"; ctx.fillRect(left, y, innerWidth, 54);
+    ctx.fillStyle = "#ddd6fe"; ctx.font = "700 19px Arial"; ctx.textAlign = "left";
+    ctx.fillText("SPRITE", left + 20, y + 35);
+    section.variants.forEach((variant, i) => {
+      ctx.textAlign = "center"; ctx.fillStyle = "#ddd6fe";
+      let label = variant.name.toUpperCase();
+      ctx.font = "700 18px Arial";
+      while (ctx.measureText(label).width > colW - 10 && label.length > 5) label = label.slice(0, -1);
+      ctx.fillText(label, left + nameW + colW * i + colW / 2, y + 35);
+    });
+    y += 54;
+    section.sprites.forEach((sprite, row) => {
+      ctx.fillStyle = row % 2 ? "#1b1930" : "#26213c";
+      ctx.fillRect(left, y, innerWidth, rowHeight);
+      ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.font = "600 22px Arial";
+      ctx.fillText(sprite.name, left + 20, y + 39);
+      section.variants.forEach((variant, i) => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        let icon = "—", state = "missing";
+        if (actual) {
+          total++; state = getVariantState(sprite.id, actual.key);
+          icon = EXPORT_STATUS[state]?.icon || "❌";
+          if (state === "owned" || state === "mastered") collected++;
+        }
+        ctx.textAlign = "center"; ctx.font = "27px Arial";
+        ctx.fillStyle = !actual ? "#64748b" : state === "mastered" ? "#facc15" : state === "owned" ? "#4ade80" : state === "lost" ? "#c4b5fd" : state === "unavailable" ? "#94a3b8" : "#fb7185";
+        ctx.fillText(icon, left + nameW + colW * i + colW / 2, y + 40);
+      });
+      y += rowHeight;
+    });
+    y += sectionGap;
+  });
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 32px Arial"; ctx.textAlign = "left";
+  ctx.fillText(`${collected}/${total} COLLECTED`, pad, y + 8);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "22px Arial";
+  ctx.fillText("✅ Have     👑 Mastered     👻 Lost     ❌ Need     🚫 Not available", pad, y + 54);
+  ctx.fillStyle = "#a78bfa"; ctx.font = "20px Arial";
+  ctx.fillText("FORTNITE PLAZA · fortniteplaza.vercel.app", pad, y + 94);
+  return canvas;
+}
+
+async function copyCollectionImage() {
+  const feedback = document.getElementById("exportFeedback");
+  try {
+    const canvas = await buildCollectionCanvas();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("PNG creation failed");
+    const season = store.activeSeason === "all" ? "all-seasons" : store.activeSeason;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = `fortnite-plaza-${season}-collection.png`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (feedback) feedback.textContent = "Your selected-season PNG is downloading.";
+  } catch (error) {
+    if (feedback) feedback.textContent = "Couldn't create the PNG. Please try again.";
+  }
 }
 
 function renderProfile() {
@@ -1303,300 +1521,6 @@ switchTab('home');
 document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
     document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.toLowerCase().includes(savedTheme || "dark")));
 });
-
-function getExportData() {
-  const result = [];
-
-  Object.keys(SPRITE_DATA).forEach(season => {
-    SPRITE_DATA[season].forEach(sprite => {
-      sprite.variants.forEach(variant => {
-        const state = getVariantState(sprite.id, variant.key);
-
-        if (state !== "missing") {
-          result.push({
-            season,
-            sprite: sprite.name,
-            variant: variant.name,
-            state
-          });
-        }
-      });
-    });
-  });
-
-  return result;
-}
-
-function downloadExport(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-function exportCollectionText() {
-  const sprites = getExportData();
-
-  let text = "FORTNITE PLAZA COLLECTION\n\n";
-
-  sprites.forEach(sprite => {
-    text += `[${sprite.state.toUpperCase()}] `;
-    text += `${sprite.sprite} - ${sprite.variant}`;
-    text += ` (${sprite.season})\n`;
-  });
-
-  downloadExport(
-    new Blob([text], {type: "text/plain;charset=utf-8"}),
-    "fortnite-plaza-collection.txt"
-  );
-}
-
-function loadExportImage(src) {
-  return new Promise(resolve => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = src;
-  });
-}
-
-function drawRoundedRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
-
-function drawStatusBadge(ctx, x, y, size, state) {
-  ctx.save();
-  if (state === "owned") {
-    ctx.fillStyle = "#22c55e";
-    drawRoundedRect(ctx, x, y, size, size, 4);
-    ctx.fill();
-    ctx.strokeStyle = "#0b1710";
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(x + size * 0.24, y + size * 0.52);
-    ctx.lineTo(x + size * 0.44, y + size * 0.72);
-    ctx.lineTo(x + size * 0.78, y + size * 0.3);
-    ctx.stroke();
-  } else if (state === "mastered") {
-    ctx.fillStyle = "#eab308";
-    drawRoundedRect(ctx, x, y, size, size, 4);
-    ctx.fill();
-    ctx.fillStyle = "#1a1400";
-    ctx.font = "bold 12px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("★", x + size / 2, y + size / 2 + 0.5);
-  } else if (state === "lost") {
-    ctx.fillStyle = "rgba(239, 68, 68, 0.25)";
-    ctx.strokeStyle = "#ef4444";
-    ctx.lineWidth = 1.5;
-    drawRoundedRect(ctx, x, y, size, size, 4);
-    ctx.fill();
-    ctx.stroke();
-  } else {
-    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-    ctx.lineWidth = 1.5;
-    drawRoundedRect(ctx, x, y, size, size, 4);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x + 3, y + size - 3);
-    ctx.lineTo(x + size - 3, y + 3);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-async function exportCollectionImage() {
-  const seasonsToExport = store.activeSeason === "all"
-    ? ["mini", "c7s4", "c7s3"]
-    : [store.activeSeason];
-
-  const sprites = [];
-  seasonsToExport.forEach(season => {
-    (SPRITE_DATA[season] || []).forEach(sprite => {
-      sprites.push({ ...sprite, _season: season });
-    });
-  });
-
-  let ownedCount = 0;
-  let masteredCount = 0;
-  let totalVariants = 0;
-
-  sprites.forEach(sprite => {
-    sprite.variants.forEach(v => {
-      totalVariants++;
-      const st = getVariantState(sprite.id, v.key);
-      if (st === "owned") ownedCount++;
-      if (st === "mastered") {
-        masteredCount++;
-        ownedCount++;
-      }
-    });
-  });
-
-  const imageMap = {};
-  await Promise.all(
-    sprites.map(async sprite => {
-      const prefix = sprite._season === "mini" ? "th" : sprite._season === "c7s4" ? "s4" : "s3";
-      await Promise.all(
-        sprite.variants.map(async v => {
-          const path = `Images/${prefix}_${sprite.id}_${v.key}.webp`;
-          let loaded = await loadExportImage(path);
-          if (!loaded) {
-            loaded = await loadExportImage(sprite.image);
-          }
-          imageMap[`${sprite._season}_${sprite.id}_${v.key}`] = loaded;
-        })
-      );
-    })
-  );
-
-  const half = Math.ceil(sprites.length / 2);
-  const leftSprites = sprites.slice(0, half);
-  const rightSprites = sprites.slice(half);
-  const maxRows = Math.max(leftSprites.length, rightSprites.length);
-
-  const width = 1200;
-  const topHeaderH = 155;
-  const rowH = 92;
-  const bottomPad = 40;
-  const height = Math.max(520, topHeaderH + maxRows * rowH + bottomPad);
-
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = width;
-  canvas.height = height;
-
-  // Dark room / plaza backdrop matching reference aesthetic
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-  bgGrad.addColorStop(0, "#232126");
-  bgGrad.addColorStop(0.5, "#3a343b");
-  bgGrad.addColorStop(1, "#1b191e");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, width, height);
-
-  // Subtle architectural window / room silhouette accents
-  ctx.fillStyle = "rgba(255, 235, 200, 0.03)";
-  ctx.fillRect(430, 190, 340, height - 260);
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(430, 190, 340, height - 260);
-
-  // Header title & counters like FORTNITE.GG/SPRITES
-  ctx.fillStyle = "#f4f4f6";
-  ctx.font = "900 32px Arial";
-  ctx.textAlign = "center";
-  ctx.fillText("FORTNITE PLAZA / SPRITES", width / 2, 54);
-
-  const statY = 104;
-  ctx.font = "800 24px Arial";
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(`${ownedCount} / ${totalVariants}`, width / 2 - 75, statY);
-  ctx.fillText(`${masteredCount} / ${totalVariants}`, width / 2 + 75, statY);
-
-  ctx.font = "700 11px Arial";
-  ctx.fillStyle = "#b8b4c2";
-  ctx.fillText("OWNED", width / 2 - 75, statY + 18);
-  ctx.fillText("MASTERED", width / 2 + 75, statY + 18);
-
-  const variantColors = {
-    basic: "#60a5fa",
-    normal: "#9ca3af",
-    fortune: "#f87171",
-    cursed: "#4ade80",
-    gold: "#facc15",
-    cheatmaster: "#c084fc",
-    loothacker: "#38bdf8",
-    bountyhunter: "#fb923c",
-    trickortreat: "#f97316",
-    quack: "#fde047",
-    gummy: "#f472b6",
-    galaxy: "#a855f7",
-    holofoil: "#67e8f9",
-    gem: "#34d399",
-    cube: "#e879f9"
-  };
-
-  function drawColumn(list, startX) {
-    const colW = 540;
-    list.forEach((sprite, idx) => {
-      const y = topHeaderH + idx * rowH;
-      const count = sprite.variants.length || 1;
-      const cellW = Math.min(92, Math.floor(colW / count));
-
-      sprite.variants.forEach((v, vIdx) => {
-        const vx = startX + vIdx * cellW;
-        const vy = y + 8;
-        const state = getVariantState(sprite.id, v.key);
-        const isDimmed = state === "missing" || state === "lost";
-
-        // Status checkbox on left of sprite
-        drawStatusBadge(ctx, vx + 2, vy + 22, 16, state);
-
-        // Sprite artwork or fallback silhouette
-        const imgX = vx + 22;
-        const imgY = vy + 4;
-        const imgSize = 54;
-        const img = imageMap[`${sprite._season}_${sprite.id}_${v.key}`];
-
-        ctx.save();
-        if (isDimmed) ctx.globalAlpha = 0.42;
-
-        if (img) {
-          try {
-            ctx.drawImage(img, imgX, imgY, imgSize, imgSize);
-          } catch (e) {
-            ctx.fillStyle = variantColors[v.key] || "#a78bfa";
-            drawRoundedRect(ctx, imgX + 8, imgY + 6, imgSize - 16, imgSize - 10, 12);
-            ctx.fill();
-          }
-        } else {
-          ctx.fillStyle = variantColors[v.key] || "#a78bfa";
-          drawRoundedRect(ctx, imgX + 8, imgY + 6, imgSize - 16, imgSize - 10, 12);
-          ctx.fill();
-        }
-
-        if (state === "mastered") {
-          ctx.fillStyle = "#facc15";
-          ctx.font = "bold 14px Arial";
-          ctx.textAlign = "center";
-          ctx.fillText("♛", imgX + imgSize / 2, imgY + 2);
-        }
-        ctx.restore();
-      });
-    });
-  }
-
-  drawColumn(leftSprites, 42);
-  drawColumn(rightSprites, 625);
-
-  try {
-    canvas.toBlob(blob => {
-      if (blob) {
-        downloadExport(blob, "fortnite-plaza-collection.png");
-      } else {
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = "fortnite-plaza-collection.png";
-        a.click();
-      }
-    }, "image/png");
-  } catch (e) {
-    const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = "fortnite-plaza-collection.png";
-    a.click();
-  }
-}
-
 </script>
 </body>
 </html>
