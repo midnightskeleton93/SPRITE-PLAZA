@@ -81,6 +81,7 @@ c7s3: [
 
 // Display names for categories. Add one entry for every category key above.
 window.SPRITE_CATEGORY_LABELS = {
+  ♾️S1: infinite S1
   mini: "Treasure Hunters",
   c7s4: "C7 S4",
   c7s3: "C7 S3"
