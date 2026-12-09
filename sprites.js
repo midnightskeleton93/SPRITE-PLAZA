@@ -1,5 +1,88 @@
 // Sprite collection data. Loaded by index.html before the main application script.
 window.SPRITE_DATA = {
+infiniteS1: [
+  // New Infinite S1 Sprites
+  { id: "nox", name: "Nox", rarity: "Rare", desc: "New Infinite S1 Sprite.", image: "Images/nox_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" },
+    { key: "outoftime", name: "Out of Time" }
+  ]},
+  { id: "specks", name: "Specks", rarity: "Rare", desc: "New Infinite S1 Sprite.", image: "Images/specks_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "stitchup", name: "Stitchup", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/stitchup_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "fixem", name: "Fixem", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/fixem_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "burdie", name: "Burdie", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/burdie_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "maddival", name: "Maddival", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/maddival_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "durrry", name: "Durrry", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/durrry_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "cammo", name: "Cammo", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/cammo_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "dirk", name: "Dirk", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/dirk_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "fin", name: "Fin", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/fin_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+
+  // Returning Sprites — same IDs and variant keys preserve shared progress.
+  { id: "water", name: "Water", rarity: "Rare", desc: "Replenishes shields while in water.", image: "Images/water_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" },
+    { key: "quack", name: "Quack" }, { key: "unvaulted", name: "Unvaulted" }
+  ]},
+  { id: "ghost", name: "Ghost", rarity: "Epic", desc: "Briefly cloaks you when reloading.", image: "Images/ghost_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }, { key: "unvaulted", name: "Unvaulted" }
+  ]},
+  { id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites.", image: "Images/peekypeely_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }, { key: "unvaulted", name: "Unvaulted" }
+  ]},
+  { id: "air", name: "Air", rarity: "Rare", desc: "Sprint faster and jump higher while sprinting.", image: "Images/air_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }
+  ]},
+  { id: "seven", name: "Seven", rarity: "Legendary", desc: "Reveals enemy footsteps.", image: "Images/seven_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }
+  ]},
+  { id: "aura", name: "Aura", rarity: "Epic", desc: "Charges a Shock Rock as you deal damage.", image: "Images/aura_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "gem", name: "Gem" }
+  ]},
+  { id: "zero", name: "Zero Point", rarity: "Mythic", desc: "Spawns a Shield Bubble Jr. when you use healing items.", image: "Images/zeropoint_basic.webp", variants: [
+    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" },
+    { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }
+  ]}
+],
 mini: [
 { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", desc: "Marks eliminations on the map. Effect radius increases with each level.", image: "Images/th_halfpeeld_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
 { id: "repete", name: "Re-Pete", rarity: "Rare", desc: "Increases reload speed with a chance that reloading refunds ammo.", image: "Images/th_repete_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
@@ -79,10 +162,10 @@ c7s3: [
 ]
 };
 
-// Display names for categories. Add one entry for every category key above.
+// Display names for categories. Add one entry for every category key ab
 window.SPRITE_CATEGORY_LABELS = {
-  ♾️S1: infinite S1
   mini: "Treasure Hunters",
   c7s4: "C7 S4",
-  c7s3: "C7 S3"
+  c7s3: "C7 S3",
+  infiniteS1: "Infinite S1"
 };
