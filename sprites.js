@@ -2,87 +2,73 @@
 window.SPRITE_DATA = {
 infiniteS1: [
   // New Infinite S1 Sprites
-  { id: "nox", name: "Nox", rarity: "Rare", desc: "New Infinite S1 Sprite.", image: "Images/nox_basic.webp", variants: [
-    { key: "normal", name: "Basic" },
-    { key: "infinite", name: "Infinite" },
-    { key: "outoftime", name: "Out of Time" }
-  ]},
-  { id: "specks", name: "Specks", rarity: "Rare", desc: "New Infinite S1 Sprite.", image: "Images/specks_basic.webp", variants: [
+  { id: "nox", name: "Nox", rarity: "Legendary", desc: "Reduces all cooldown and recharge times.", image: "Images/nox_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "stitchup", name: "Stitchup", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/stitchup_basic.webp", variants: [
+  { id: "specks", name: "Specks", rarity: "Unknown", desc: "Sprites in your inventory gain a percentage of the Sprite XP you earn.", image: "Images/specks_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "fixem", name: "Fixem", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/fixem_basic.webp", variants: [
+  { id: "stitchup", name: "Stitchup", rarity: "Unknown", desc: "Increases the healing from healing consumables.", image: "Images/stitchup_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "burdie", name: "Burdie", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/burdie_basic.webp", variants: [
+  { id: "fixem", name: "Fixem", rarity: "Unknown", desc: "Vehicles you ride have extra health and consume fuel more slowly.", image: "Images/fixem_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "maddival", name: "Maddival", rarity: "Epic", desc: "New Infinite S1 Sprite.", image: "Images/maddival_basic.webp", variants: [
+  { id: "burdie", name: "Burdie", rarity: "Unknown", desc: "Nearby squadmates receive a portion of your healing consumables.", image: "Images/burdie_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "durrry", name: "Durrry", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/durrry_basic.webp", variants: [
+  { id: "maddival", name: "Maddival", rarity: "Unknown", desc: "Spawns a Shield Bubble Jr. when your shield breaks.", image: "Images/maddival_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "cammo", name: "Cammo", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/cammo_basic.webp", variants: [
+  { id: "durrry", name: "Durrry", rarity: "Unknown", desc: "Find food in containers and increase the healing food provides.", image: "Images/durrry_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "dirk", name: "Dirk", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/dirk_basic.webp", variants: [
+  { id: "cammo", name: "Cammo", rarity: "Unknown", desc: "Gain ammo with each level-up. At max level, eliminations grant ammo.", image: "Images/cammo_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
-  { id: "fin", name: "Fin", rarity: "Legendary", desc: "New Infinite S1 Sprite.", image: "Images/fin_basic.webp", variants: [
+  { id: "dirk", name: "Dirk", rarity: "Unknown", desc: "Remain crouched for a few seconds to become cloaked.", image: "Images/dirk_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "infinite", name: "Infinite" }
+  ]},
+  { id: "fin", name: "Fin", rarity: "Unknown", desc: "At max level, lets you equip two Infinite Rarity items while you are an Infinite.", image: "Images/fin_basic.webp", variants: [
     { key: "normal", name: "Basic" },
     { key: "infinite", name: "Infinite" }
   ]},
 
-  // Returning Sprites — same IDs and variant keys preserve shared progress.
-  { id: "water", name: "Water", rarity: "Rare", desc: "Replenishes shields while in water.", image: "Images/water_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
-    { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" },
-    { key: "quack", name: "Quack" }, { key: "unvaulted", name: "Unvaulted" }
+  // Returning Sprites — IDs and variant keys match C7 S3 for shared progress.
+  { id: "water", name: "Water", rarity: "Rare", desc: "Replenishes shields while in water for you and nearby squadmates.", image: "Images/water_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" },
+    { key: "galaxy", name: "Galaxy" },
+    { key: "holofoil", name: "Holo" },
+    { key: "gem", name: "Gem" },
+    { key: "quack", name: "Quack" }
   ]},
-  { id: "ghost", name: "Ghost", rarity: "Epic", desc: "Briefly cloaks you when reloading.", image: "Images/ghost_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
-    { key: "holofoil", name: "Holo" }, { key: "unvaulted", name: "Unvaulted" }
-  ]},
-  { id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites.", image: "Images/peekypeely_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
-    { key: "holofoil", name: "Holo" }, { key: "unvaulted", name: "Unvaulted" }
-  ]},
-  { id: "air", name: "Air", rarity: "Rare", desc: "Sprint faster and jump higher while sprinting.", image: "Images/air_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+  { id: "ghost", name: "Ghost", rarity: "Epic", desc: "Briefly cloaks you when reloading a weapon.", image: "Images/ghost_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" },
+    { key: "galaxy", name: "Galaxy" },
     { key: "holofoil", name: "Holo" }
   ]},
-  { id: "seven", name: "Seven", rarity: "Legendary", desc: "Reveals enemy footsteps.", image: "Images/seven_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
+  { id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites, but also reveals your location.", image: "Images/peekypeely_basic.webp", variants: [
+    { key: "normal", name: "Basic" },
+    { key: "gold", name: "Gold" },
+    { key: "gummy", name: "Gummy" },
+    { key: "galaxy", name: "Galaxy" },
     { key: "holofoil", name: "Holo" }
-  ]},
-  { id: "aura", name: "Aura", rarity: "Epic", desc: "Charges a Shock Rock as you deal damage.", image: "Images/aura_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
-    { key: "gem", name: "Gem" }
-  ]},
-  { id: "zero", name: "Zero Point", rarity: "Mythic", desc: "Spawns a Shield Bubble Jr. when you use healing items.", image: "Images/zeropoint_basic.webp", variants: [
-    { key: "normal", name: "Basic" }, { key: "gold", name: "Gold" },
-    { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" },
-    { key: "holofoil", name: "Holo" }, { key: "gem", name: "Gem" },
-    { key: "cube", name: "Cube" }, { key: "quack", name: "Quack" }
   ]}
 ],
+
 mini: [
 { id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare", desc: "Marks eliminations on the map. Effect radius increases with each level.", image: "Images/th_halfpeeld_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
 { id: "repete", name: "Re-Pete", rarity: "Rare", desc: "Increases reload speed with a chance that reloading refunds ammo.", image: "Images/th_repete_basic.webp", variants: [{ key: "basic", name: "Basic" }, { key: "fortune", name: "Fortune" }, { key: "cursed", name: "Cursed" }, { key: "gold", name: "Gold" }] },
@@ -102,6 +88,7 @@ mini: [
 { id: "sweetdreams", name: "Sweet Dreams", rarity: "Mythic", desc: "Grants a random item at each level, exploding at Mythic rarity and extracting.", image: "Images/th_sweetdreams_basic.webp", variants: [{ key: "basic", name: "Basic" }] },
 { id: "zee", name: "Zee", rarity: "Mythic", desc: "Grants regenerating Zero Point dash charges.", image: "Images/th_zee_basic.webp", variants: [{ key: "basic", name: "Basic" }] }
 ],
+
 c7s4: [
 { id: "jonesy", name: "Jonesy", rarity: "Rare", desc: "Recovers health or shield a short while after you take damage.", image: "Images/s4_jonesy_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
 { id: "adventure", name: "Adventure", rarity: "Rare", desc: "Upgrade a random item in your inventory at each level.", image: "Images/s4_adventure_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat" }, { key: "loothacker", name: "Hacker" }, { key: "bountyhunter", name: "Hunter" }, { key: "trickortreat", name: "Trick" }, { key: "quack", name: "Quack" }] },
@@ -131,6 +118,7 @@ c7s4: [
 { id: "spookydash", name: "Spooky Dash", rarity: "Mythic", desc: "A spooky Mythic Sprite in the C7S4 collection.", image: "Images/s4_spookydash_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }, { key: "quack", name: "Quack" }] },
 { id: "onewishwillow", name: "One Wish Willow", rarity: "Mythic", desc: "A Mythic Sprite in the C7S4 collection.", image: "Images/s4_onewishwillow_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "cheatmaster", name: "Cheat Master" }, { key: "loothacker", name: "Loot Hacker" }, { key: "bountyhunter", name: "Bounty Hunter" }, { key: "trickortreat", name: "Trick or Treat" }] }
 ],
+
 c7s3: [
 { id: "johnwick", name: "John Wick", rarity: "Mythic", desc: "Knocking a player briefly reveals other enemies nearby.", image: "Images/johnwick_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
 { id: "batman", name: "Batman", rarity: "Mythic", desc: "Deploy the Bat Cape midair to glide, and find rare Sprites in Chests more often.", image: "Images/batman_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }, { key: "cube", name: "Cube" }] },
@@ -154,15 +142,13 @@ c7s3: [
 { id: "seven", name: "Seven", rarity: "Legendary", desc: "Reveals enemy footsteps so your whole squad can track them.", image: "Images/seven_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
 { id: "pollo", name: "Pollo", rarity: "Mythic", desc: "Replenishes shield for you and nearby squad after an elimination.", image: "Images/pollo_basic.webp", variants: [{ key: "normal", name: "Basic" }] },
 { id: "llama", name: "Lootin' Llama", rarity: "Legendary", desc: "Chance of a weapon upgrade when you open an ammo box.", image: "Images/lootinllama_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "gem", name: "Gem" }] },
-{ id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites — and marks you on the map in return.", image: "Images/peekypeely_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] }
-,
+{ id: "peely", name: "Peeky Peely", rarity: "Legendary", desc: "Pings nearby players carrying rare Sprites — and marks you on the map in return.", image: "Images/peekypeely_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "holofoil", name: "Holo" }] },
 { id: "dream", name: "Dream", rarity: "Legendary", desc: "Grants a random item each time the Sprite levels up. At max level, it bursts with high-rarity loot and extracts.", image: "Images/dream_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] },
 { id: "punk", name: "Punk", rarity: "Legendary", desc: "Unlocks its special effect at Level 5.", image: "Images/punk_basic.webp", variants: [{ key: "normal", name: "Basic" }, { key: "gold", name: "Gold" }, { key: "gummy", name: "Gummy" }, { key: "galaxy", name: "Galaxy" }, { key: "cube", name: "Cube" }] }
-
 ]
 };
 
-// Display names for categories. Add one entry for every category key ab
+// Display names for categories.
 window.SPRITE_CATEGORY_LABELS = {
   mini: "Treasure Hunters",
   c7s4: "C7 S4",
