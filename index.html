@@ -878,7 +878,7 @@ async function submitSuggestion() {
 
 /* ================= STATE ================= */
 const STORAGE_KEY = "fortnitePlaza.vFinal15";
-let store = { ticks: {}, activeSeason: "mini", filter: "all" };
+let store = { ticks: {}, activeSeason: Object.keys(window.SPRITE_DATA || {})[0] || "all", filter: "all" };
 
 function loadStore() {
 try {
@@ -886,7 +886,10 @@ const raw = localStorage.getItem(STORAGE_KEY);
 if (raw) {
 const p = JSON.parse(raw);
 store.ticks = p.ticks || {};
-store.activeSeason = p.activeSeason || "mini";
+store.activeSeason = p.activeSeason || Object.keys(window.SPRITE_DATA || {})[0] || "all";
+if (store.activeSeason !== "all" && !window.SPRITE_DATA?.[store.activeSeason]) {
+  store.activeSeason = Object.keys(window.SPRITE_DATA || {})[0] || "all";
+}
 store.filter = p.filter || "all";
 }
 } catch (e) {}
@@ -917,15 +920,20 @@ document.getElementById("filterDropdown").classList.remove("show");
 renderSpritePlaza();
 }
 
-const SEASON_LABELS = { all: "All Seasons", mini: "Treasure Hunters", c7s4: "C7 S4", c7s3: "C7 S3" };
+const SPRITE_CATEGORY_LABELS = window.SPRITE_CATEGORY_LABELS || {};
+
+function getCategoryLabel(key) {
+  return SPRITE_CATEGORY_LABELS[key] || key.toUpperCase();
+}
 
 function renderSeasonTabs() {
 const wrap = document.getElementById("seasonTabs");
 wrap.innerHTML = "";
-Object.keys(SEASON_LABELS).forEach(key => {
+const categories = Object.keys(SPRITE_DATA);
+[["all", "All Seasons"], ...categories.map(key => [key, getCategoryLabel(key)])].forEach(([key, label]) => {
 const btn = document.createElement("button");
 btn.className = "season-tab" + (store.activeSeason === key ? " active" : "");
-btn.textContent = SEASON_LABELS[key];
+btn.textContent = label;
 btn.onclick = () => { store.activeSeason = key; saveStore(); renderSpritePlaza(); };
 wrap.appendChild(btn);
 });
@@ -1051,7 +1059,7 @@ function getSelectedCollection() {
   const keys = store.activeSeason === "all" ? Object.keys(SPRITE_DATA) : [store.activeSeason];
   return keys.filter(key => SPRITE_DATA[key]).map(key => ({
     key,
-    label: key === "c7s4" ? "CHAPTER 7 · SEASON 4" : key === "c7s3" ? "CHAPTER 7 · SEASON 3" : "TREASURE HUNTERS",
+    label: getCategoryLabel(key).toUpperCase(),
     sprites: SPRITE_DATA[key] || []
   }));
 }
@@ -1205,7 +1213,7 @@ async function copyCollectionImage() {
 function renderProfile() {
   let collected = 0, mastered = 0, total = 0;
   const seasonStats = [];
-  ["c7s3", "c7s4", "mini"].forEach(key => {
+  Object.keys(SPRITE_DATA).forEach(key => {
     const sprites = SPRITE_DATA[key] || [];
     let seasonTotal = 0, seasonCollected = 0;
     sprites.forEach(sprite => sprite.variants.forEach(variant => {
@@ -1215,7 +1223,7 @@ function renderProfile() {
       if (state === "owned") { collected++; seasonCollected++; }
       if (state === "mastered") { mastered++; seasonCollected++; }
     }));
-    seasonStats.push({ label: key === "c7s3" ? "C7 Season 3" : key === "c7s4" ? "C7 Season 4" : "Treasure Hunters", collected: seasonCollected, total: seasonTotal });
+    seasonStats.push({ label: getCategoryLabel(key), collected: seasonCollected, total: seasonTotal });
   });
   document.getElementById("pOwned").textContent = collected;
   document.getElementById("pMastered").textContent = mastered;
