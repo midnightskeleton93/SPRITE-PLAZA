@@ -402,11 +402,10 @@ transition: all 0.2s;
 <div id="login-gate">
 <img src="Images/logo.webp" class="gate-logo" onerror="this.style.display='none'">
 <div class="gate-title">Fortnite<br><span>Plaza</span></div>
-<div class="gate-sub">Create a guest profile or login with Epic to become a Verified Trader.</div>
+<div class="gate-sub">Create a guest profile or sign in with Discord to access your Fortnite Plaza account.</div>
 <input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
 <button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
 <div class="divider"><span>OR</span></div>
-<button class="epic-signin" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-logo-image" src="Images/epic_button.webp" alt=""><span class="epic-button-label">Sign in with Epic</span></button>
 <button class="discord-signin" type="button" onclick="loginWithDiscord()" aria-label="Sign in with Discord"><img src="Images/discord_icon.webp" alt=""><span class="epic-button-label">Sign in with Discord</span></button>
 </div>
 
@@ -587,7 +586,6 @@ transition: all 0.2s;
 <input type="file" id="profileAvatarInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
 <button class="action-btn profile-upload-btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 Upload Profile Picture</button>
 <button class="action-btn profile-reset-btn" type="button" onclick="resetProfilePicture()">↩️ Use Default Profile Picture</button>
-<button class="action-btn epic-signin epic-link-action" type="button" onclick="loginWithEpic()" aria-label="Sign in with Epic"><img class="epic-logo-image" src="Images/epic_button.webp" alt=""><span class="epic-button-label">Sign in with Epic</span></button>
 <button class="action-btn discord-profile-btn" type="button" onclick="loginWithDiscord()" aria-label="Sign in with Discord"><img src="Images/discord_icon.webp" alt=""><span>Sign in with Discord</span></button>
 <button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
@@ -651,6 +649,8 @@ transition: all 0.2s;
 </nav>
 
 <script src="sprites.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
 /* ================= CORE NAVIGATION & UI ================= */
 function switchTab(tabId) {
@@ -676,15 +676,31 @@ function setTheme(theme, button) {
   if (!["dark", "darker", "light"].includes(theme)) return;
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("fortnitePlazaTheme", theme);
-  document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn === button || btn.textContent.toLowerCase().includes(theme)));
+  document.querySelectorAll(".theme-btn").forEach(btn => {
+    const label = btn.textContent.trim().toLowerCase();
+    const isDark = label.startsWith("dark mode");
+    const isDarker = label.startsWith("darker");
+    const isLight = label.startsWith("light");
+    const active =
+      (theme === "dark" && isDark) ||
+      (theme === "darker" && isDarker) ||
+      (theme === "light" && isLight);
+    btn.classList.toggle("active", active);
+  });
 }
 
-function updateProfileUI(name, isVerified, avatar) {
+function updateProfileUI(name, isVerified, avatar, isDiscord) {
   const nameEl = document.getElementById("displayName");
   const typeEl = document.getElementById("displayType");
   const tick = document.getElementById("verifiedTick");
   if (nameEl) nameEl.textContent = name || "Guest";
-  if (typeEl) typeEl.textContent = isVerified ? "Epic Games Account" : "Guest Account";
+  if (typeEl) {
+    typeEl.textContent = isVerified
+      ? "Epic Games Account"
+      : isDiscord
+        ? "Discord Account"
+        : "Guest Account";
+  }
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
   const avatarEl = document.getElementById("profileAvatar");
   if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
@@ -729,21 +745,9 @@ function resetProfilePicture() {
 }
 
 async function logoutUser() {
-  try {
-    await fetch("/api/epic?action=logout", {
-      method: "POST",
-      credentials: "same-origin"
-    });
-  } catch (error) {
-    console.error("Epic logout request failed:", error);
-  }
-  try {
-    await fetch("/api/discord?action=logout", {
-      method: "POST",
-      credentials: "same-origin"
-    });
-  } catch (error) {
-    console.error("Discord logout request failed:", error);
+  if (window.supabaseClient) {
+    const { error } = await window.supabaseClient.auth.signOut();
+    if (error) console.error("Supabase sign-out failed:", error);
   }
   localStorage.removeItem("fortnitePlazaUser");
   updateProfileUI("Guest", false);
@@ -762,79 +766,87 @@ document.addEventListener("DOMContentLoaded", async () => {
   const savedTheme = localStorage.getItem("fortnitePlazaTheme") || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
   document.querySelectorAll(".theme-btn").forEach(button => {
-    if (button.textContent.toLowerCase().includes(savedTheme)) {
-      button.classList.add("active");
-    }
+    const label = button.textContent.trim().toLowerCase();
+    const isDark = label.startsWith("dark mode");
+    const isDarker = label.startsWith("darker");
+    const isLight = label.startsWith("light");
+    const active =
+      (savedTheme === "dark" && isDark) ||
+      (savedTheme === "darker" && isDarker) ||
+      (savedTheme === "light" && isLight);
+    button.classList.toggle("active", active);
   });
 
-  // Handle Epic's redirect back to the site's root URL.
-  const params = new URLSearchParams(window.location.search);
-  const code = params.get("code");
-  const state = params.get("state");
+  // Restore a Supabase Discord session, if one exists.
+  if (!window.supabaseClient) {
+    console.error("Supabase client missing. Check supabase-config.js.");
+  } else {
+    const { data, error } = await window.supabaseClient.auth.getSession();
+    if (error) console.error(error);
 
-  if (params.has("error")) {
-    history.replaceState({}, "", window.location.pathname);
-    alert("Epic login was cancelled or failed.");
-  } else if (code) {
-    // Remove the one-time authorization code from the address bar.
-    history.replaceState({}, "", window.location.pathname);
-    try {
-      const response = await fetch("/api/epic?action=callback", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, state })
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Epic login failed.");
-
-      const user = { name: result.name, isVerified: true, avatar: "" };
-      localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
-      document.getElementById("login-gate").classList.add("hidden");
-      updateProfileUI(user.name, true, "");
-    } catch (error) {
-      console.error("Epic login error:", error);
-      alert("Epic login failed: " + error.message);
-    }
-    return;
-  }
-
-  // Restore a valid server-side Epic session, if one exists.
-  try {
-    const response = await fetch("/api/epic?action=me", {
-      credentials: "same-origin"
-    });
-    if (response.ok) {
-      const account = await response.json();
-      const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
-      const user = {
-        name: account.name,
-        isVerified: true,
-        avatar: saved.avatar || ""
-      };
-      localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
-      document.getElementById("login-gate").classList.add("hidden");
-      updateProfileUI(user.name, true, user.avatar);
+    if (data?.session?.user) {
+      applyDiscordUser(data.session.user);
       return;
     }
-  } catch (error) {
-    console.error("Could not restore Epic session:", error);
+
+    window.supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) applyDiscordUser(session.user);
+    });
   }
 
-  // Fall back to the existing guest profile stored on this device.
+  // Fall back to the guest profile stored on this device.
   const savedUser = localStorage.getItem("fortnitePlazaUser");
   if (savedUser) {
     try {
       const user = JSON.parse(savedUser);
-      if (user && user.name) {
+      if (user && user.name && user.authProvider !== "discord") {
         document.getElementById("login-gate").classList.add("hidden");
-        updateProfileUI(user.name, !!user.isVerified, user.avatar || "");
+        updateProfileUI(user.name, false, user.avatar || "");
       }
     } catch {
       localStorage.removeItem("fortnitePlazaUser");
     }
   }
 });
+
+function applyDiscordUser(authUser) {
+  const metadata = authUser.user_metadata || {};
+  const identity = (authUser.identities || [])
+    .find(item => item.provider === "discord");
+
+  const user = {
+    name: metadata.full_name ||
+          metadata.name ||
+          metadata.user_name ||
+          authUser.email ||
+          "Discord User",
+    isVerified: false,
+    authProvider: "discord",
+    discordId: metadata.provider_id || identity?.id || authUser.id,
+    avatar: metadata.avatar_url || metadata.picture || ""
+  };
+
+  localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
+  document.getElementById("login-gate").classList.add("hidden");
+  updateProfileUI(user.name, false, user.avatar, true);
+}
+
+async function loginWithDiscord() {
+  if (!window.supabaseClient) {
+    alert("Supabase is not configured. Check supabase-config.js.");
+    return;
+  }
+  const { error } = await window.supabaseClient.auth.signInWithOAuth({
+    provider: "discord",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) {
+    console.error("Discord login failed:", error);
+    alert("Discord login failed: " + error.message);
+  }
+}
 
 function enterAsGuest() {
   const nameInput = document.getElementById("guestNameInput").value.trim();
@@ -843,14 +855,6 @@ function enterAsGuest() {
   localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
   document.getElementById("login-gate").classList.add("hidden");
   updateProfileUI(user.name, false);
-}
-
-function loginWithEpic() {
-  window.location.href = "/api/epic?action=login";
-}
-
-function loginWithDiscord() {
-  window.location.href = "/api/discord?action=login";
 }
 
 // Configure this with your deployed backend endpoint. A static GitHub Pages site
@@ -1274,7 +1278,11 @@ function renderProfile() {
   }).join("");
   const user = (() => { try { return JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}"); } catch(e) { return {}; } })();
   const accountNote = document.getElementById("profileAccountNote");
-  if (accountNote) accountNote.textContent = user.isVerified ? "Epic account connected · Collection saved on this device." : "Guest profile · Collection saved on this device.";
+  if (accountNote) accountNote.textContent = user.isVerified
+    ? "Epic account connected · Collection saved on this device."
+    : user.authProvider === "discord"
+      ? "Discord account connected · Collection saved on this device."
+      : "Guest profile · Collection saved on this device.";
 }
 
 /* ================= MODAL ================= */
@@ -1318,7 +1326,18 @@ renderSpritePlaza();
 renderProfile();
 switchTab('home');
 document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
-    document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.toLowerCase().includes(savedTheme || "dark")));
+document.querySelectorAll(".theme-btn").forEach(btn => {
+  const label = btn.textContent.trim().toLowerCase();
+  const isDark = label.startsWith("dark mode");
+  const isDarker = label.startsWith("darker");
+  const isLight = label.startsWith("light");
+  const theme = savedTheme || "dark";
+  const active =
+    (theme === "dark" && isDark) ||
+    (theme === "darker" && isDarker) ||
+    (theme === "light" && isLight);
+  btn.classList.toggle("active", active);
+});
 });
 </script>
 </body>
