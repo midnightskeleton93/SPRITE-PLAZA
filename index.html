@@ -243,6 +243,7 @@ transition: all 0.2s;
 
 .action-btns { display: flex; flex-direction: column; gap: 12px; }
 .action-btn { width: 100%; padding: 16px; border-radius: 16px; font-size: 1rem; font-weight: 700; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.action-btn img { width: 24px; height: 24px; object-fit: contain; }
 .btn-epic { background: #0074e4; color: #fff; }
 .btn-epic:hover { filter: brightness(1.1); }
 .btn-logout { background: rgba(239, 68, 68, 0.1); color: var(--lost); border: 1px solid var(--lost); }
@@ -418,12 +419,12 @@ transition: all 0.2s;
 <div class="sidebar-content">
 <div class="sidebar-section">
 <div class="sidebar-title">Sections</div>
-<div class="menu-item" onclick="switchTab('home'); toggleSidebar()"><img src="Images/menu_home.webp" class="menu-img" onerror="this.outerHTML='🏠'"> Home</div>
-<div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()"><img src="Images/menu_sprites.webp" class="menu-img" onerror="this.outerHTML='🖼️'"> Sprite Plaza</div>
-<div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()"><img src="Images/menu_trading.webp" class="menu-img" onerror="this.outerHTML='🔄'"> Trading Plaza</div>
-<div class="menu-item" onclick="switchTab('channels'); toggleSidebar()"><img src="Images/menu_channels.webp" class="menu-img" onerror="this.outerHTML='🌐'"> Channels</div>
-<div class="menu-item" onclick="switchTab('profile'); toggleSidebar()"><img src="Images/menu_profile.webp" class="menu-img" onerror="this.outerHTML='👤'"> Profile</div>
-<div class="menu-item" onclick="switchTab('suggestions'); toggleSidebar()"><img src="Images/menu_suggestions.webp" class="menu-img" alt="" onerror="this.outerHTML='📤'"> Suggestions</div>
+<div class="menu-item" onclick="switchTab('home'); toggleSidebar()"><img src="Images/sidebar_home.webp" class="menu-img" onerror="this.outerHTML='🏠'"> Home</div>
+<div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()"><img src="Images/sidebar_sprites.webp" class="menu-img" onerror="this.outerHTML='🖼️'"> Sprite Plaza</div>
+<div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()"><img src="Images/sidebar_trading.webp" class="menu-img" onerror="this.outerHTML='🔄'"> Trading Plaza</div>
+<div class="menu-item" onclick="switchTab('channels'); toggleSidebar()"><img src="Images/sidebar_channels.webp" class="menu-img" onerror="this.outerHTML='🌐'"> Channels</div>
+<div class="menu-item" onclick="switchTab('profile'); toggleSidebar()"><img src="Images/sidebar_profile.webp" class="menu-img" onerror="this.outerHTML='👤'"> Profile</div>
+<div class="menu-item" onclick="switchTab('suggestions'); toggleSidebar()"><img src="Images/sidebar_suggestions.webp" class="menu-img" alt="" onerror="this.outerHTML='📤'"> Suggestions</div>
 </div>
 <div class="sidebar-section" style="margin-top:auto;">
 <div class="sidebar-title">Themes</div>
@@ -456,17 +457,17 @@ transition: all 0.2s;
 </div>
 <div class="menu-grid">
 <div class="menu-card" onclick="switchTab('sprite-plaza')">
-<div class="icon-bg"><img src="Images/home_sprite_icon.webp" onerror="this.outerHTML='🖼️'"></div>
+<div class="icon-bg"><img src="Images/sidebar_sprites.webp" onerror="this.outerHTML='🖼️'"></div>
 <h3>Sprite Plaza</h3><p>Browse and collect<br>Fortnite sprites!</p>
 <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
 </div>
 <div class="menu-card" onclick="switchTab('trading-plaza')">
-<div class="icon-bg"><img src="Images/home_trading_icon.webp" onerror="this.outerHTML='🔄'"></div>
+<div class="icon-bg"><img src="Images/sidebar_trading.webp" onerror="this.outerHTML='🔄'"></div>
 <h3>Trading Plaza</h3><p>Trade sprites with<br>other players!</p>
 <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
 </div>
 <div class="menu-card" onclick="switchTab('channels')">
-<div class="icon-bg"><img src="Images/home_channels_icon.webp" onerror="this.outerHTML='🌐'"></div>
+<div class="icon-bg"><img src="Images/sidebar_channels.webp" onerror="this.outerHTML='🌐'"></div>
 <h3>Channels</h3><p>Join our Discord,<br>Telegram, and Bale!</p>
 <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
 </div>
@@ -586,8 +587,8 @@ transition: all 0.2s;
 <input type="file" id="profileAvatarInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
 <button class="action-btn profile-upload-btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 Upload Profile Picture</button>
 <button class="action-btn profile-reset-btn" type="button" onclick="resetProfilePicture()">↩️ Use Default Profile Picture</button>
-<button class="action-btn discord-profile-btn" type="button" onclick="loginWithDiscord()" aria-label="Sign in with Discord"><img src="Images/discord_icon.webp" alt=""><span>Sign in with Discord</span></button>
-<button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
+<button id="discordProfileBtn" class="action-btn discord-profile-btn" type="button" onclick="loginWithDiscord()" aria-label="Sign in with Discord"><img src="Images/discord_icon.webp" alt=""><span>Sign in with Discord</span></button>
+<button class="action-btn btn-suggest" onclick="switchTab('suggestions')"><img src="Images/sidebar_suggestions.webp" class="menu-img" alt="" onerror="this.outerHTML='💡'"> Suggest a Feature / Bug</button>
 <button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
 </div>
 </section>
@@ -704,6 +705,11 @@ function updateProfileUI(name, isVerified, avatar, isDiscord) {
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
   const avatarEl = document.getElementById("profileAvatar");
   if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
+  const discordBtn = document.getElementById("discordProfileBtn");
+  if (discordBtn) {
+    const hideDiscordLogin = !!(isVerified || isDiscord);
+    discordBtn.style.display = hideDiscordLogin ? "none" : "flex";
+  }
 }
 
 function uploadProfilePicture(event) {
@@ -829,6 +835,7 @@ function applyDiscordUser(authUser) {
   localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
   document.getElementById("login-gate").classList.add("hidden");
   updateProfileUI(user.name, false, user.avatar, true);
+  if (typeof renderProfile === "function") renderProfile();
 }
 
 async function loginWithDiscord() {
@@ -855,6 +862,7 @@ function enterAsGuest() {
   localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
   document.getElementById("login-gate").classList.add("hidden");
   updateProfileUI(user.name, false);
+  if (typeof renderProfile === "function") renderProfile();
 }
 
 // Configure this with your deployed backend endpoint. A static GitHub Pages site
@@ -978,7 +986,28 @@ wrap.appendChild(btn);
 /* ================= DATA ================= */
 const SPRITE_DATA = window.SPRITE_DATA;
 
-;
+/* ================= SPRITE IMAGE HELPERS ================= */
+function getSpriteBaseImage(sprite) {
+  const name = (sprite.name || "").toLowerCase();
+  const id = (sprite.id || "").toLowerCase();
+  if (name.includes("john wick") || id.includes("wick")) {
+    return "Images/wick_basic.webp";
+  }
+  return sprite.image;
+}
+
+function getVariantImage(sprite, variant) {
+  const base = getSpriteBaseImage(sprite);
+  const key = variant.key;
+  const lowerName = (sprite.name || "").toLowerCase();
+  // Earth gem/cube/quark variants should show the normal Earth sprite.
+  if (lowerName.includes("earth") && ["gem", "cube", "quark"].includes(key)) {
+    return base;
+  }
+  const mappedKey = key === "normal" ? "basic" : key === "gummy" ? "candy" : key;
+  if (mappedKey === "basic") return base;
+  return base.replace(/_basic\.webp$/i, `_${mappedKey}.webp`);
+}
 
 /* ================= RENDER SPRITES ================= */
 function renderSpritePlaza() {
@@ -1023,6 +1052,7 @@ function renderSpritePlaza() {
 
     const grid = document.createElement("div");
     grid.className = "variant-grid";
+    const baseImage = getSpriteBaseImage(sprite);
     sprite.variants.forEach(variant => {
       const state = getVariantState(sprite.id, variant.key);
       if (store.filter !== "all" && state !== store.filter) return;
@@ -1030,19 +1060,14 @@ function renderSpritePlaza() {
       card.className = "variant-card";
       card.dataset.type = variant.key;
       card.dataset.state = state;
-      // Build variant paths from each sprite's actual BASIC image filename.
-      // C7S3: Images/(name)_(variant).webp — no s3_ prefix.
-      // Gummy uses the filename suffix "candy".
-      // C7S4/mini keep their existing s4_/th_ prefixes from sprite.image.
-      const imageVariantKey = variant.key === 'normal' ? 'basic' : variant.key === 'gummy' ? 'candy' : variant.key;
-      const imgSrc = sprite.image.replace(/_basic\.webp$/i, `_${imageVariantKey}.webp`);
+      const imgSrc = getVariantImage(sprite, variant);
       const image = document.createElement('img');
       image.src = imgSrc;
       image.alt = `${sprite.name} ${variant.name}`;
-      image.onerror = function () { this.onerror = null; this.src = sprite.image; this.style.opacity = '0.5'; };
+      image.onerror = function () { this.onerror = null; this.src = baseImage; this.style.opacity = '0.5'; };
       image.addEventListener('click', event => {
         event.stopPropagation();
-        openModal(sprite.name, sprite.rarity, sprite.desc, sprite.image);
+        openModal(sprite.name, sprite.rarity, sprite.desc, baseImage);
       });
       const top = document.createElement('div');
       top.className = 'variant-card-top';
@@ -1090,8 +1115,6 @@ const EXPORT_STATUS = {
 };
 
 function getSelectedCollection() {
-  // Export only the currently selected season. If "All Seasons" is selected,
-  // keep the export scoped to all seasons because that is the active selection.
   const keys = store.activeSeason === "all" ? Object.keys(SPRITE_DATA) : [store.activeSeason];
   return keys.filter(key => SPRITE_DATA[key]).map(key => ({
     key,
@@ -1153,78 +1176,268 @@ async function copyDiscordCollection() {
   }
 }
 
+/* ================= COLLECTION IMAGE EXPORT ================= */
+const imageCache = new Map();
+
+function loadImageCached(src) {
+  if (!src) return Promise.resolve(null);
+  if (imageCache.has(src)) return imageCache.get(src);
+  const promise = new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+  imageCache.set(src, promise);
+  return promise;
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+  ctx.lineTo(x + radius, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+function drawHatch(ctx, x, y, w, h, r) {
+  ctx.save();
+  drawRoundRect(ctx, x, y, w, h, r);
+  ctx.clip();
+  ctx.fillStyle = "rgba(255,255,255,0.07)";
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.lineWidth = 4;
+  for (let i = -h; i < w + h; i += 12) {
+    ctx.beginPath();
+    ctx.moveTo(x + i, y + h);
+    ctx.lineTo(x + i + h, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+  drawRoundRect(ctx, x + 1, y + 1, w - 2, h - 2, r);
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function drawCheckbox(ctx, cx, cy, size, state) {
+  const x = cx - size / 2;
+  const y = cy - size / 2;
+  const r = 8;
+  if (state === "owned" || state === "mastered") {
+    ctx.fillStyle = state === "mastered" ? "#eab308" : "#22c55e";
+    drawRoundRect(ctx, x, y, size, size, r);
+    ctx.fill();
+    ctx.strokeStyle = "#0b0914";
+    ctx.lineWidth = Math.max(4, size * 0.12);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(x + size * 0.28, y + size * 0.52);
+    ctx.lineTo(x + size * 0.44, y + size * 0.68);
+    ctx.lineTo(x + size * 0.74, y + size * 0.34);
+    ctx.stroke();
+  } else if (state === "lost") {
+    ctx.fillStyle = "#8b5cf6";
+    drawRoundRect(ctx, x, y, size, size, r);
+    ctx.fill();
+    ctx.strokeStyle = "#0b0914";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x + size * 0.28, y + size * 0.5);
+    ctx.lineTo(x + size * 0.72, y + size * 0.5);
+    ctx.stroke();
+  } else if (state === "unavailable") {
+    ctx.fillStyle = "#475569";
+    drawRoundRect(ctx, x, y, size, size, r);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x + size * 0.28, y + size * 0.28);
+    ctx.lineTo(x + size * 0.72, y + size * 0.72);
+    ctx.moveTo(x + size * 0.72, y + size * 0.28);
+    ctx.lineTo(x + size * 0.28, y + size * 0.72);
+    ctx.stroke();
+  } else {
+    drawHatch(ctx, x, y, size, size, r);
+  }
+}
+
 async function buildCollectionCanvas() {
   const sections = getSelectedCollection();
-  const width = 1600, pad = 76, titleHeight = 290, rowHeight = 62, sectionGap = 54;
-  const layouts = sections.map(section => ({ ...section, variants: getExportVariantColumns(section) }));
-  const maxRows = layouts.reduce((n, section) => n + section.sprites.length, 0);
-  const height = titleHeight + layouts.reduce((sum, section) => sum + 112 + section.sprites.length * rowHeight + sectionGap, 0) + 115;
-  const canvas = document.createElement("canvas");
-  canvas.width = width; canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, "#11101b"); bg.addColorStop(.55, "#20183a"); bg.addColorStop(1, "#111827");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
-  // Subtle framed header, branded only as Fortnite Plaza.
-  ctx.fillStyle = "#8b5cf6"; ctx.fillRect(pad, 48, 8, 166);
-  try {
-    const logo = new Image();
-    logo.src = "Images/logo.webp";
-    await new Promise((resolve, reject) => { logo.onload = resolve; logo.onerror = reject; });
-    ctx.drawImage(logo, pad + 26, 56, 132, 132);
-  } catch (_) { /* Text branding remains if the logo file is unavailable. */ }
-  ctx.fillStyle = "#ffffff"; ctx.font = "900 68px Arial"; ctx.textAlign = "left";
-  ctx.fillText("FORTNITE PLAZA", pad + 184, 112);
-  ctx.fillStyle = "#c4b5fd"; ctx.font = "700 34px Arial";
-  ctx.fillText("SPRITE COLLECTION", pad + 188, 164);
-  ctx.fillStyle = "#cbd5e1"; ctx.font = "24px Arial";
-  ctx.fillText("fortniteplaza.vercel.app", pad + 188, 207);
-  let y = titleHeight, total = 0, collected = 0;
-  layouts.forEach(section => {
-    const left = pad, innerWidth = width - pad * 2;
-    ctx.fillStyle = "#a78bfa"; ctx.fillRect(left, y, 7, 42);
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 31px Arial"; ctx.fillText(section.label, left + 24, y + 32);
-    y += 62;
-    const nameW = Math.min(390, innerWidth * .30);
-    const colW = (innerWidth - nameW) / Math.max(1, section.variants.length);
-    ctx.fillStyle = "#33284e"; ctx.fillRect(left, y, innerWidth, 54);
-    ctx.fillStyle = "#ddd6fe"; ctx.font = "700 19px Arial"; ctx.textAlign = "left";
-    ctx.fillText("SPRITE", left + 20, y + 35);
-    section.variants.forEach((variant, i) => {
-      ctx.textAlign = "center"; ctx.fillStyle = "#ddd6fe";
-      let label = variant.name.toUpperCase();
-      ctx.font = "700 18px Arial";
-      while (ctx.measureText(label).width > colW - 10 && label.length > 5) label = label.slice(0, -1);
-      ctx.fillText(label, left + nameW + colW * i + colW / 2, y + 35);
+  const sprites = sections.flatMap(section =>
+    section.sprites.map(s => ({ ...s, _section: section }))
+  );
+
+  let total = 0, owned = 0, mastered = 0;
+  sprites.forEach(sprite => sprite.variants.forEach(variant => {
+    total++;
+    const state = getVariantState(sprite.id, variant.key);
+    if (state === "owned") owned++;
+    if (state === "mastered") mastered++;
+  }));
+  const collected = owned + mastered;
+
+  const width = 1600;
+  const pad = 70;
+  const titleArea = 310;
+  const cardW = 150;
+  const imgSize = 112;
+  const checkSize = 36;
+  const cardGap = 14;
+  const groupGap = 42;
+  const rowGap = 34;
+  const cardH = imgSize + 18 + checkSize;
+  const rowH = cardH;
+  const maxX = width - pad;
+
+  const layout = [];
+  const imageSrcs = new Set(["Images/banner.webp"]);
+  let cursorX = pad;
+  let cursorY = titleArea;
+
+  sprites.forEach(sprite => {
+    const variants = sprite.variants || [];
+    if (!variants.length) return;
+    const groupW = variants.length * cardW + (variants.length - 1) * cardGap;
+    if (cursorX > pad && cursorX + groupW > maxX) {
+      cursorX = pad;
+      cursorY += rowH + rowGap;
+    }
+    const baseSrc = getSpriteBaseImage(sprite);
+    imageSrcs.add(baseSrc);
+    const items = variants.map(variant => {
+      const src = getVariantImage(sprite, variant);
+      imageSrcs.add(src);
+      return {
+        variant,
+        src,
+        baseSrc,
+        state: getVariantState(sprite.id, variant.key)
+      };
     });
-    y += 54;
-    section.sprites.forEach((sprite, row) => {
-      ctx.fillStyle = row % 2 ? "#1b1930" : "#26213c";
-      ctx.fillRect(left, y, innerWidth, rowHeight);
-      ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.font = "600 22px Arial";
-      ctx.fillText(sprite.name, left + 20, y + 39);
-      section.variants.forEach((variant, i) => {
-        const actual = sprite.variants.find(item => item.key === variant.key);
-        let icon = "—", state = "missing";
-        if (actual) {
-          total++; state = getVariantState(sprite.id, actual.key);
-          icon = EXPORT_STATUS[state]?.icon || "❌";
-          if (state === "owned" || state === "mastered") collected++;
-        }
-        ctx.textAlign = "center"; ctx.font = "27px Arial";
-        ctx.fillStyle = !actual ? "#64748b" : state === "mastered" ? "#facc15" : state === "owned" ? "#4ade80" : state === "lost" ? "#c4b5fd" : state === "unavailable" ? "#94a3b8" : "#fb7185";
-        ctx.fillText(icon, left + nameW + colW * i + colW / 2, y + 40);
-      });
-      y += rowHeight;
-    });
-    y += sectionGap;
+    layout.push({ sprite, x: cursorX, y: cursorY, groupW, items });
+    cursorX += groupW + groupGap;
   });
-  ctx.fillStyle = "#ffffff"; ctx.font = "800 32px Arial"; ctx.textAlign = "left";
-  ctx.fillText(`${collected}/${total} COLLECTED`, pad, y + 8);
-  ctx.fillStyle = "#cbd5e1"; ctx.font = "22px Arial";
-  ctx.fillText("✅ Have     👑 Mastered     👻 Lost     ❌ Need     🚫 Not available", pad, y + 54);
-  ctx.fillStyle = "#a78bfa"; ctx.font = "20px Arial";
-  ctx.fillText("FORTNITE PLAZA · fortniteplaza.vercel.app", pad, y + 94);
+
+  const totalHeight = Math.max(cursorY + rowH + 140, 800);
+
+  const resolvedImages = new Map();
+  await Promise.all([...imageSrcs].map(async src => {
+    const img = await loadImageCached(src);
+    resolvedImages.set(src, img);
+  }));
+  const bannerImg = resolvedImages.get("Images/banner.webp");
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = totalHeight;
+  const ctx = canvas.getContext("2d");
+
+  if (bannerImg) {
+    const scale = Math.max(width / bannerImg.width, totalHeight / bannerImg.height);
+    const dw = bannerImg.width * scale;
+    const dh = bannerImg.height * scale;
+    ctx.drawImage(bannerImg, (width - dw) / 2, (totalHeight - dh) / 2, dw, dh);
+    const overlay = ctx.createLinearGradient(0, 0, 0, totalHeight);
+    overlay.addColorStop(0, "rgba(11,9,20,0.86)");
+    overlay.addColorStop(0.5, "rgba(11,9,20,0.78)");
+    overlay.addColorStop(1, "rgba(11,9,20,0.94)");
+    ctx.fillStyle = overlay;
+    ctx.fillRect(0, 0, width, totalHeight);
+  } else {
+    const bg = ctx.createLinearGradient(0, 0, width, totalHeight);
+    bg.addColorStop(0, "#0b0914");
+    bg.addColorStop(0.5, "#1b1530");
+    bg.addColorStop(1, "#0b0914");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, totalHeight);
+  }
+
+  // Title
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "italic 900 60px Arial";
+  ctx.shadowColor = "rgba(0,0,0,0.6)";
+  ctx.shadowBlur = 18;
+  ctx.fillText("FORTNITE PLAZA/SPRITES", width / 2, 112);
+  ctx.shadowBlur = 0;
+
+  // Stats boxes
+  const boxW = 270, boxH = 104, boxGap = 26;
+  const boxesTotalW = boxW * 2 + boxGap;
+  const boxStartX = (width - boxesTotalW) / 2;
+  const boxY = 160;
+
+  function drawStatBox(x, value, label) {
+    ctx.fillStyle = "rgba(10, 8, 18, 0.62)";
+    drawRoundRect(ctx, x, boxY, boxW, boxH, 18);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 42px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(value, x + boxW / 2, boxY + 52);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 16px Arial";
+    ctx.fillText(label, x + boxW / 2, boxY + 82);
+  }
+  drawStatBox(boxStartX, `${collected} / ${total}`, "OWNED");
+  drawStatBox(boxStartX + boxW + boxGap, `${mastered} / ${total}`, "MASTERED");
+
+  // Grid
+  layout.forEach(group => {
+    group.items.forEach((item, i) => {
+      const vx = group.x + i * (cardW + cardGap);
+      const vy = group.y;
+      const imgX = vx + (cardW - imgSize) / 2;
+      const imgY = vy;
+      const state = item.state;
+      let img = resolvedImages.get(item.src);
+      if (!img) img = resolvedImages.get(item.baseSrc);
+      const dim = state === "missing" || state === "unavailable";
+      ctx.save();
+      if (dim) ctx.globalAlpha = 0.38;
+      if (img) {
+        ctx.shadowColor = "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 8;
+        ctx.drawImage(img, imgX, imgY, imgSize, imgSize);
+      } else {
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        drawRoundRect(ctx, imgX, imgY, imgSize, imgSize, 16);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.35)";
+        ctx.font = "700 20px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("?", imgX + imgSize / 2, imgY + imgSize / 2 + 7);
+      }
+      ctx.restore();
+
+      const cbCx = vx + cardW / 2;
+      const cbCy = vy + imgSize + 18 + checkSize / 2;
+      drawCheckbox(ctx, cbCx, cbCy, checkSize, state);
+    });
+  });
+
+  // Footer
+  const footerY = totalHeight - 58;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#a78bfa";
+  ctx.font = "700 22px Arial";
+  ctx.fillText("FORTNITE PLAZA · fortniteplaza.vercel.app", width / 2, footerY);
+
   return canvas;
 }
 
@@ -1242,6 +1455,7 @@ async function copyCollectionImage() {
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     if (feedback) feedback.textContent = "Your selected-season PNG is downloading.";
   } catch (error) {
+    console.error("Collection PNG export failed:", error);
     if (feedback) feedback.textContent = "Couldn't create the PNG. Please try again.";
   }
 }
@@ -1291,7 +1505,7 @@ function openGuide(sprite) {
   document.getElementById("guideRarity").textContent = sprite.rarity;
   document.getElementById("guideDescription").textContent = sprite.desc;
   const guideImage = document.getElementById("guideSpriteImage");
-  guideImage.src = sprite.image;
+  guideImage.src = getSpriteBaseImage(sprite);
   guideImage.onerror = function(){ this.onerror=null; this.style.display="none"; };
   guideImage.style.display = "block";
   const variants = document.getElementById("guideVariants");
