@@ -575,7 +575,7 @@ transition: all 0.2s;
 </div>
 <div class="menu-card" onclick="switchTab('trading-plaza')">
 <div class="icon-bg"><img src="Images/menu_trading.webp" onerror="this.outerHTML='🔄'"></div>
-<h3>Trading Plaza</h3><p>Trade sprites with<br>other players!</p>
+<h3>Trading Plaza</h3><p>Under construction<br>Coming back soon!</p>
 <div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
 </div>
 <div class="menu-card" onclick="switchTab('channels')">
@@ -635,25 +635,14 @@ transition: all 0.2s;
 <div id="spriteSections"></div>
 </section>
 
-<!-- TRADING -->
-<!-- TRADING PLAZA: added without changing the existing Fortnite Plaza interface -->
+<!-- TRADING PLAZA — TEMPORARILY UNDER CONSTRUCTION -->
 <section class="section" id="trading-plaza">
-  <div class="trade-hero">
-    <div class="trade-hero-kicker">FORTNITE PLAZA MARKETPLACE</div>
-    <h2>The place to <span>trade Fortnite sprites.</span></h2>
-    <p>Find the sprites you want, offer your duplicates, and connect with other players in the Fortnite Plaza community.</p>
-    <div class="trade-hero-actions"><button class="trade-create-btn" type="button" onclick="openTradeListingForm()">＋ Post a trade</button><button class="trade-browse-btn" type="button" onclick="document.getElementById('tradeMarketHeading').scrollIntoView({behavior:'smooth',block:'start'})">Browse trades ↓</button></div>
+  <div class="trade-under-construction" style="max-width:760px;margin:12vh auto;padding:48px 24px;text-align:center;border:1px solid var(--border-color,rgba(255,255,255,.12));border-radius:24px;background:var(--card-bg,rgba(255,255,255,.04));">
+    <div style="font-size:3.5rem;margin-bottom:16px;">🚧</div>
+    <h2 style="margin:0 0 12px;font-size:clamp(1.8rem,5vw,2.6rem);">Trading Plaza</h2>
+    <p style="margin:0 auto 18px;max-width:520px;color:var(--text-muted);font-size:1.05rem;line-height:1.7;">The Trading Plaza is currently under construction. We're working on it and will bring it back when it's ready.</p>
+    <span style="display:inline-block;padding:9px 16px;border-radius:999px;background:rgba(255,210,65,.14);color:#f5d64e;font-weight:700;">UNDER CONSTRUCTION</span>
   </div>
-  <div class="trade-market-heading" id="tradeMarketHeading"><div><h3>Browse trades</h3><p>Find a match from the latest community listings.</p></div><button class="trade-create-btn" type="button" onclick="openTradeListingForm()">＋ Post a trade</button></div>
-  <div class="trade-summary"><div><b id="tradeListingCount">0</b><span>Open trades</span></div><div><b id="tradeMyCount">0</b><span>Your trades</span></div><div><b id="tradeMessageCount">0</b><span>Messages</span></div></div>
-  <div class="trade-toolbar"><input id="tradeSearch" type="search" placeholder="Search sprites, players, or trades…" oninput="renderTradeListings()"><select id="tradeFilter" onchange="renderTradeListings()"><option value="all">All types</option><option value="offering">Offering</option><option value="looking">Looking for</option></select><button type="button" onclick="loadTradeListings()">↻ Refresh</button></div>
-  <div class="trade-filter-pills"><button class="active" type="button" data-trade-age="all" onclick="setTradeAgeFilter('all',this)">All trades</button><button type="button" data-trade-age="offering" onclick="setTradeTypeFilter('offering',this)">Offering</button><button type="button" data-trade-age="looking" onclick="setTradeTypeFilter('looking',this)">Looking for</button><button type="button" data-trade-age="hour" onclick="setTradeAgeFilter('hour',this)">Last hour</button></div>
-  <div class="trade-switch"><button class="active" data-trade-view="market" onclick="switchTradeView('market',this)">Open trades</button><button data-trade-view="mine" onclick="switchTradeView('mine',this)">My trades</button><button data-trade-view="inbox" onclick="switchTradeView('inbox',this)">Messages <span id="tradeInboxBadge">0</span></button><button data-trade-view="moderation" id="tradeModerationTab" hidden onclick="switchTradeView('moderation',this)">Moderation</button></div>
-  <p class="trade-status" id="tradeStatus" role="status">Connecting to the trading database…</p>
-  <div id="tradeMarketView" class="trade-view active"><div id="tradeListingGrid" class="trade-listing-grid"></div></div>
-  <div id="tradeMineView" class="trade-view"><div id="tradeMineList" class="trade-listing-grid"></div></div>
-  <div id="tradeInboxView" class="trade-view"><div class="trade-panel"><h3>Messages</h3><div class="trade-inbox-filters"><button class="active" type="button" onclick="setTradeInboxFilter('all',this)">All</button><button type="button" onclick="setTradeInboxFilter('active',this)">Active</button><button type="button" onclick="setTradeInboxFilter('closed',this)">Closed</button></div><div id="tradeInbox"></div></div></div>
-  <div id="tradeModerationView" class="trade-view"><div class="trade-panel"><h3>Player reports</h3><p class="trade-muted">Moderator access is checked from trusted Supabase Auth metadata and enforced again by database policies.</p><div id="tradeReports"></div></div></div>
 </section>
 
 <!-- CHANNELS -->
@@ -795,7 +784,6 @@ function switchTab(tabId) {
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.target === tabId));
   if (tabId === "sprite-plaza") renderSpritePlaza();
   if (tabId === "profile") renderProfile();
-  if (tabId === "trading-plaza") loadTradeListings();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -821,7 +809,7 @@ function updateProfileUI(name, isVerified, avatar, provider) {
   const tick = document.getElementById("verifiedTick");
   const accountProvider = String(provider || "").toLowerCase();
   if (nameEl) nameEl.textContent = name || "Guest";
-  if (typeEl) typeEl.textContent = accountProvider === "discord" ? "Discord Account" : (accountProvider === "epic" ? "Epic Games Account" : (isVerified ? "Verified Account" : "Guest Account"));
+  if (typeEl) typeEl.textContent = accountProvider === "discord" ? "Discord Login" : (accountProvider === "epic" ? "Epic Games Account" : (isVerified ? "Verified Account" : "Guest Account"));
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
   const avatarEl = document.getElementById("profileAvatar");
   if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
@@ -1333,7 +1321,7 @@ function renderProfile() {
   }).join("");
   const user = (() => { try { return JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}"); } catch(e) { return {}; } })();
   const accountNote = document.getElementById("profileAccountNote");
-  if (accountNote) accountNote.textContent = user.provider === "discord" ? "Discord account connected · Collection saved on this device." : (user.provider === "epic" ? "Epic Games account connected · Collection saved on this device." : (user.isVerified ? "Verified account · Collection saved on this device." : "Guest profile · Collection saved on this device."));
+  if (accountNote) accountNote.textContent = user.provider === "discord" ? "Discord login connected · Collection saved on this device." : (user.provider === "epic" ? "Epic Games account connected · Collection saved on this device." : (user.isVerified ? "Verified account · Collection saved on this device." : "Guest profile · Collection saved on this device."));
 }
 
 /* ================= MODAL ================= */
@@ -1404,7 +1392,7 @@ function tradeShowModal(title, html){let modal=document.getElementById('tradeMod
 function closeTradeModal(){document.getElementById('tradeModal')?.classList.remove('show');}
 async function tradeGetSession(){if(!tradeDb?.auth){tradeSetStatus('Supabase is not configured. Check supabase-config.js.',true);return null;}const {data,error}=await tradeDb.auth.getSession();if(error){tradeSetStatus(error.message,true);return null;}tradeSession=data.session;return tradeSession;}
 async function loginWithDiscord(){if(!tradeDb?.auth){alert('Supabase configuration is missing.');return;}const {error}=await tradeDb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin+window.location.pathname}});if(error)alert('Discord login failed: '+error.message);}
-async function tradeSyncProfile(){if(!tradeSession?.user)return;const u=tradeSession.user;const meta=u.user_metadata||{};const providers=(u.app_metadata?.providers||[]).map(x=>String(x).toLowerCase());const provider=providers.includes('discord')||String(u.app_metadata?.provider||'').toLowerCase()==='discord'?'discord':(providers.includes('epic')||String(u.app_metadata?.provider||'').toLowerCase()==='epic'?'epic':'discord');const username=meta.full_name||meta.name||meta.username||('Player '+u.id.slice(0,6));const payload={id:u.id,discord_id:meta.provider_id||meta.sub||null,username:String(username).slice(0,60),avatar_url:meta.avatar_url||meta.picture||null,role:'user'};const existing=await tradeDb.from('profiles').select('id,role').eq('id',u.id).maybeSingle();let profileError=existing.error;tradeModerator=!profileError&&!!existing.data&&['moderator','admin','owner'].includes(String(existing.data.role||'').toLowerCase());if(!profileError){if(existing.data){const updated=await tradeDb.from('profiles').update({discord_id:payload.discord_id,username:payload.username,avatar_url:payload.avatar_url}).eq('id',u.id);profileError=updated.error;}else{const inserted=await tradeDb.from('profiles').insert(payload);profileError=inserted.error;}}if(profileError)console.warn('Profile sync:',profileError.message);const saved={name:payload.username,isVerified:true,provider,avatar:payload.avatar_url||'',supabaseUserId:u.id};localStorage.setItem('fortnitePlazaUser',JSON.stringify(saved));if(typeof updateProfileUI==='function')updateProfileUI(saved.name,true,saved.avatar,provider);document.getElementById('login-gate')?.classList.add('hidden');}
+async function tradeSyncProfile(){if(!tradeSession?.user)return;const u=tradeSession.user;const meta=u.user_metadata||{};const providers=[...(u.app_metadata?.providers||[]),...(u.identities||[]).map(identity=>identity.provider||'')].map(x=>String(x).toLowerCase());const primaryProvider=String(u.app_metadata?.provider||'').toLowerCase();const provider=primaryProvider==='discord'||providers.includes('discord')?'discord':(primaryProvider==='epic'||providers.includes('epic')?'epic':'discord');const username=meta.full_name||meta.name||meta.username||('Player '+u.id.slice(0,6));const payload={id:u.id,discord_id:meta.provider_id||meta.sub||null,username:String(username).slice(0,60),avatar_url:meta.avatar_url||meta.picture||null,role:'user'};const existing=await tradeDb.from('profiles').select('id,role').eq('id',u.id).maybeSingle();let profileError=existing.error;tradeModerator=!profileError&&!!existing.data&&['moderator','admin','owner'].includes(String(existing.data.role||'').toLowerCase());if(!profileError){if(existing.data){const updated=await tradeDb.from('profiles').update({discord_id:payload.discord_id,username:payload.username,avatar_url:payload.avatar_url}).eq('id',u.id);profileError=updated.error;}else{const inserted=await tradeDb.from('profiles').insert(payload);profileError=inserted.error;}}if(profileError)console.warn('Profile sync:',profileError.message);const saved={name:payload.username,isVerified:true,provider,avatar:payload.avatar_url||'',supabaseUserId:u.id};localStorage.setItem('fortnitePlazaUser',JSON.stringify(saved));if(typeof updateProfileUI==='function')updateProfileUI(saved.name,provider==='discord'||provider==='epic',saved.avatar,provider);document.getElementById('login-gate')?.classList.add('hidden');}
 async function tradeRequireAuth(){const session=await tradeGetSession();if(!session?.user){tradeShowModal('Discord login required','<p class="trade-muted">Sign in with Discord to publish listings, send messages, and report players. Browsing remains available to guests.</p><button class="primary" onclick="loginWithDiscord()">Continue with Discord</button>');return null;}return session.user;}
 function switchTradeView(name,button){tradeView=name;document.querySelectorAll('.trade-switch button').forEach(b=>b.classList.toggle('active',b===button));['market','mine','inbox','moderation'].forEach(v=>document.getElementById('trade'+v[0].toUpperCase()+v.slice(1)+'View')?.classList.toggle('active',v===name));if(name==='mine')renderMyTradeListings();if(name==='inbox')loadTradeInbox();if(name==='moderation')loadTradeReports();}
 async function loadTradeListings(){if(tradeLoading)return;tradeLoading=true;tradeSetStatus('Loading live listings…');try{if(!tradeDb){throw new Error('Supabase is not configured. Add the existing supabase-config.js file.');}await tradeGetSession();const {data,error}=await tradeDb.from('trade_listings').select('id,owner_id,title,description,status,created_at').eq('status','open').order('created_at',{ascending:false}).limit(100);if(error)throw error;tradeListings=data||[];const ids=[...new Set(tradeListings.map(x=>x.owner_id).filter(Boolean))];tradeProfiles={};if(ids.length){const p=await tradeDb.from('profiles').select('id,username,avatar_url,role').in('id',ids);if(!p.error)(p.data||[]).forEach(x=>tradeProfiles[x.id]=x);}renderTradeListings();tradeSetStatus(tradeListings.length+' live listing(s) loaded from Supabase.');if(tradeIsModerator())document.getElementById('tradeModerationTab').hidden=false;}catch(e){tradeSetStatus('Could not load listings: '+(e.message||'Database request failed')+'. Check Supabase RLS policies.',true);document.getElementById('tradeListingGrid').innerHTML='<div class="trade-empty">Live listings are unavailable until the database query is permitted.</div>';}finally{tradeLoading=false;}}
