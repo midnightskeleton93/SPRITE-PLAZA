@@ -423,6 +423,92 @@ transition: all 0.2s;
 .trade-picker-empty{grid-column:1/-1;color:var(--text-muted);font-size:.72rem;text-align:center;padding:18px 5px}
 @media(max-width:600px){.trade-picker-columns{grid-template-columns:1fr}.trade-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:230px}.trade-picker-item img{width:48px;height:48px}}
 
+
+/* Fortnite Plaza Trading Plaza — visual marketplace refresh */
+#trading-plaza{--tp-yellow:#f5dc52;--tp-ink:#111116;--tp-panel:#19191f;--tp-line:#303038;color:#f5f5f7}
+#trading-plaza .trade-hero{padding:26px 24px;margin:0 0 24px;border:1px solid #3b3b44;border-radius:22px;background:radial-gradient(ellipse at 82% 15%,#31506a 0,transparent 42%),radial-gradient(ellipse at 5% 90%,#523c48 0,transparent 45%),linear-gradient(125deg,#22222b,#15151b 72%);box-shadow:none}
+#trading-plaza .trade-hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #8d8038;border-radius:30px;background:#282719;color:var(--tp-yellow);font-size:.72rem;letter-spacing:.3px}
+#trading-plaza .trade-hero h2{font-size:clamp(2rem,6vw,3.35rem);line-height:1.04;max-width:680px;margin:24px 0 18px;letter-spacing:-1.6px}
+#trading-plaza .trade-hero h2 span{color:var(--tp-yellow)}
+#trading-plaza .trade-hero p{max-width:590px;color:#b9b9c3;font-size:1rem;line-height:1.65}
+#trading-plaza .trade-create-btn{background:var(--tp-yellow);color:#171717;border:0;border-radius:999px;padding:14px 22px;font-size:.95rem;font-weight:900;box-shadow:0 8px 24px #f5dc5230}
+#trading-plaza .trade-browse-btn{background:#17171d;color:#f4f4f5;border:1px solid #383840;border-radius:999px;padding:14px 22px}
+#trading-plaza .trade-market-heading{align-items:center;margin:24px 0 16px}
+#trading-plaza .trade-market-heading h3{font-size:1.65rem;letter-spacing:-.5px}
+#trading-plaza .trade-market-heading p{font-size:.88rem}
+#trading-plaza .trade-summary{gap:9px}
+#trading-plaza .trade-summary>div{background:#19191f;border:1px solid #303038;border-radius:15px;padding:14px}
+#trading-plaza .trade-summary b{font-size:1.35rem;color:var(--tp-yellow)}
+#trading-plaza .trade-summary span{font-size:.74rem;color:#aaaab4}
+#trading-plaza .trade-toolbar input,#trading-plaza .trade-toolbar select{background:#19191f;border-color:#34343d;border-radius:13px;padding:13px 14px}
+#trading-plaza .trade-toolbar button{background:#24242b;border-color:#3a3a43;border-radius:13px}
+#trading-plaza .trade-filter-pills{gap:8px}
+#trading-plaza .trade-filter-pills button{background:#19191f;border-color:#34343d;border-radius:999px;padding:9px 15px;color:#b8b8c2}
+#trading-plaza .trade-filter-pills button.active{background:#f5dc52;color:#171717;border-color:#f5dc52}
+#trading-plaza .trade-switch{background:#19191f;border-color:#303038;border-radius:999px;padding:5px}
+#trading-plaza .trade-switch button{border-radius:999px;padding:11px 17px}
+#trading-plaza .trade-switch button.active{background:#34343c;color:#f5dc52}
+#trading-plaza .trade-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#trading-plaza .trade-card-modern{background:#19191f;border:1px solid #34343d;border-radius:21px;padding:17px;box-shadow:0 10px 28px #0002}
+#trading-plaza .trade-card-modern:hover{border-color:#777044;transform:translateY(-2px)}
+#trading-plaza .trade-userline{display:flex;align-items:center;gap:11px;min-width:0}
+#trading-plaza .trade-avatar{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:50%;background:#34343c;border:2px solid #f5dc52;color:#f5dc52;font-weight:950}
+#trading-plaza .trade-userline strong{display:block;font-size:.9rem}
+#trading-plaza .trade-userline small{display:block;color:#a6a6b0;font-size:.68rem;margin-top:3px}
+#trading-plaza .trade-live-tag{background:#f5dc52;color:#171717;border-radius:999px;padding:6px 10px;font-size:.65rem;font-weight:950}
+#trading-plaza .trade-card-exchange{position:relative;margin:15px 0;padding:14px;border-radius:17px;background:#111116;border:1px solid #25252c}
+#trading-plaza .trade-card-side+.trade-card-side{margin-top:22px}
+#trading-plaza .trade-card-side-title{display:flex;align-items:center;gap:8px;color:#aaaab4;font-size:.82rem;font-weight:850;margin-bottom:10px}
+#trading-plaza .trade-card-side-title span{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:7px;background:#292930;color:#f5f5f7}
+#trading-plaza .trade-card-sprites{display:flex;flex-wrap:wrap;gap:9px}
+#trading-plaza .trade-sprite-tile{width:clamp(82px,10vw,112px);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+#trading-plaza .trade-sprite-tile img,.trade-sprite-placeholder{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;background:linear-gradient(145deg,#244b68,#171b27);border:1px solid #34343d;padding:7px}
+#trading-plaza .trade-sprite-tile b{font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+#trading-plaza .trade-sprite-tile small{font-size:.62rem;color:#a6a6b0}
+#trading-plaza .trade-sprite-placeholder{display:grid;place-items:center;font-size:1.6rem;color:#f5dc52}
+#trading-plaza .trade-exchange-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:37px;height:37px;border:1px solid #41414a;border-radius:50%;background:#222229;color:#f5dc52;font-size:1.15rem;z-index:1}
+#trading-plaza .trade-card-note{color:#c4c4cc;background:#222229;border-radius:10px;padding:10px 12px;font-size:.76rem;line-height:1.5}
+#trading-plaza .trade-card-footer{border-top:1px solid #303038;padding-top:12px;margin-top:12px}
+#trading-plaza .trade-card-title{display:block;color:#a5a5af;font-size:.68rem;margin-bottom:9px;overflow-wrap:anywhere}
+#trading-plaza .trade-card-actions{margin-top:0}
+#trading-plaza .trade-card-actions button{border-radius:999px;padding:9px 14px;background:#292930;border-color:#3b3b44}
+#trading-plaza .trade-card-actions .primary{background:#f5dc52;color:#171717;border-color:#f5dc52}
+#trading-plaza .trade-card-actions .danger{color:#ff9b9b}
+#trading-plaza .trade-panel{background:#19191f;border:1px solid #34343d;border-radius:20px;padding:18px}
+#trading-plaza .trade-inbox-filters{background:#111116;border-color:#303038}
+#trading-plaza .trade-inbox-filters button.active{background:#34343c;color:#f5dc52}
+#trading-plaza .trade-inbox-row{padding:15px 4px}
+#trading-plaza .trade-inbox-row strong{font-size:.9rem}
+#trading-plaza .trade-inbox-row small{font-size:.74rem;line-height:1.55}
+#trading-plaza .trade-inbox-row button{border-radius:999px;background:#f5dc52;color:#171717;border:0;padding:9px 16px}
+#trading-plaza .trade-modal-overlay{align-items:flex-end;padding:0}
+#trading-plaza .trade-modal{width:min(100%,760px);max-height:92dvh;border-radius:24px 24px 0 0;background:#19191f;border:1px solid #383840;padding:22px 18px calc(22px + env(safe-area-inset-bottom));}
+#trading-plaza .trade-modal h3{font-size:1.35rem}
+#trading-plaza .trade-post-form .trade-side,#trading-plaza .trade-picker-side{background:#15151b;border:1px solid #34343d;border-radius:19px;padding:16px}
+#trading-plaza .trade-picker-side h4{font-size:1.05rem}
+#trading-plaza .trade-picker-search{background:#101015;border-color:#34343d;border-radius:12px}
+#trading-plaza .trade-picker-item{background:#202027;border-color:#383840;border-radius:13px}
+#trading-plaza .trade-picker-item.selected{border-color:#f5dc52;box-shadow:0 0 0 2px #f5dc5230}
+#trading-plaza .trade-picker-item strong{font-size:.7rem}
+#trading-plaza .trade-picker-actions .primary,#trading-plaza .trade-modal .primary{background:#f5dc52;color:#171717;border:0;border-radius:999px;padding:13px 20px}
+@media(max-width:650px){
+ #trading-plaza .trade-hero{padding:22px 18px;border-radius:19px}
+ #trading-plaza .trade-hero h2{font-size:2.25rem}
+ #trading-plaza .trade-hero p{font-size:.91rem}
+ #trading-plaza .trade-market-heading{align-items:flex-start}
+ #trading-plaza .trade-market-heading>.trade-create-btn{display:none}
+ #trading-plaza .trade-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #trading-plaza .trade-summary>div{text-align:center}
+ #trading-plaza .trade-toolbar{grid-template-columns:1fr 1fr}
+ #trading-plaza .trade-toolbar input{grid-column:1/-1}
+ #trading-plaza .trade-toolbar button{grid-column:auto}
+ #trading-plaza .trade-listing-grid{grid-template-columns:1fr}
+ #trading-plaza .trade-sprite-tile{width:clamp(82px,24vw,112px)}
+ #trading-plaza .trade-switch{border-radius:16px}
+ #trading-plaza .trade-switch button{flex:1;padding:10px 7px;font-size:.7rem}
+ #trading-plaza .trade-modal{max-height:94dvh}
+}
+
 </style>
 </head>
 <body>
@@ -733,8 +819,9 @@ function updateProfileUI(name, isVerified, avatar, provider) {
   const nameEl = document.getElementById("displayName");
   const typeEl = document.getElementById("displayType");
   const tick = document.getElementById("verifiedTick");
+  const accountProvider = String(provider || "").toLowerCase();
   if (nameEl) nameEl.textContent = name || "Guest";
-  if (typeEl) typeEl.textContent = provider === "discord" ? "Discord Account" : (isVerified ? "Epic Games Account" : "Guest Account");
+  if (typeEl) typeEl.textContent = accountProvider === "discord" ? "Discord Account" : (accountProvider === "epic" ? "Epic Games Account" : (isVerified ? "Verified Account" : "Guest Account"));
   if (tick) tick.style.display = isVerified ? "inline-block" : "none";
   const avatarEl = document.getElementById("profileAvatar");
   if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
@@ -1246,7 +1333,7 @@ function renderProfile() {
   }).join("");
   const user = (() => { try { return JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}"); } catch(e) { return {}; } })();
   const accountNote = document.getElementById("profileAccountNote");
-  if (accountNote) accountNote.textContent = user.isVerified ? "Epic account connected · Collection saved on this device." : "Guest profile · Collection saved on this device.";
+  if (accountNote) accountNote.textContent = user.provider === "discord" ? "Discord account connected · Collection saved on this device." : (user.provider === "epic" ? "Epic Games account connected · Collection saved on this device." : (user.isVerified ? "Verified account · Collection saved on this device." : "Guest profile · Collection saved on this device."));
 }
 
 /* ================= MODAL ================= */
@@ -1317,12 +1404,38 @@ function tradeShowModal(title, html){let modal=document.getElementById('tradeMod
 function closeTradeModal(){document.getElementById('tradeModal')?.classList.remove('show');}
 async function tradeGetSession(){if(!tradeDb?.auth){tradeSetStatus('Supabase is not configured. Check supabase-config.js.',true);return null;}const {data,error}=await tradeDb.auth.getSession();if(error){tradeSetStatus(error.message,true);return null;}tradeSession=data.session;return tradeSession;}
 async function loginWithDiscord(){if(!tradeDb?.auth){alert('Supabase configuration is missing.');return;}const {error}=await tradeDb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin+window.location.pathname}});if(error)alert('Discord login failed: '+error.message);}
-async function tradeSyncProfile(){if(!tradeSession?.user)return;const u=tradeSession.user;const meta=u.user_metadata||{};const username=meta.full_name||meta.name||meta.username||('Player '+u.id.slice(0,6));const payload={id:u.id,discord_id:meta.provider_id||meta.sub||null,username:String(username).slice(0,60),avatar_url:meta.avatar_url||meta.picture||null,role:'user'};const existing=await tradeDb.from('profiles').select('id,role').eq('id',u.id).maybeSingle();let profileError=existing.error;tradeModerator=!profileError&&!!existing.data&&['moderator','admin','owner'].includes(String(existing.data.role||'').toLowerCase());if(!profileError){if(existing.data){const updated=await tradeDb.from('profiles').update({discord_id:payload.discord_id,username:payload.username,avatar_url:payload.avatar_url}).eq('id',u.id);profileError=updated.error;}else{const inserted=await tradeDb.from('profiles').insert(payload);profileError=inserted.error;}}if(profileError)console.warn('Profile sync:',profileError.message);const saved={name:payload.username,isVerified:true,provider:'discord',avatar:payload.avatar_url||'',supabaseUserId:u.id};localStorage.setItem('fortnitePlazaUser',JSON.stringify(saved));if(typeof updateProfileUI==='function')updateProfileUI(saved.name,true,saved.avatar,'discord');document.getElementById('login-gate')?.classList.add('hidden');}
+async function tradeSyncProfile(){if(!tradeSession?.user)return;const u=tradeSession.user;const meta=u.user_metadata||{};const providers=(u.app_metadata?.providers||[]).map(x=>String(x).toLowerCase());const provider=providers.includes('discord')||String(u.app_metadata?.provider||'').toLowerCase()==='discord'?'discord':(providers.includes('epic')||String(u.app_metadata?.provider||'').toLowerCase()==='epic'?'epic':'discord');const username=meta.full_name||meta.name||meta.username||('Player '+u.id.slice(0,6));const payload={id:u.id,discord_id:meta.provider_id||meta.sub||null,username:String(username).slice(0,60),avatar_url:meta.avatar_url||meta.picture||null,role:'user'};const existing=await tradeDb.from('profiles').select('id,role').eq('id',u.id).maybeSingle();let profileError=existing.error;tradeModerator=!profileError&&!!existing.data&&['moderator','admin','owner'].includes(String(existing.data.role||'').toLowerCase());if(!profileError){if(existing.data){const updated=await tradeDb.from('profiles').update({discord_id:payload.discord_id,username:payload.username,avatar_url:payload.avatar_url}).eq('id',u.id);profileError=updated.error;}else{const inserted=await tradeDb.from('profiles').insert(payload);profileError=inserted.error;}}if(profileError)console.warn('Profile sync:',profileError.message);const saved={name:payload.username,isVerified:true,provider,avatar:payload.avatar_url||'',supabaseUserId:u.id};localStorage.setItem('fortnitePlazaUser',JSON.stringify(saved));if(typeof updateProfileUI==='function')updateProfileUI(saved.name,true,saved.avatar,provider);document.getElementById('login-gate')?.classList.add('hidden');}
 async function tradeRequireAuth(){const session=await tradeGetSession();if(!session?.user){tradeShowModal('Discord login required','<p class="trade-muted">Sign in with Discord to publish listings, send messages, and report players. Browsing remains available to guests.</p><button class="primary" onclick="loginWithDiscord()">Continue with Discord</button>');return null;}return session.user;}
 function switchTradeView(name,button){tradeView=name;document.querySelectorAll('.trade-switch button').forEach(b=>b.classList.toggle('active',b===button));['market','mine','inbox','moderation'].forEach(v=>document.getElementById('trade'+v[0].toUpperCase()+v.slice(1)+'View')?.classList.toggle('active',v===name));if(name==='mine')renderMyTradeListings();if(name==='inbox')loadTradeInbox();if(name==='moderation')loadTradeReports();}
 async function loadTradeListings(){if(tradeLoading)return;tradeLoading=true;tradeSetStatus('Loading live listings…');try{if(!tradeDb){throw new Error('Supabase is not configured. Add the existing supabase-config.js file.');}await tradeGetSession();const {data,error}=await tradeDb.from('trade_listings').select('id,owner_id,title,description,status,created_at').eq('status','open').order('created_at',{ascending:false}).limit(100);if(error)throw error;tradeListings=data||[];const ids=[...new Set(tradeListings.map(x=>x.owner_id).filter(Boolean))];tradeProfiles={};if(ids.length){const p=await tradeDb.from('profiles').select('id,username,avatar_url,role').in('id',ids);if(!p.error)(p.data||[]).forEach(x=>tradeProfiles[x.id]=x);}renderTradeListings();tradeSetStatus(tradeListings.length+' live listing(s) loaded from Supabase.');if(tradeIsModerator())document.getElementById('tradeModerationTab').hidden=false;}catch(e){tradeSetStatus('Could not load listings: '+(e.message||'Database request failed')+'. Check Supabase RLS policies.',true);document.getElementById('tradeListingGrid').innerHTML='<div class="trade-empty">Live listings are unavailable until the database query is permitted.</div>';}finally{tradeLoading=false;}}
 function parseTradeDescription(raw){const text=String(raw||'');const m=text.match(/^\[(OFFERING|LOOKING)\]\s*/i);return {type:m?(m[1].toLowerCase()==='offering'?'offering':'looking'):'offering',body:m?text.slice(m[0].length):text};}
-function tradeCard(row){const owner=tradeProfiles[row.owner_id]?.username||('Player '+String(row.owner_id||'').slice(0,6));const parsed=parseTradeDescription(row.description);return `<article class="trade-card"><div class="trade-card-top"><span class="trade-type">${parsed.type==='offering'?'↑ OFFERING':'↓ LOOKING FOR'}</span><span class="trade-date">${tradeEsc(tradeTime(row.created_at))}</span></div><h3>${tradeEsc(row.title)}</h3><p>${tradeEsc(parsed.body)}</p><div class="trade-owner">Posted by <b>${tradeEsc(owner)}</b></div><div class="trade-card-actions">${tradeSession?.user?.id===row.owner_id?`<button onclick="closeTradeListing('${tradeEsc(row.id)}')">Close listing</button>`:`<button class="primary" onclick="openTradeChat('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}','${tradeEsc(owner)}')">View & message</button>`}<button class="danger" onclick="reportTradeListing('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}')">⚑ Report</button></div></article>`;}
+function tradeParseSides(raw){
+  const text=String(raw||'');
+  if(!/^\[TRADE\]/i.test(text))return null;
+  const getLine=key=>{const m=text.match(new RegExp('^'+key+':\\s*(.*)$','im'));return m?m[1].trim():'';};
+  const parseList=value=>value?value.split(/,\s*(?=[^,]+(?:\s*\([^)]*\))?$)/).map(part=>{
+    const m=part.match(/^(.*?)\s*\((.*?)\)\s*$/);return {name:(m?m[1]:part).trim(),variant:m?m[2].trim():'Basic'};
+  }).filter(x=>x.name):[];
+  return {give:parseList(getLine('YOU GIVE')),get:parseList(getLine('YOU GET')),note:(text.match(/^NOTE:\s*(.*)$/im)||[])[1]||''};
+}
+function tradeSpriteTile(item){
+  const found=tradePickerItems().find(x=>x.name.toLowerCase()===item.name.toLowerCase()&&x.variant.toLowerCase()===item.variant.toLowerCase())
+    ||tradePickerItems().find(x=>x.name.toLowerCase()===item.name.toLowerCase());
+  return `<div class="trade-sprite-tile">${found?`<img src="${tradeEsc(found.src)}" alt="${tradeEsc(item.name)}" onerror="this.onerror=null;this.src='${tradeEsc(found.fallback)}'">`:'<div class="trade-sprite-placeholder">✦</div>'}<b>${tradeEsc(item.name)}</b><small>${tradeEsc(item.variant)}</small></div>`;
+}
+function tradeSideMarkup(label,items){
+  return `<section class="trade-card-side"><div class="trade-card-side-title">${label}<span>${items.length}</span></div><div class="trade-card-sprites">${items.length?items.map(tradeSpriteTile).join(''):'<span class="trade-muted">Not specified</span>'}</div></section>`;
+}
+function tradeCard(row){
+  const owner=tradeProfiles[row.owner_id]?.username||('Player '+String(row.owner_id||'').slice(0,6));
+  const parsed=parseTradeDescription(row.description),sides=tradeParseSides(row.description);
+  const own=tradeSession?.user?.id===row.owner_id;
+  return `<article class="trade-card trade-card-modern">
+    <div class="trade-card-top"><div class="trade-userline"><span class="trade-avatar">${tradeEsc(owner.slice(0,1).toUpperCase())}</span><div><strong>${tradeEsc(owner)}</strong><small>Fortnite Plaza trader · ${tradeEsc(tradeTime(row.created_at))}</small></div></div><span class="trade-live-tag">OPEN</span></div>
+    ${sides?`<div class="trade-card-exchange">${tradeSideMarkup('You get',sides.get)}<div class="trade-exchange-icon">⇄</div>${tradeSideMarkup('You give',sides.give)}</div>${sides.note?`<p class="trade-card-note">${tradeEsc(sides.note)}</p>`:''}`:`<h3>${tradeEsc(row.title)}</h3><p class="trade-card-legacy">${tradeEsc(parsed.body)}</p>`}
+    <div class="trade-card-footer"><span class="trade-card-title">${tradeEsc(row.title)}</span><div class="trade-card-actions">${own?`<button onclick="closeTradeListing('${tradeEsc(row.id)}')">Close trade</button>`:`<button class="primary" onclick="openTradeChat('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}','${tradeEsc(owner)}')">Message trader</button>`}<button class="danger" onclick="reportTradeListing('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}')">Report</button></div></div>
+  </article>`;
+}
 function setTradeAgeFilter(value,button){tradeAgeFilter=value;document.querySelectorAll('.trade-filter-pills button').forEach(b=>b.classList.toggle('active',b===button));renderTradeListings();}
 function setTradeTypeFilter(value,button){document.getElementById('tradeFilter').value=value;tradeAgeFilter='all';document.querySelectorAll('.trade-filter-pills button').forEach(b=>b.classList.toggle('active',b===button));renderTradeListings();}
 function renderTradeListings(){const q=(document.getElementById('tradeSearch')?.value||'').trim().toLowerCase();const f=document.getElementById('tradeFilter')?.value||'all';const rows=tradeListings.filter(r=>{const parsed=parseTradeDescription(r.description);const recent=tradeAgeFilter!=='hour'||(Date.now()-new Date(r.created_at).getTime()<=3600000);return (f==='all'||parsed.type===f)&&recent&&(`${r.title} ${parsed.body} ${tradeProfiles[r.owner_id]?.username||''}`).toLowerCase().includes(q);});const grid=document.getElementById('tradeListingGrid');if(grid)grid.innerHTML=rows.length?rows.map(tradeCard).join(''):'<div class="trade-empty">No matching live trades yet. Try another filter or create the first listing.</div>';const mine=tradeListings.filter(x=>x.owner_id===tradeSession?.user?.id).length;document.getElementById('tradeListingCount').textContent=tradeListings.length;document.getElementById('tradeMyCount').textContent=mine;}
