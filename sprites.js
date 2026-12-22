@@ -1,20 +1,20 @@
 // Sprite collection data. Loaded by index.html before the main application script.
 window.SPRITE_DATA = {
   infiniteS1: [
-    // New Infinite S1 Sprites
+    // --- New Infinite Season 1 Sprites (image paths: Images/inf1_<id>_<variant>.webp) ---
     {
-      id: "nox", name: "Nox", rarity: "Legendary",
-      desc: "Reduces all cooldown and recharge times.",
-      image: "Images/nox_basic.webp",
+      id: "fin", name: "Fin", rarity: "Unknown",
+      desc: "At max level, lets you equip two Infinite Rarity items while you are an Infinite.",
+      image: "Images/inf1_fin_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "specks", name: "Specks", rarity: "Unknown",
-      desc: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
-      image: "Images/specks_basic.webp",
+      id: "nox", name: "Nox", rarity: "Legendary",
+      desc: "Reduces all cooldown and recharge times.",
+      image: "Images/inf1_nox_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
@@ -23,7 +23,7 @@ window.SPRITE_DATA = {
     {
       id: "stitchup", name: "Stitchup", rarity: "Unknown",
       desc: "Increases the healing from healing consumables.",
-      image: "Images/stitchup_basic.webp",
+      image: "Images/inf1_stitchup_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
@@ -32,43 +32,7 @@ window.SPRITE_DATA = {
     {
       id: "fixem", name: "Fixem", rarity: "Unknown",
       desc: "Vehicles you ride have extra health and consume fuel more slowly.",
-      image: "Images/fixem_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "burdie", name: "Burdie", rarity: "Unknown",
-      desc: "Nearby squadmates receive a portion of your healing consumables.",
-      image: "Images/burdie_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "maddival", name: "Maddival", rarity: "Unknown",
-      desc: "Spawns a Shield Bubble Jr. when your shield breaks.",
-      image: "Images/maddival_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "durrry", name: "Durrry", rarity: "Unknown",
-      desc: "Find food in containers and increase the healing food provides.",
-      image: "Images/durrry_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "cammo", name: "Cammo", rarity: "Unknown",
-      desc: "Gain ammo with each level-up. At max level, eliminations grant ammo.",
-      image: "Images/cammo_basic.webp",
+      image: "Images/inf1_fixem_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
@@ -77,113 +41,97 @@ window.SPRITE_DATA = {
     {
       id: "dirk", name: "Dirk", rarity: "Unknown",
       desc: "Remain crouched for a few seconds to become cloaked.",
-      image: "Images/dirk_basic.webp",
+      image: "Images/inf1_dirk_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "fin", name: "Fin", rarity: "Unknown",
-      desc: "At max level, lets you equip two Infinite Rarity items while you are an Infinite.",
-      image: "Images/fin_basic.webp",
+      id: "maddival", name: "Maddival", rarity: "Unknown",
+      desc: "Spawns a Shield Bubble Jr. when your shield breaks.",
+      image: "Images/inf1_maddival_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
       ]
     },
-    // Returning Sprites — IDs and variant keys match C7 S3 for shared progress.
     {
-      id: "water", name: "Water", rarity: "Rare",
-      desc: "Replenishes shields while in water for you and nearby squadmates.",
-      image: "Images/water_basic.webp",
+      id: "specks", name: "Specks", rarity: "Unknown",
+      desc: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
+      image: "Images/inf1_specks_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" },
-        { key: "gem", name: "Gem" },
-        { key: "quack", name: "Quack" }
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "ghost", name: "Ghost", rarity: "Epic",
-      desc: "Briefly cloaks you when reloading a weapon.",
-      image: "Images/ghost_basic.webp",
+      id: "burdie", name: "Burdie", rarity: "Unknown",
+      desc: "Nearby squadmates receive a portion of your healing consumables.",
+      image: "Images/inf1_burdie_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "peely", name: "Peeky Peely", rarity: "Legendary",
-      desc: "Pings nearby players carrying rare Sprites, but also reveals your location.",
-      image: "Images/peely_basic.webp",
+      id: "durrry", name: "Durrry", rarity: "Unknown",
+      desc: "Find food in containers and increase the healing food provides.",
+      image: "Images/inf1_durrry_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "air", name: "Air", rarity: "Rare",
-      desc: "Sprint faster, jump higher while sprinting, and take no fall damage.",
-      image: "Images/air_basic.webp",
+      id: "cammo", name: "Cammo", rarity: "Unknown",
+      desc: "Gain ammo with each level-up. At max level, eliminations grant ammo.",
+      image: "Images/inf1_cammo_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    // --- Winterfest candidates — delete these four blocks if spritechecklist.org doesn't list them ---
+    {
+      id: "pepp", name: "Pepp", rarity: "Unknown",
+      desc: "Grants the Spicy Pepper effect when sprinting.",
+      image: "Images/inf1_pepp_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "seven", name: "Seven", rarity: "Legendary",
-      desc: "Reveals enemy footsteps so your whole squad can track them.",
-      image: "Images/seven_basic.webp",
+      id: "chiri", name: "Chiri", rarity: "Unknown",
+      desc: "Get back up faster and revive teammates quicker.",
+      image: "Images/inf1_chiri_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "aura", name: "Aura", rarity: "Epic",
-      desc: "Charges a Shock Rock as you deal damage.",
-      image: "Images/aura_basic.webp",
+      id: "snowbud", name: "Snowbud", rarity: "Unknown",
+      desc: "Covers your feet in ice, allowing you to slide faster.",
+      image: "Images/inf1_snowbud_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "gem", name: "Gem" }
+        { key: "infinite", name: "Infinite" }
       ]
     },
     {
-      id: "zero", name: "Zero Point", rarity: "Mythic",
-      desc: "Spawns a Shield Bubble Jr. when you use healing items.",
-      image: "Images/zeropoint_basic.webp",
+      id: "glitch", name: "Glitch", rarity: "Unknown",
+      desc: "Upgrades a random item in your inventory each time it levels up.",
+      image: "Images/inf1_glitch_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" },
-        { key: "gem", name: "Gem" },
-        { key: "cube", name: "Cube" },
-        { key: "quack", name: "Quack" }
+        { key: "infinite", name: "Infinite" }
       ]
     }
   ],
   mini: [
+    // Treasure Hunters
     {
       id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare",
       desc: "Marks eliminations on the map. Effect radius increases with each level.",
@@ -371,10 +319,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" },
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" },
         { key: "quack", name: "Quack" }
       ]
     },
@@ -385,10 +333,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" },
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" },
         { key: "quack", name: "Quack" }
       ]
     },
@@ -399,10 +347,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" },
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" },
         { key: "quack", name: "Quack" }
       ]
     },
@@ -413,10 +361,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -426,10 +374,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -447,10 +395,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -460,10 +408,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -473,10 +421,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -486,10 +434,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -499,10 +447,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -512,10 +460,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -525,10 +473,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -538,10 +486,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -551,10 +499,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" }
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" }
       ]
     },
     {
@@ -564,10 +512,10 @@ window.SPRITE_DATA = {
       variants: [
         { key: "normal", name: "Basic" },
         { key: "gold", name: "Gold" },
-        { key: "cheatmaster", name: "Cheat" },
-        { key: "loothacker", name: "Hacker" },
-        { key: "bountyhunter", name: "Hunter" },
-        { key: "trickortreat", name: "Trick" },
+        { key: "cheatmaster", name: "Cheat Master" },
+        { key: "loothacker", name: "Loot Hacker" },
+        { key: "bountyhunter", name: "Bounty Hunter" },
+        { key: "trickortreat", name: "Trick or Treat" },
         { key: "quack", name: "Quack" }
       ]
     },
