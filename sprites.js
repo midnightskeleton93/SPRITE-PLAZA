@@ -1,96 +1,9 @@
 // Sprite collection data. Loaded by index.html before the main application script.
 window.SPRITE_DATA = {
-
-  // =========================================================================
-  // INFINITE S1
-  // =========================================================================
   infiniteS1: [
-    // New Infinite S1 Sprites (image paths: Images/inf1_<sprite name>_<variant>.webp)
+    // --- New Infinite Season 1 Sprites (image paths: Images/inf1_<id>_<variant>.webp) ---
     {
-      id: "nox", name: "Nox", rarity: "Legendary",
-      desc: "Reduces all cooldown and recharge times.",
-      image: "Images/inf1_nox_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" },
-        { key: "frozen", name: "Frozen" },
-        { key: "outoftime", name: "Out of Time" }
-      ]
-    },
-    {
-      id: "specks", name: "Specks", rarity: "Rare",
-      desc: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
-      image: "Images/inf1_specks_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "stitchup", name: "Stitchup", rarity: "Rare",
-      desc: "Increases the healing from healing consumables.",
-      image: "Images/inf1_stitchup_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "fixem", name: "Fixem", rarity: "Rare",
-      desc: "Vehicles you ride have extra health and consume fuel more slowly.",
-      image: "Images/inf1_fixem_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "burdie", name: "Burdie", rarity: "Epic",
-      desc: "Nearby squadmates receive a portion of your healing consumables.",
-      image: "Images/inf1_burdie_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "maddival", name: "Maddival", rarity: "Epic",
-      desc: "Spawns a Shield Bubble Jr. when your shield breaks.",
-      image: "Images/inf1_maddival_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "durrry", name: "Durrry", rarity: "Epic",
-      desc: "Find food in containers and increase the healing food provides.",
-      image: "Images/inf1_durrry_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "cammo", name: "Cammo", rarity: "Legendary",
-      desc: "Gain ammo with each level-up. At max level, eliminations grant ammo.",
-      image: "Images/inf1_cammo_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "dirk", name: "Dirk", rarity: "Legendary",
-      desc: "Remain crouched for a few seconds to become cloaked.",
-      image: "Images/inf1_dirk_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "infinite", name: "Infinite" }
-      ]
-    },
-    {
-      id: "fin", name: "Fin", rarity: "Mythic",
+      id: "fin", name: "Fin", rarity: "Unknown",
       desc: "At max level, lets you equip two Infinite Rarity items while you are an Infinite.",
       image: "Images/inf1_fin_basic.webp",
       variants: [
@@ -99,8 +12,90 @@ window.SPRITE_DATA = {
       ]
     },
     {
-      id: "pepp", name: "Pepp", rarity: "Rare",
-      desc: "Gives you the Spicy Pepper effect so you sprint faster.",
+      id: "nox", name: "Nox", rarity: "Legendary",
+      desc: "Reduces all cooldown and recharge times.",
+      image: "Images/inf1_nox_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "stitchup", name: "Stitchup", rarity: "Unknown",
+      desc: "Increases the healing from healing consumables.",
+      image: "Images/inf1_stitchup_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "fixem", name: "Fixem", rarity: "Unknown",
+      desc: "Vehicles you ride have extra health and consume fuel more slowly.",
+      image: "Images/inf1_fixem_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "dirk", name: "Dirk", rarity: "Unknown",
+      desc: "Remain crouched for a few seconds to become cloaked.",
+      image: "Images/inf1_dirk_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "maddival", name: "Maddival", rarity: "Unknown",
+      desc: "Spawns a Shield Bubble Jr. when your shield breaks.",
+      image: "Images/inf1_maddival_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "specks", name: "Specks", rarity: "Unknown",
+      desc: "Sprites in your inventory gain a percentage of the Sprite XP you earn.",
+      image: "Images/inf1_specks_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "burdie", name: "Burdie", rarity: "Unknown",
+      desc: "Nearby squadmates receive a portion of your healing consumables.",
+      image: "Images/inf1_burdie_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "durrry", name: "Durrry", rarity: "Unknown",
+      desc: "Find food in containers and increase the healing food provides.",
+      image: "Images/inf1_durrry_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    {
+      id: "cammo", name: "Cammo", rarity: "Unknown",
+      desc: "Gain ammo with each level-up. At max level, eliminations grant ammo.",
+      image: "Images/inf1_cammo_basic.webp",
+      variants: [
+        { key: "normal", name: "Basic" },
+        { key: "infinite", name: "Infinite" }
+      ]
+    },
+    // --- Winterfest candidates — delete these four blocks if spritechecklist.org doesn't list them ---
+    {
+      id: "pepp", name: "Pepp", rarity: "Unknown",
+      desc: "Grants the Spicy Pepper effect when sprinting.",
       image: "Images/inf1_pepp_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
@@ -108,8 +103,8 @@ window.SPRITE_DATA = {
       ]
     },
     {
-      id: "chiri", name: "Chiri", rarity: "Epic",
-      desc: "You get back up faster when knocked, and revive teammates faster too.",
+      id: "chiri", name: "Chiri", rarity: "Unknown",
+      desc: "Get back up faster and revive teammates quicker.",
       image: "Images/inf1_chiri_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
@@ -117,8 +112,8 @@ window.SPRITE_DATA = {
       ]
     },
     {
-      id: "snowbud", name: "Snowbud", rarity: "Legendary",
-      desc: "Grants faster sliding.",
+      id: "snowbud", name: "Snowbud", rarity: "Unknown",
+      desc: "Covers your feet in ice, allowing you to slide faster.",
       image: "Images/inf1_snowbud_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
@@ -126,110 +121,17 @@ window.SPRITE_DATA = {
       ]
     },
     {
-      id: "glitch", name: "Glitch", rarity: "Mythic",
-      desc: "Upgrades a random item at each level.",
+      id: "glitch", name: "Glitch", rarity: "Unknown",
+      desc: "Upgrades a random item in your inventory each time it levels up.",
       image: "Images/inf1_glitch_basic.webp",
       variants: [
         { key: "normal", name: "Basic" },
         { key: "infinite", name: "Infinite" }
       ]
-    },
-    // Returning / unvaulted Sprites — IDs and variant keys match C7 S3 for shared progress.
-    {
-      id: "water", name: "Water", rarity: "Rare",
-      desc: "Replenishes shields while in water for you and nearby squadmates.",
-      image: "Images/inf1_water_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "gem", name: "Gem" },
-        { key: "holofoil", name: "Holo" },
-        { key: "quack", name: "Quack" }
-      ]
-    },
-    {
-      id: "ghost", name: "Ghost", rarity: "Epic",
-      desc: "Briefly cloaks you when reloading a weapon.",
-      image: "Images/inf1_ghost_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
-      ]
-    },
-    {
-      id: "peely", name: "Peeky Peely", rarity: "Legendary",
-      desc: "Pings nearby players carrying rare Sprites, but also reveals your location.",
-      image: "Images/inf1_peeky_peely_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
-      ]
-    },
-    {
-      id: "air", name: "Air", rarity: "Rare",
-      desc: "Sprint faster, jump higher while sprinting, and take no fall damage.",
-      image: "Images/inf1_air_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
-      ]
-    },
-    {
-      id: "seven", name: "Seven", rarity: "Legendary",
-      desc: "Reveals enemy footsteps so your whole squad can track them.",
-      image: "Images/inf1_seven_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "holofoil", name: "Holo" }
-      ]
-    },
-    {
-      id: "aura", name: "Aura", rarity: "Epic",
-      desc: "Charges a Shock Rock as you deal damage.",
-      image: "Images/inf1_aura_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "gem", name: "Gem" }
-      ]
-    },
-    {
-      id: "zero", name: "Zero Point", rarity: "Mythic",
-      desc: "Spawns a Shield Bubble Jr. when you use healing items.",
-      image: "Images/inf1_zero_point_basic.webp",
-      variants: [
-        { key: "normal", name: "Basic" },
-        { key: "gold", name: "Gold" },
-        { key: "gummy", name: "Gummy" },
-        { key: "galaxy", name: "Galaxy" },
-        { key: "gem", name: "Gem" },
-        { key: "holofoil", name: "Holo" },
-        { key: "cube", name: "Cube" },
-        { key: "quack", name: "Quack" }
-      ]
     }
   ],
-
-  // =========================================================================
-  // TREASURE HUNTERS (MINI)
-  // =========================================================================
   mini: [
+    // Treasure Hunters
     {
       id: "halfpeeld", name: "Halfpeel'd", rarity: "Rare",
       desc: "Marks eliminations on the map. Effect radius increases with each level.",
@@ -409,10 +311,6 @@ window.SPRITE_DATA = {
       ]
     }
   ],
-
-  // =========================================================================
-  // CHAPTER 7 SEASON 4 (C7 S4)
-  // =========================================================================
   c7s4: [
     {
       id: "jonesy", name: "Jonesy", rarity: "Rare",
@@ -766,10 +664,6 @@ window.SPRITE_DATA = {
       ]
     }
   ],
-
-  // =========================================================================
-  // CHAPTER 7 SEASON 3 (C7 S3)
-  // =========================================================================
   c7s3: [
     {
       id: "johnwick", name: "John Wick", rarity: "Mythic",
@@ -1068,8 +962,8 @@ window.SPRITE_DATA = {
 
 // Display names for categories.
 window.SPRITE_CATEGORY_LABELS = {
-  infiniteS1: "Infinite S1",
   mini: "Treasure Hunters",
   c7s4: "C7 S4",
-  c7s3: "C7 S3"
+  c7s3: "C7 S3",
+  infiniteS1: "Infinite S1"
 };
