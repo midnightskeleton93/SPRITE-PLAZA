@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -7,448 +6,146 @@
   <meta name="theme-color" content="#0b0914">
   <meta name="description" content="Fortnite Plaza — Community Trading and Sprite Collection">
   <title>Fortnite Plaza — V2</title>
-
   <link rel="icon" href="./Images/logo.webp">
   <link rel="stylesheet" href="./styles.css">
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <script src="./sprites.js"></script>
 </head>
-
 <body>
 <div class="app-shell">
-
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#home">
       <img src="./Images/logo.webp" alt="Fortnite Plaza">
-      <span>
-        <b>FORTNITE PLAZA</b>
-        <small>COMMUNITY MARKETPLACE</small>
-      </span>
+      <span><b>FORTNITE PLAZA</b><small>COMMUNITY MARKETPLACE</small></span>
     </a>
-
     <div class="side-label">WORKSPACE</div>
-
     <nav class="side-nav">
-      <button class="nav-link active" data-page="home">
-        <i>⌂</i>Overview
-      </button>
-      <button class="nav-link" data-page="trading">
-        <i>⇄</i>Trading Plaza
-      </button>
-      <button class="nav-link" data-page="infinite">
-        <i>♛</i>Infinite Plaza
-      </button>
-      <button class="nav-link" data-page="sprites">
-        <i>✦</i>Sprite Plaza
-      </button>
-      <button class="nav-link" data-page="inbox">
-        <i>✉</i>Messages
-        <span id="inboxBadge" class="count-badge">0</span>
-      </button>
-      <button class="nav-link" data-page="profile">
-        <i>◉</i>Profile
-      </button>
-      <button class="nav-link moderator-only" data-page="moderation" hidden>
-        <i>⚑</i>Moderation
-      </button>
+      <button class="nav-link active" data-page="home"><i>⌂</i>Overview</button>
+      <button class="nav-link" data-page="trading"><i>⇄</i>Trading Plaza</button>
+      <button class="nav-link" data-page="infinite"><i>♛</i>Infinite Plaza</button>
+      <button class="nav-link" data-page="sprites"><i>✦</i>Sprite Plaza</button>
+      <button class="nav-link" data-page="inbox"><i>✉</i>Messages<span id="inboxBadge" class="count-badge">0</span></button>
+      <button class="nav-link" data-page="profile"><i>◉</i>Profile</button>
+      <button class="nav-link moderator-only" data-page="moderation" hidden><i>⚑</i>Moderation</button>
     </nav>
-
     <div class="sidebar-bottom">
       <a class="back-v1" href="../">← Switch to Plaza V1</a>
-
       <div class="side-user">
         <div class="avatar" id="sideAvatar">?</div>
-        <div>
-          <b id="sideName">Guest</b>
-          <small id="sideRole">Not signed in</small>
-        </div>
+        <div><b id="sideName">Guest</b><small id="sideRole">Not signed in</small></div>
       </div>
     </div>
   </aside>
 
   <main class="main">
-
     <header class="topbar">
       <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
-
-      <div>
-        <div class="eyebrow">FORTNITE PLAZA / V2</div>
-        <h1 id="pageTitle">Overview</h1>
-      </div>
-
+      <div><div class="eyebrow">FORTNITE PLAZA / V2</div><h1 id="pageTitle">Overview</h1></div>
       <div class="top-actions">
-        <span class="connection-pill" id="connectionState">
-          <i></i> Connecting
-        </span>
+        <span class="connection-pill" id="connectionState"><i></i> Connecting</span>
         <button class="btn btn-primary" id="headerLogin">Sign in</button>
       </div>
     </header>
 
-    <!-- HOME -->
-
     <section class="page active" id="page-home">
-
       <div class="hero">
         <div class="hero-copy">
           <div class="eyebrow light">THE COMMUNITY MARKETPLACE</div>
-
           <h2>Trade smarter.<br><em>Collect everything.</em></h2>
-
-          <p>
-            Discover community trades, track your Infinite achievements
-            and manage your Sprite collection in one place.
-          </p>
-
+          <p>Discover community trades, track your Infinite achievements and manage your Sprite collection in one place.</p>
           <div class="hero-actions">
-            <button class="btn btn-white" data-go="trading">
-              Explore trades <span>↗</span>
-            </button>
-            <button class="btn btn-glass" data-go="infinite">
-              Infinite Plaza
-            </button>
+            <button class="btn btn-white" data-go="trading">Explore trades <span>↗</span></button>
+            <button class="btn btn-glass" data-go="infinite">Infinite Plaza</button>
           </div>
         </div>
-
-        <div class="hero-orbit">
-          <div class="orbit-ring"></div>
-          <img src="./Images/logo.webp" alt="Fortnite Plaza logo">
-        </div>
+        <div class="hero-orbit"><div class="orbit-ring"></div><img src="./Images/logo.webp" alt="Fortnite Plaza logo"></div>
       </div>
 
       <div class="stats-grid">
-        <article class="stat-card">
-          <span>OPEN TRADES</span>
-          <strong id="statTrades">—</strong>
-          <small>Community listings</small>
-        </article>
-
-        <article class="stat-card">
-          <span>INFINITE AWARDS</span>
-          <strong id="statAwards">—</strong>
-          <small>Your completed awards</small>
-        </article>
-
-        <article class="stat-card">
-          <span>SPRITE VARIANTS</span>
-          <strong id="statSprites">—</strong>
-          <small>In the current catalogue</small>
-        </article>
+        <article class="stat-card"><span>OPEN TRADES</span><strong id="statTrades">—</strong><small>Community listings</small></article>
+        <article class="stat-card"><span>INFINITE AWARDS</span><strong id="statAwards">—</strong><small>Your completed awards</small></article>
+        <article class="stat-card"><span>SPRITE VARIANTS</span><strong id="statSprites">—</strong><small>In the current catalogue</small></article>
       </div>
 
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">DISCOVER</div>
-          <h2>Explore the Plaza</h2>
-        </div>
-      </div>
-
+      <div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>Explore the Plaza</h2></div></div>
       <div class="feature-grid">
-        <button class="feature-card feature-trading" data-go="trading">
-          <span class="feature-icon">⇄</span>
-          <b>Trading Plaza</b>
-          <small>Browse offers and make deals with other players.</small>
-          <span class="feature-arrow">↗</span>
-        </button>
-
-        <button class="feature-card feature-infinite" data-go="infinite">
-          <span class="feature-icon">♛</span>
-          <b>Infinite Plaza</b>
-          <small>Track the awards you've earned as an Infinite.</small>
-          <span class="feature-arrow">↗</span>
-        </button>
-
-        <button class="feature-card feature-sprites" data-go="sprites">
-          <span class="feature-icon">✦</span>
-          <b>Sprite Plaza</b>
-          <small>Explore the complete Sprite catalogue.</small>
-          <span class="feature-arrow">↗</span>
-        </button>
+        <button class="feature-card feature-trading" data-go="trading"><span class="feature-icon">⇄</span><b>Trading Plaza</b><small>Browse offers and make deals with other players.</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feature-infinite" data-go="infinite"><span class="feature-icon">♛</span><b>Infinite Plaza</b><small>Track the awards you've earned as an Infinite.</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feature-sprites" data-go="sprites"><span class="feature-icon">✦</span><b>Sprite Plaza</b><small>Explore the complete Sprite catalogue.</small><span class="feature-arrow">↗</span></button>
       </div>
-
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">LATEST</div>
-          <h2>Recent trades</h2>
-        </div>
-        <button class="text-btn" data-go="trading">View marketplace ↗</button>
-      </div>
-
-      <div id="homeTrades" class="trade-grid">
-        <div class="loading-card">Loading live trades…</div>
-      </div>
-
+      <div class="section-heading"><div><div class="eyebrow">LATEST</div><h2>Recent trades</h2></div><button class="text-btn" data-go="trading">View marketplace ↗</button></div>
+      <div id="homeTrades" class="trade-grid"><div class="loading-card">Loading live trades…</div></div>
     </section>
-
-    <!-- TRADING PLAZA -->
 
     <section class="page" id="page-trading">
-
-      <div class="page-intro">
-        <div>
-          <div class="eyebrow">PLAYER-TO-PLAYER MARKETPLACE</div>
-          <h2>Trading Plaza</h2>
-          <p>Browse live offers or publish a trade of your own.</p>
-        </div>
-
-        <button class="btn btn-primary" id="createTrade">
-          ＋ Create trade
-        </button>
-      </div>
-
+      <div class="page-intro"><div><div class="eyebrow">PLAYER-TO-PLAYER MARKETPLACE</div><h2>Trading Plaza</h2><p>Browse live offers or publish a trade of your own.</p></div><button class="btn btn-primary" id="createTrade">＋ Create trade</button></div>
       <div class="market-toolbar">
-        <label class="searchbox">
-          <span>⌕</span>
-          <input id="tradeSearch" type="search"
-            placeholder="Search sprites, variants or traders…">
-        </label>
-
-        <select id="tradeFilter">
-          <option value="all">All trades</option>
-          <option value="offering">Offering</option>
-          <option value="looking">Looking for</option>
-          <option value="trade">Sprite exchange</option>
-        </select>
-
+        <label class="searchbox"><span>⌕</span><input id="tradeSearch" type="search" placeholder="Search sprites, variants or traders…"></label>
+        <select id="tradeFilter"><option value="all">All trades</option><option value="offering">Offering</option><option value="looking">Looking for</option><option value="trade">Sprite exchange</option></select>
         <button class="btn btn-secondary" id="refreshTrades">↻ Refresh</button>
       </div>
-
-      <div class="market-meta">
-        <span id="tradeStatus">Loading marketplace…</span>
-        <span id="tradeTotal">0 listings</span>
-      </div>
-
-      <div id="tradeGrid" class="trade-grid">
-        <div class="loading-card">Loading live trades…</div>
-      </div>
-
-      <div class="pagination">
-        <button class="btn btn-secondary" id="loadMoreTrades">Load more</button>
-      </div>
-
+      <div class="market-meta"><span id="tradeStatus">Loading marketplace…</span><span id="tradeTotal">0 listings</span></div>
+      <div id="tradeGrid" class="trade-grid"><div class="loading-card">Loading live trades…</div></div>
+      <div class="pagination"><button class="btn btn-secondary" id="loadMoreTrades">Load more</button></div>
     </section>
-
-    <!-- INFINITE PLAZA -->
 
     <section class="page" id="page-infinite">
-
-      <div class="page-intro">
-        <div>
-          <div class="eyebrow">INFINITE ACHIEVEMENTS</div>
-          <h2>Infinite Plaza</h2>
-          <p>
-            Explore the awards catalogue and mark the achievements
-            you've earned.
-          </p>
-        </div>
-      </div>
-
+      <div class="page-intro"><div><div class="eyebrow">INFINITE ACHIEVEMENTS</div><h2>Infinite Plaza</h2><p>Explore the awards catalogue and mark the achievements you've earned.</p></div></div>
       <div class="award-summary">
-        <div>
-          <span>COMPLETED</span>
-          <strong id="awardDone">0</strong>
-        </div>
-
-        <div>
-          <span>TOTAL AWARDS</span>
-          <strong id="awardTotal">0</strong>
-        </div>
-
-        <div class="award-progress">
-          <span>COMPLETION</span>
-          <strong id="awardPercent">0%</strong>
-          <div class="progress-track">
-            <i id="awardBar"></i>
-          </div>
-        </div>
+        <div><span>COMPLETED</span><strong id="awardDone">0</strong></div>
+        <div><span>TOTAL AWARDS</span><strong id="awardTotal">0</strong></div>
+        <div class="award-progress"><span>COMPLETION</span><strong id="awardPercent">0%</strong><div class="progress-track"><i id="awardBar"></i></div></div>
       </div>
-
       <div class="award-tools">
-        <label class="searchbox">
-          <span>⌕</span>
-          <input
-            id="awardSearch"
-            type="search"
-            placeholder="Search awards…"
-          >
-        </label>
-
-        <select id="awardFilter">
-          <option value="all">All awards</option>
-          <option value="done">Completed</option>
-          <option value="todo">Not completed</option>
-        </select>
+        <label class="searchbox"><span>⌕</span><input id="awardSearch" type="search" placeholder="Search awards…"></label>
+        <select id="awardFilter"><option value="all">All awards</option><option value="done">Completed</option><option value="todo">Not completed</option></select>
       </div>
-
-      <div id="awardList" class="award-list">
-        <div class="loading-card">Loading awards catalogue…</div>
-      </div>
-
+      <div id="awardList" class="award-list"><div class="loading-card">Loading awards catalogue…</div></div>
     </section>
-
-    <!-- SPRITE PLAZA -->
 
     <section class="page" id="page-sprites">
-
-      <div class="page-intro">
-        <div>
-          <div class="eyebrow">COLLECTION DATABASE</div>
-          <h2>Sprite Plaza</h2>
-          <p>Browse seasons, sprites and available variants.</p>
-        </div>
-
-        <span class="catalogue-pill" id="catalogueCount">
-          Loading catalogue…
-        </span>
-      </div>
-
+      <div class="page-intro"><div><div class="eyebrow">COLLECTION DATABASE</div><h2>Sprite Plaza</h2><p>Browse seasons, sprites and available variants.</p></div><span class="catalogue-pill" id="catalogueCount">Loading catalogue…</span></div>
       <div class="sprite-controls">
-        <label class="searchbox">
-          <span>⌕</span>
-          <input id="spriteSearch" type="search" placeholder="Search sprites…">
-        </label>
-
-        <select id="seasonSelect">
-          <option value="all">All seasons</option>
-        </select>
+        <label class="searchbox"><span>⌕</span><input id="spriteSearch" type="search" placeholder="Search sprites…"></label>
+        <select id="seasonSelect"><option value="all">All seasons</option></select>
       </div>
-
+      <div id="spriteCollectionStats" class="sprite-collection-stats">
+        <span>Obtained <b>0</b></span><span>Mastered <b>0</b></span><span>Lost <b>0</b></span>
+      </div>
       <div id="spriteGroups" class="sprite-groups"></div>
-
-      <p class="footnote">
-        Sprite information is loaded from the repository's sprites.js catalogue.
-      </p>
-
+      <p class="footnote">Sprite information is loaded from the repository's sprites.js catalogue.</p>
     </section>
-
-    <!-- MESSAGES -->
 
     <section class="page" id="page-inbox">
-
-      <div class="page-intro">
-        <div>
-          <div class="eyebrow">YOUR CONVERSATIONS</div>
-          <h2>Messages</h2>
-          <p>Trade conversations connected to your account.</p>
-        </div>
-
-        <button class="btn btn-secondary" id="refreshInbox">↻ Refresh</button>
-      </div>
-
-      <div id="inboxList" class="inbox-list">
-        <div class="loading-card">Sign in to view conversations.</div>
-      </div>
-
+      <div class="page-intro"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Messages</h2><p>Trade conversations connected to your account.</p></div><button class="btn btn-secondary" id="refreshInbox">↻ Refresh</button></div>
+      <div id="inboxList" class="inbox-list"><div class="loading-card">Sign in to view conversations.</div></div>
     </section>
-
-    <!-- PROFILE -->
 
     <section class="page" id="page-profile">
-
       <div class="profile-layout">
-
-        <article class="profile-card">
-          <div class="profile-cover"></div>
-
-          <div class="profile-main">
-            <div class="profile-avatar" id="profileAvatar">?</div>
-
-            <h2 id="profileName">Guest</h2>
-            <span class="role-pill" id="profileRole">Guest</span>
-
-            <p id="profileEmail" class="muted">
-              Sign in to manage your profile.
-            </p>
-
-            <div class="profile-actions">
-              <button class="btn btn-primary" id="profileLogin">
-                Sign in
-              </button>
-
-              <button class="btn btn-danger" id="profileLogout" hidden>
-                Sign out
-              </button>
-            </div>
-          </div>
-        </article>
-
+        <article class="profile-card"><div class="profile-cover"></div><div class="profile-main">
+          <div class="profile-avatar" id="profileAvatar">?</div><h2 id="profileName">Guest</h2><span class="role-pill" id="profileRole">Guest</span>
+          <p id="profileEmail" class="muted">Sign in to manage your profile.</p>
+          <div class="profile-actions"><button class="btn btn-primary" id="profileLogin">Sign in</button><button class="btn btn-danger" id="profileLogout" hidden>Sign out</button></div>
+        </div></article>
         <article class="panel profile-details">
-
-          <div class="eyebrow">ACCOUNT CONNECTIONS</div>
-          <h3>Connected accounts</h3>
-
-          <div class="connection-row">
-            <div class="connection-logo epic-logo">E</div>
-            <div>
-              <b>Epic Games</b>
-              <small id="epicState">Not connected</small>
-            </div>
-            <button class="btn btn-secondary" id="epicConnect">
-              Connect
-            </button>
-          </div>
-
-          <div class="connection-row">
-            <div class="connection-logo discord-logo">D</div>
-            <div>
-              <b>Discord</b>
-              <small id="discordState">Not connected</small>
-            </div>
-            <button class="btn btn-secondary" id="discordConnect">
-              Connect
-            </button>
-          </div>
-
-          <div class="notice notice-warn">
-            <b>Epic data access</b>
-            <span>
-              The current Epic endpoint authenticates a profile only.
-              Locker contents, Infinite award records and Device Auth
-              are not implemented.
-            </span>
-          </div>
-
+          <div class="eyebrow">ACCOUNT CONNECTIONS</div><h3>Connected accounts</h3>
+          <div class="connection-row"><div class="connection-logo epic-logo">E</div><div><b>Epic Games</b><small id="epicState">Not connected</small></div><button class="btn btn-secondary" id="epicConnect">Connect</button></div>
+          <div class="connection-row"><div class="connection-logo discord-logo">D</div><div><b>Discord</b><small id="discordState">Not connected</small></div><button class="btn btn-secondary" id="discordConnect">Connect</button></div>
+          <div class="notice notice-warn"><b>Epic data access</b><span>The current Epic endpoint authenticates a profile only. Locker contents, Infinite award records and Device Auth are not implemented.</span></div>
         </article>
-
       </div>
-
     </section>
-
-    <!-- MODERATION -->
 
     <section class="page" id="page-moderation">
-
-      <div class="page-intro">
-        <div>
-          <div class="eyebrow">STAFF WORKSPACE</div>
-          <h2>Moderation</h2>
-          <p>
-            Review community reports. Staff access is determined by
-            the existing profiles.role field.
-          </p>
-        </div>
-
-        <button class="btn btn-secondary" id="refreshReports">
-          ↻ Refresh
-        </button>
-      </div>
-
-      <div id="reportList" class="report-list">
-        <div class="loading-card">Loading reports…</div>
-      </div>
-
+      <div class="page-intro"><div><div class="eyebrow">STAFF WORKSPACE</div><h2>Moderation</h2><p>Review community reports. Staff access is determined by the existing profiles.role field.</p></div><button class="btn btn-secondary" id="refreshReports">↻ Refresh</button></div>
+      <div id="reportList" class="report-list"><div class="loading-card">Loading reports…</div></div>
     </section>
 
-    <footer class="footer">
-      <span>FORTNITE PLAZA V2</span>
-      <span>Community-built • Not affiliated with Epic Games</span>
-    </footer>
-
+    <footer class="footer"><span>FORTNITE PLAZA V2</span><span>Community-built • Not affiliated with Epic Games</span></footer>
   </main>
 </div>
-
-<!-- MODAL -->
 
 <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
   <div class="modal-window" role="dialog" aria-modal="true">
@@ -456,9 +153,6 @@
     <div id="modalContent"></div>
   </div>
 </div>
-
-<!-- NOTIFICATIONS -->
-
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
 <script src="./app.js"></script>
