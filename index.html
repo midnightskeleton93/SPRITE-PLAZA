@@ -1,160 +1,1502 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0914">
-  <meta name="description" content="Fortnite Plaza — Community Trading and Sprite Collection">
-  <title>Fortnite Plaza — V2</title>
-  <link rel="icon" href="./Images/logo.webp">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-config.js"></script>
-  <script src="./sprites.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Fortnite Plaza</title>
+<style>
+/* ================= THEMES ================= */
+:root[data-theme="dark"] {
+--bg: #0B0914; --card-bg: #161125; --card-hover: #1E1832;
+--text: #FFFFFF; --text-muted: #9A8FBC;
+--purple: #8B5CF6; --purple-light: #A78BFA;
+--border: #2A2144; --owned: #22c55e; --mastered: #eab308;
+--lost: #ef4444; --missing: #4B5563; --gold: #facc15;
+--basic-bg: rgba(30, 58, 138, 0.4);
+--fortune-bg: rgba(153, 27, 27, 0.4);
+--cursed-bg: rgba(20, 83, 45, 0.4);
+--gold-bg: rgba(120, 53, 15, 0.4);
+}
+:root[data-theme="light"] {
+--bg: #F3F4F6; --card-bg: #FFFFFF; --card-hover: #F9FAFB;
+--text: #111827; --text-muted: #6B7280;
+--purple: #7C3AED; --purple-light: #8B5CF6;
+--border: #E5E7EB; --owned: #16a34a; --mastered: #ca8a04;
+--lost: #dc2626; --missing: #9CA3AF; --gold: #ca8a04;
+--basic-bg: rgba(191, 219, 254, 0.5);
+--fortune-bg: rgba(254, 202, 202, 0.5);
+--cursed-bg: rgba(187, 247, 208, 0.5);
+--gold-bg: rgba(253, 230, 138, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; overflow-x: hidden;
+transition: background 0.3s, color 0.3s;
+}
+
+/* LOGIN GATE */
+#login-gate {
+position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 9999;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+padding: 24px; text-align: center; transition: opacity 0.4s;
+}
+#login-gate.hidden { opacity: 0; pointer-events: none; }
+.gate-logo { width: 80px; height: 80px; object-fit: contain; margin-bottom: 20px; }
+.gate-title { font-size: 2rem; font-weight: 900; font-style: italic; margin-bottom: 8px; text-transform: uppercase; }
+.gate-title span { color: var(--purple); }
+.gate-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 40px; max-width: 300px; }
+.gate-input { width: 100%; max-width: 320px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 14px 18px; border-radius: 14px; font-size: 1rem; outline: none; margin-bottom: 12px; text-align: center; font-weight: 600; }
+.gate-btn { width: 100%; max-width: 320px; background: var(--purple); color: #fff; border: none; padding: 14px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 24px; }
+.divider { display: flex; align-items: center; width: 100%; max-width: 320px; margin-bottom: 24px; color: var(--text-muted); font-size: 0.8rem; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.divider span { padding: 0 12px; }
+.epic-signin { display:flex; align-items:center; justify-content:center; gap:18px; width:min(100%, 540px); min-height:104px; margin:0 auto 18px; padding:14px 28px; border:1px solid #333; border-radius:24px; background:#fff; color:#111; font-size:clamp(1.2rem,4.5vw,2rem); font-weight:900; cursor:pointer; box-sizing:border-box; }
+.epic-signin:hover { filter:brightness(.94); }
+.epic-signin .epic-logo-image { display:block; width:76px; height:76px; flex:0 0 76px; object-fit:contain; }
+.epic-signin .epic-button-label { display:block; line-height:1.1; text-align:left; white-space:nowrap; }
+.epic-link-action { max-width:540px; width:100%; min-height:104px; margin:0 auto; }
+.profile-reset-btn { background:transparent; border:1px solid var(--border); color:var(--text-muted); }
+.profile-reset-btn:hover { border-color:var(--purple); color:var(--text); }
+.epic-mark { width:58px; height:58px; flex:0 0 58px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#242424; color:#fff; border-radius:7px; clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%); font-weight:1000; line-height:1; }
+.epic-mark strong { font-size:1.35rem; letter-spacing:-1px; }
+.epic-mark small { font-size:.62rem; margin-top:4px; letter-spacing:.3px; }
+.epic-link-action { display:flex; align-items:center; justify-content:center; width:100%; max-width:430px; min-height:76px; padding:10px 16px; background:#fff; color:#111; border:1px solid #333; border-radius:14px; }
+.epic-link-action .epic-mark { width:48px; height:48px; flex-basis:48px; }
+.epic-link-action .epic-mark strong { font-size:1.08rem; }
+.epic-link-action .epic-mark small { font-size:.52rem; }
+.epic-link-action .epic-label { color:#111; font-size:clamp(1rem,3.8vw,1.5rem); font-weight:900; white-space:normal; }
+
+/* HEADER & MENU */
+header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 50; }
+.logo-container { display: flex; align-items: center; gap: 12px; }
+.logo-img { width: 40px; height: 40px; object-fit: contain; }
+.logo-text { font-size: 1.3rem; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1; }
+.logo-text span { color: var(--purple); display: block; }
+.header-actions { display: flex; gap: 8px; }
+.icon-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+
+/* SIDEBAR MENU */
+.sidebar-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(4px); }
+.sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+.sidebar { position: fixed; top: 0; right: -300px; width: 280px; height: 100%; background: var(--card-bg); z-index: 1001; transition: right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.5); border-left: 1px solid var(--border); }
+.sidebar.open { right: 0; }
+.sidebar-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.sidebar-content { padding: 20px; flex: 1; overflow-y: auto; }
+.sidebar-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; }
+.menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: background 0.2s; cursor: pointer; }
+.menu-item:hover { background: var(--card-hover); }
+.menu-img { width: 24px; height: 24px; object-fit: contain; }
+.theme-options { display: flex; flex-direction: column; gap: 8px; }
+.theme-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+.theme-btn.active { border-color: var(--purple); background: rgba(139, 92, 246, 0.1); }
+.theme-btn .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); }
+
+/* SCENE TRANSITIONS */
+.section { display: none; padding: 0 20px; }
+.section.active { display: block; animation: sceneEnter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes sceneEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(5px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+
+/* HOME TAB */
+.hero { background: linear-gradient(135deg, rgba(109, 40, 217, 0.85) 0%, rgba(139, 92, 246, 0.6) 100%), url('Images/banner.webp') center/cover; background-color: #2A1B54; border-radius: 20px; padding: 24px; margin-bottom: 20px; border: 1px solid rgba(139, 92, 246, 0.3); position: relative; overflow: hidden; }
+.hero h1 { font-size: 2.4rem; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 0.85; margin-bottom: 10px; }
+.hero h1 span { color: var(--purple-light); }
+.hero p { font-size: 0.9rem; color: #E2D9FF; max-width: 65%; margin-bottom: 20px; }
+.hero-btn { background: var(--purple); color: #fff; border: none; padding: 12px 20px; border-radius: 25px; font-weight: 700; cursor: pointer; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.menu-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 16px; cursor: pointer; position: relative; transition: background 0.2s; }
+.menu-card .icon-bg { background: rgba(139, 92, 246, 0.15); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--purple); }
+.menu-card .icon-bg img { width: 24px; height: 24px; object-fit: contain; }
+.menu-card h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 800; }
+.menu-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.2; margin-bottom: 12px; }
+.menu-card .arrow-circle { position: absolute; bottom: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); display: flex; align-items: center; justify-content: center; color: var(--purple); }
+
+/* SPRITE PLAZA TRACKER */
+.season-tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.season-tab { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 18px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.season-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; position: relative; }
+.search-wrapper { flex: 1; position: relative; }
+.search-wrapper input { width: 100%; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 12px 16px 12px 40px; border-radius: 14px; font-size: 0.9rem; outline: none; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--text-muted); fill: none; stroke-width: 2.5; pointer-events: none; }
+
+.filter-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted); width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.filter-btn.active { border-color: var(--purple); color: var(--purple); background: rgba(139, 92, 246, 0.1); }
+.filter-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+.filter-dropdown { position: absolute; top: 55px; right: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,0.3); min-width: 140px; }
+.filter-dropdown.show { display: flex; animation: fadeIn 0.2s; }
+.filter-option { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.15s; color: var(--text); display: flex; justify-content: space-between; }
+.filter-option:hover { background: var(--card-hover); }
+.filter-option.active { background: rgba(139, 92, 246, 0.15); color: var(--purple); }
+
+.progress-wrap { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; margin-bottom: 16px; }
+.progress-text { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+.progress-track { background: var(--bg); height: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.progress-fill { background: var(--purple); height: 100%; width: 0%; transition: width 0.3s ease; border-radius: 10px; }
+
+/* NEW SPRITE CARDS (MATCHING SCREENSHOT) */
+.sprite-group { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+.sprite-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.sprite-header-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+.sprite-header-name { font-size: 1.1rem; font-weight: 800; }
+.sprite-header-rarity { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+.sprite-header-count { margin-left: auto; font-size: 0.9rem; font-weight: 800; color: var(--text-muted); }
+
+.variant-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+.variant-card {
+background: #101522; border-radius: 12px; padding: 10px; text-align: center;
+cursor: pointer; position: relative; overflow: hidden; border: 2px solid transparent;
+transition: all 0.2s;
+}
+.variant-card:hover { transform: translateY(-2px); }
+
+/* Background colors based on variant */
+.variant-card[data-type="basic"], .variant-card[data-type="normal"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--basic-bg) 100%); }
+.variant-card[data-type="fortune"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--fortune-bg) 100%); }
+.variant-card[data-type="cursed"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--cursed-bg) 100%); }
+.variant-card[data-type="gold"] { background: linear-gradient(180deg, var(--card-bg) 0%, var(--gold-bg) 100%); }
+.variant-card[data-type="cheatmaster"], .variant-card[data-type="loothacker"], .variant-card[data-type="bountyhunter"], .variant-card[data-type="trickortreat"], .variant-card[data-type="quack"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(88, 28, 135, 0.4) 100%); }
+.variant-card[data-type="gummy"], .variant-card[data-type="galaxy"], .variant-card[data-type="holofoil"], .variant-card[data-type="gem"], .variant-card[data-type="cube"] { background: linear-gradient(180deg, var(--card-bg) 0%, rgba(194, 65, 12, 0.4) 100%); }
+
+.variant-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.variant-card-name { font-size: 0.65rem; font-weight: 800; color: var(--text); text-transform: uppercase; }
+.variant-card-circle { width: 14px; height: 14px; border-radius: 50%; background: rgba(0,0,0,0.4); border: 1px solid var(--border); }
+
+.variant-card img { width: 60px; height: 60px; object-fit: contain; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+
+.variant-card-status { font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+
+/* State Colors */
+.variant-card[data-state="owned"] { border-color: var(--owned); }
+.variant-card[data-state="owned"] .variant-card-status { color: var(--owned); }
+.variant-card[data-state="owned"] .variant-card-circle { background: var(--owned); border-color: var(--owned); }
+
+.variant-card[data-state="mastered"] { border-color: var(--mastered); }
+.variant-card[data-state="mastered"] .variant-card-status { color: var(--mastered); }
+.variant-card[data-state="mastered"] .variant-card-circle { background: var(--mastered); border-color: var(--mastered); }
+
+.variant-card[data-state="lost"] { border-color: var(--lost); }
+.variant-card[data-state="lost"] .variant-card-status { color: var(--lost); }
+.variant-card[data-state="lost"] .variant-card-circle { background: var(--lost); border-color: var(--lost); }
+
+/* SPRITE HEADER GUIDE + RESPONSIVE CARD FIXES */
+.sprite-header { min-height: 54px; }
+.sprite-header-main { min-width: 0; }
+.sprite-header-count { margin-left: auto; white-space: nowrap; }
+.sprite-guide-btn { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 50%; background: rgba(139,92,246,.16); color: var(--purple-light); font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.sprite-guide-btn:active { transform: scale(.94); }
+.variant-card { min-width: 0; }
+.variant-card img { cursor: zoom-in; }
+.empty-state { text-align:center; padding:40px; color:var(--text-muted); }
+@media (max-width: 390px) { .variant-grid { gap: 7px; } .variant-card { padding: 8px 5px; } .variant-card img { width: 54px; height: 54px; } .variant-card-name { font-size: .58rem; } }
+.guide-overlay { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(5px); }
+.guide-overlay.show { display:flex; }
+.guide-panel { width:100%; max-width:420px; max-height:85vh; overflow:auto; background:var(--card-bg); color:var(--text); border:1px solid var(--purple); border-radius:20px; padding:22px; position:relative; }
+.guide-panel h2 { margin:0 36px 8px 0; font-size:1.35rem; }
+.guide-panel p, .guide-panel li { color:var(--text-muted); font-size:.9rem; line-height:1.5; }
+.guide-panel ul { padding-left:20px; margin:10px 0; }
+.guide-close { position:absolute; top:12px; right:12px; border:0; border-radius:50%; width:32px; height:32px; background:var(--border); color:var(--text); font-size:1.2rem; cursor:pointer; }
+.guide-step { margin-top:14px; padding:12px; border-radius:12px; background:var(--bg); }
+
+/* PROFILE & SETTINGS */
+.profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; background: var(--card-bg); padding: 24px; border-radius: 20px; border: 1px solid var(--border); }
+.profile-avatar { width: 88px; height: 88px; flex:0 0 88px; border-radius: 50%; object-fit: cover; background: var(--purple); border: 3px solid var(--purple-light); }
+.profile-name-container { display: flex; align-items: center; gap: 8px; }
+.profile-name { font-size: 1.4rem; font-weight: 800; }
+.verified-tick { width: 20px; height: 20px; object-fit: contain; display: none; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--card-bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; text-align: center; }
+.stat-card .num { font-size: 1.5rem; font-weight: 900; color: var(--purple-light); }
+.stat-card .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-top: 4px; }
+
+.action-btns { display: flex; flex-direction: column; gap: 12px; }
+.action-btn { width: 100%; padding: 16px; border-radius: 16px; font-size: 1rem; font-weight: 700; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.btn-epic { background: #0074e4; color: #fff; }
+.btn-epic:hover { filter: brightness(1.1); }
+.btn-logout { background: rgba(239, 68, 68, 0.1); color: var(--lost); border: 1px solid var(--lost); }
+.btn-logout:hover { background: var(--lost); color: #fff; }
+.btn-suggest { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); }
+.btn-suggest:hover { border-color: var(--purple); }
+
+/* CHANNELS */
+.channel-card { display: flex; align-items: center; gap: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 12px; text-decoration: none; color: var(--text); transition: all 0.2s; }
+.channel-card:hover { border-color: var(--purple); background: var(--card-hover); transform: translateY(-2px); }
+.channel-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; object-fit: contain; }
+.channel-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.channel-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; justify-content: space-between; padding: 12px 24px 24px 24px; border-top: 1px solid var(--border); z-index: 100; }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; cursor: pointer; background: none; border: none; width: 60px; transition: color 0.2s; }
+.nav-item.active { color: var(--purple); }
+.nav-item img { width: 24px; height: 24px; object-fit: contain; }
+.nav-item { width:auto; min-width:44px; flex:1; gap:5px; font-size:.62rem; }
+.bottom-nav { gap:5px; padding:10px 10px 22px; }
+
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+.modal-overlay.show { display: flex; }
+.modal-content { background: var(--card-bg); border: 1px solid var(--purple); border-radius: 20px; padding: 24px; max-width: 400px; width: 100%; position: relative; text-align: center; animation: popIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+.modal-close { position: absolute; top: 12px; right: 12px; background: var(--border); border: none; color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.modal-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 16px; }
+.modal-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 4px; }
+.modal-rarity { font-size: 0.9rem; color: var(--purple-light); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+.modal-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+
+.epic-link-action { padding:8px 14px; min-height:76px; max-width:430px; width:100%; margin:0 auto; background:#fff; }
+.epic-button-image { display:block; width:100%; max-width:390px; height:auto; max-height:62px; object-fit:contain; margin:auto; }
+.profile-upload-btn { background:var(--card-bg); border:1px solid var(--border); color:var(--text); }
+.profile-upload-btn:hover { border-color:var(--purple); }
+.guide-sprite-image { display:block; width:100%; max-width:190px; height:150px; object-fit:contain; margin:8px auto 16px; }
+.guide-step { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin-top:12px; }
+.guide-variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.guide-variant { background:rgba(124,0,255,.12); border:1px solid var(--purple); border-radius:9px; padding:7px 10px; font-size:.78rem; font-weight:700; }
+.suggestion-contacts { display:grid; gap:10px; margin-top:16px; }
+.suggestion-submit { width:100%; padding:15px; border:0; border-radius:12px; background:var(--purple); color:white; font-weight:800; font-size:1rem; cursor:pointer; }
+.suggestion-note { color:var(--text-muted); font-size:.8rem; line-height:1.45; margin-top:10px; }
+@media (max-width:380px) { .epic-signin { gap:12px; padding:12px 16px; min-height:88px; } .epic-signin .epic-logo-image { width:64px; height:64px; flex-basis:64px; } .epic-signin .epic-button-label { font-size:1.15rem; } }
+.suggestion-contact { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-weight:700; }
+.suggestion-contact:hover { border-color:var(--purple); }
+
+
+/* PROFILE TAB REDESIGN */
+#profile { max-width: 760px; margin: 0 auto; padding-bottom: 28px; }
+#profile .profile-header {
+  position: relative; overflow: hidden; min-height: 150px;
+  background: radial-gradient(circle at 90% 10%, rgba(139,92,246,.24), transparent 42%), var(--card-bg);
+  border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+  gap: 18px; margin: 8px 0 16px;
+}
+#profile .profile-header::after {
+  content: ""; position: absolute; width: 140px; height: 140px;
+  right: -55px; bottom: -75px; border-radius: 50%;
+  border: 1px solid rgba(167,139,250,.22); pointer-events: none;
+}
+#profile .profile-avatar {
+  width: 92px; height: 92px; flex-basis: 92px; border-radius: 50%;
+  border: 3px solid var(--purple-light); box-shadow: 0 0 0 5px rgba(139,92,246,.13);
+}
+#profile .profile-name { font-size: 1.55rem; letter-spacing: -.4px; }
+#profile .profile-stats { gap: 10px; margin-bottom: 16px; }
+#profile .stat-card {
+  background: linear-gradient(160deg, var(--card-bg), var(--bg));
+  border-radius: 18px; padding: 17px 10px; min-width: 0;
+}
+#profile .stat-card .num { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+#profile .stat-card .lbl { letter-spacing: .5px; }
+.profile-progress-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 18px; padding: 17px; margin-bottom: 18px;
+}
+.profile-progress-top { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:11px; }
+.profile-progress-title { font-weight:800; font-size:.95rem; }
+.profile-progress-value { color:var(--purple-light); font-weight:900; font-size:.9rem; }
+.profile-progress-track { height:10px; border-radius:20px; background:var(--bg); overflow:hidden; border:1px solid var(--border); }
+.profile-progress-fill { height:100%; width:0; border-radius:20px; background:linear-gradient(90deg,var(--purple),var(--purple-light)); transition:width .35s ease; }
+.profile-progress-caption { margin-top:9px; color:var(--text-muted); font-size:.78rem; }
+#profile .action-btns { gap:10px; }
+#profile .action-btn { min-height:54px; border-radius:15px; }
+#profile .profile-upload-btn { background:var(--purple); border-color:var(--purple); color:white; }
+#profile .profile-reset-btn { background:var(--card-bg); }
+#profile .btn-suggest { background:var(--card-bg); }
+#profile .btn-logout { margin-top:4px; }
+@media (max-width:420px) {
+  #profile .profile-header { padding:18px 15px; gap:14px; }
+  #profile .profile-avatar { width:78px; height:78px; flex-basis:78px; }
+  #profile .profile-name { font-size:1.3rem; }
+  #profile .stat-card { padding:14px 6px; }
+  #profile .stat-card .lbl { font-size:.65rem; }
+}
+
+
+/* PROFILE COLLECTION DETAILS */
+.profile-season-card{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:17px;margin:0 0 14px}
+.profile-season-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.profile-season-heading strong{font-size:.95rem}.profile-season-heading span{font-size:.7rem;color:var(--text-muted)}
+.profile-season-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.profile-season-item{background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:11px 9px;min-width:0}
+.profile-season-item b{display:block;font-size:1.05rem;color:var(--purple-light)}
+.profile-season-item span{display:block;color:var(--text-muted);font-size:.68rem;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-season-mini-track{height:5px;border-radius:8px;background:var(--border);overflow:hidden;margin-top:9px}
+.profile-season-mini-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-light));border-radius:8px}
+.profile-account-note{display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:.76rem;margin:0 2px 16px}
+.profile-account-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+#profile .profile-header>div{min-width:0;position:relative;z-index:1}
+#profile .profile-name{overflow-wrap:anywhere}
+#profile .profile-stats .stat-card{position:relative;overflow:hidden}
+#profile .profile-stats .stat-card:after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;right:-25px;top:-25px;background:rgba(139,92,246,.08)}
+#profile .action-btns{display:grid;grid-template-columns:1fr 1fr}
+#profile .action-btns .btn-epic,#profile .action-btns .btn-suggest,#profile .action-btns .btn-logout{grid-column:1/-1}
+#profile .action-btn{font-size:.88rem;padding:13px 10px}
+.suggestion-panel{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:18px;max-width:760px;margin:0 auto}
+.suggestion-intro{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.suggestion-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border-radius:14px;background:rgba(139,92,246,.16);color:var(--purple-light);font-size:1.4rem}.suggestion-icon img{width:27px;height:27px;object-fit:contain}
+.suggestion-intro h3{font-size:1rem;margin:0 0 4px}.suggestion-intro p{font-size:.78rem;color:var(--text-muted);margin:0;line-height:1.45}
+.suggestion-label{display:block;font-size:.8rem;font-weight:800;margin:15px 0 8px}
+.suggestion-select,.suggestion-textarea{display:block;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:13px;color:var(--text);font:inherit;outline:none}
+.suggestion-select:focus,.suggestion-textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.suggestion-textarea{min-height:155px;resize:vertical;line-height:1.55}
+.suggestion-form-bottom{display:flex;justify-content:space-between;gap:12px;color:var(--text-muted);font-size:.68rem;margin:8px 2px 14px}
+.suggestion-submit{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;transition:opacity .2s,transform .2s}
+.suggestion-submit:disabled{opacity:.65;cursor:wait}.suggestion-submit:not(:disabled):active{transform:scale(.99)}
+.suggestion-note{display:flex;gap:7px;align-items:flex-start}
+.suggestion-status{font-size:.8rem;min-height:1.2em;margin:10px 0 0;color:var(--purple-light)}
+@media(max-width:420px){.profile-season-grid{gap:6px}.profile-season-item{padding:10px 7px}.profile-season-item span{font-size:.62rem}#profile .action-btns{grid-template-columns:1fr}.suggestion-panel{padding:14px}.suggestion-form-bottom{font-size:.62rem}}
+
+
+/* COLLECTION EXPORTS */
+.collection-export { margin: 0 0 20px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, var(--card-bg), rgba(112, 67, 190, .13)); }
+.collection-export-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.collection-export-heading strong { display:block; font-size:.98rem; font-weight:850; }
+.collection-export-heading span:not(.export-crown) { display:block; color:var(--text-muted); font-size:.74rem; margin-top:4px; }
+.export-crown { color:#eab308; font-size:1.8rem; }
+.collection-export-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.collection-export-btn { min-width:0; display:flex; align-items:center; gap:10px; padding:12px 10px; border:1px solid var(--border); border-radius:13px; color:var(--text); background:var(--bg); text-align:left; cursor:pointer; }
+.collection-export-btn:active { transform:scale(.98); }
+.collection-export-btn > span:first-child { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:10px; background:rgba(139,92,246,.18); color:var(--purple-light); font-size:1.25rem; }
+.collection-export-btn b { display:block; font-size:.76rem; line-height:1.2; }
+.collection-export-btn small { display:block; margin-top:4px; color:var(--text-muted); font-size:.62rem; }
+.collection-export-btn.image-export { border-color:rgba(139,92,246,.55); background:rgba(139,92,246,.10); }
+.export-feedback { min-height:1em; margin-top:9px; color:var(--purple-light); font-size:.72rem; text-align:center; }
+.variant-card[data-state="unavailable"] { border-color:#64748b; opacity:.72; }
+.variant-card[data-state="unavailable"] .variant-card-status { color:#94a3b8; }
+.variant-card[data-state="unavailable"] .variant-card-circle { background:#64748b; border-color:#64748b; }
+@media(max-width:360px) { .collection-export-actions { grid-template-columns:1fr; } }
+
+
+/* TRADING PLAZA — clean community marketplace layout */
+.trade-hero{position:relative;overflow:hidden;padding:clamp(20px,4vw,34px);margin:4px 0 20px;border:1px solid #303747;border-radius:20px;background:linear-gradient(120deg,#171d2b 0%,#202b40 58%,#172b39 100%);box-shadow:0 12px 32px #0003}
+.trade-hero:after{content:"⇄";position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(5rem,14vw,8rem);font-weight:900;color:#6aa7ff12;pointer-events:none}
+.trade-hero-kicker{font-size:.68rem;letter-spacing:1.8px;font-weight:900;color:#83b8ff}.trade-hero h2{position:relative;z-index:1;max-width:620px;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.08;font-weight:950;margin:11px 0}.trade-hero h2 span{color:#8abaff}.trade-hero p{position:relative;z-index:1;max-width:500px;color:#c0cada;font-size:.88rem;line-height:1.6}.trade-hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.trade-create-btn{background:#397ee8;color:#fff;border:1px solid #5594f4;border-radius:10px;padding:11px 16px;font-weight:850;white-space:nowrap;cursor:pointer}.trade-browse-btn{background:#ffffff0b;color:#e8eef8;border:1px solid #ffffff25;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+.trade-market-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.trade-market-heading h3{font-size:1.25rem;font-weight:900;margin:0 0 3px}.trade-market-heading p,.trade-muted{color:var(--text-muted);font-size:.78rem;line-height:1.5;margin:0}
+.trade-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 15px}.trade-summary>div{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:12px}.trade-summary b{display:block;font-size:1.2rem}.trade-summary span{font-size:.68rem;color:var(--text-muted)}
+.trade-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 155px 82px;gap:8px;margin-bottom:10px}.trade-toolbar input,.trade-toolbar select,.trade-toolbar button,.trade-form input,.trade-form textarea,.trade-form select,.trade-chat-input{min-width:0;width:100%;background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font:inherit;font-size:.82rem;outline:none}.trade-toolbar input:focus,.trade-toolbar select:focus{border-color:#5594f4;box-shadow:0 0 0 3px #5594f41c}.trade-toolbar button{cursor:pointer}
+.trade-filter-pills{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.trade-filter-pills button{border:1px solid var(--border);background:var(--card-bg);color:var(--text-muted);border-radius:9px;padding:8px 12px;font-size:.72rem;font-weight:800;cursor:pointer}.trade-filter-pills button.active{background:#397ee8;color:#fff;border-color:#397ee8}
+.trade-switch{display:flex;gap:5px;overflow:auto;padding:5px;margin:14px 0 8px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px}.trade-switch button{white-space:nowrap;background:transparent;border:0;border-radius:8px;color:var(--text-muted);padding:10px 13px;font-size:.76rem;font-weight:850;cursor:pointer}.trade-switch button.active{background:#263b58;color:#a8ccff}.trade-status{font-size:.73rem;color:var(--text-muted);min-height:18px;margin:7px 2px 12px}.trade-status.error{color:#f87171}.trade-view{display:none}.trade-view.active{display:block}
+.trade-listing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.trade-card{background:var(--card-bg);border:1px solid var(--border);border-radius:15px;padding:15px;min-width:0;transition:border-color .18s,transform .18s}.trade-card:hover{border-color:#548fe0;transform:translateY(-2px)}.trade-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.trade-type{font-size:.63rem;font-weight:900;letter-spacing:.5px;padding:6px 9px;border-radius:7px;background:#397ee81c;color:#8abaff}.trade-date{font-size:.63rem;color:var(--text-muted)}.trade-card h3{font-size:1rem;margin-bottom:7px;overflow-wrap:anywhere}.trade-card p{font-size:.78rem;color:var(--text-muted);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.trade-owner{font-size:.7rem;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}.trade-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.trade-card-actions button,.trade-panel button,.trade-modal button{border:1px solid var(--border);background:var(--card-hover);color:var(--text);border-radius:9px;padding:8px 10px;font-size:.72rem;font-weight:750;cursor:pointer}.trade-card-actions .primary,.trade-modal .primary{background:#397ee8;border-color:#397ee8;color:#fff}.trade-card-actions .danger{color:#f87171}.trade-empty{grid-column:1/-1;background:var(--card-bg);border:1px dashed var(--border);border-radius:14px;padding:26px 15px;text-align:center;color:var(--text-muted);font-size:.82rem}.trade-panel{background:var(--card-bg);border:1px solid var(--border);border-radius:15px;padding:16px}.trade-panel h3{margin-bottom:10px}.trade-inbox-row,.trade-report-row{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.trade-inbox-row:last-child,.trade-report-row:last-child{border:0}.trade-inbox-row strong,.trade-report-row strong{display:block;font-size:.84rem}.trade-inbox-row small,.trade-report-row small{color:var(--text-muted);font-size:.7rem}
+.trade-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px}.trade-modal-overlay.show{display:flex}.trade-modal{width:min(100%,520px);max-height:88vh;overflow:auto;background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:20px;position:relative;box-shadow:0 20px 70px #0008}.trade-modal h3{font-size:1.2rem;margin:0 35px 14px 0}.trade-modal-close{position:absolute;right:13px;top:11px;font-size:1.4rem;padding:3px 9px!important}.trade-form{display:grid;gap:12px}.trade-form label{display:grid;gap:6px;font-size:.78rem;font-weight:750}.trade-form textarea{min-height:100px;resize:vertical}.trade-chat-log{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin:12px 0}.trade-chat-msg{max-width:90%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 11px;font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}.trade-chat-msg.mine{align-self:flex-end;border-color:#5594f4}.trade-chat-msg small{display:block;color:var(--text-muted);font-size:.62rem;margin-top:5px}.trade-chat-compose{display:grid;grid-template-columns:1fr auto;gap:8px}.trade-small-note{font-size:.7rem;color:var(--text-muted);line-height:1.5;margin-top:10px}
+
+.trade-post-form{gap:14px}.trade-side{border:1px solid var(--border);border-radius:15px;padding:15px;background:var(--bg)}.trade-side h4{font-size:1.05rem;margin:0 0 12px}.trade-side h4 small{display:block;color:var(--text-muted);font-size:.76rem;font-weight:500;margin-top:5px}.trade-post-form>label{display:grid;gap:7px}.trade-post-form .primary{padding:14px;border-radius:12px}.trade-inbox-filters{display:flex;gap:5px;padding:4px;background:var(--bg);border:1px solid var(--border);border-radius:30px;margin:12px 0}.trade-inbox-filters button{flex:1;border:0;border-radius:24px;padding:10px;background:transparent;color:var(--text-muted);font-weight:800}.trade-inbox-filters button.active{background:var(--card-hover);color:var(--text)}.trade-chat-tools{display:flex;justify-content:flex-end;margin-bottom:8px}.trade-chat-tools button{color:#fca5a5!important;border-color:#f8717140!important}
+/* Discord brand button stays the same blue in every interaction state */
+#login-gate .epic-signin{width:min(100%,360px);min-height:68px;margin:0 auto 14px;padding:10px 18px;gap:12px;border:1px solid #5865F2;border-radius:17px;background:#5865F2;color:#fff;font-size:clamp(1rem,3.5vw,1.25rem);box-shadow:none}
+#login-gate .epic-signin:hover,#login-gate .epic-signin:focus,#login-gate .epic-signin:active{background:#5865F2!important;border-color:#5865F2!important;filter:none!important;box-shadow:none!important}
+#login-gate .epic-signin .epic-logo-image{width:42px;height:42px;flex-basis:42px}#login-gate .epic-signin .epic-button-label{text-align:center}
+.action-btn.epic-link-action,.action-btn.epic-link-action:hover,.action-btn.epic-link-action:focus,.action-btn.epic-link-action:active{background:#5865F2!important;color:#fff;border-color:#5865F2!important;filter:none!important;box-shadow:none!important;min-height:54px;padding:8px 14px;gap:10px}.action-btn.epic-link-action .epic-logo-image{width:34px;height:34px;flex-basis:34px}
+@media(max-width:520px){.trade-listing-grid{grid-template-columns:1fr}.trade-toolbar{grid-template-columns:1fr 1fr}.trade-toolbar input{grid-column:1/-1}.trade-toolbar button{grid-column:1/-1}.trade-market-heading{align-items:flex-start;flex-direction:column}.trade-summary{gap:7px}.trade-summary>div{padding:10px 8px}.trade-switch{max-width:100%}}
+@media(max-width:380px){#login-gate .epic-signin{min-height:62px;padding:9px 14px;gap:10px}#login-gate .epic-signin .epic-logo-image{width:36px;height:36px;flex-basis:36px}}
+
+/* Compact Discord sign-in button in the gate and profile */
+#login-gate .epic-signin{width:min(100%,360px);min-height:68px;margin:0 auto 14px;padding:10px 18px;gap:12px;border:1px solid #4752c4;border-radius:17px;background:#5865F2;color:#fff;font-size:clamp(1rem,3.5vw,1.25rem);box-shadow:0 6px 18px rgba(88,101,242,.2)}
+#login-gate .epic-signin .epic-logo-image{width:42px;height:42px;flex-basis:42px}
+#login-gate .epic-signin .epic-button-label{text-align:center}
+.action-btn.epic-link-action{background:#5865F2;color:#fff;border-color:#4752c4;min-height:54px;padding:8px 14px;gap:10px}
+.action-btn.epic-link-action .epic-logo-image{width:34px;height:34px;flex-basis:34px}
+@media(max-width:520px){.trade-listing-grid{grid-template-columns:1fr}.trade-toolbar{grid-template-columns:1fr 1fr}.trade-toolbar input{grid-column:1/-1}.trade-toolbar button{grid-column:1/-1}.trade-market-heading{align-items:flex-start;flex-direction:column}.trade-summary{gap:7px}.trade-summary>div{padding:10px 8px}}
+@media(max-width:380px){#login-gate .epic-signin{min-height:62px;padding:9px 14px;gap:10px}#login-gate .epic-signin .epic-logo-image{width:36px;height:36px;flex-basis:36px}}
+
+
+/* Visual sprite selector */
+.trade-modal:has(.trade-picker-columns){width:min(920px,100%);max-height:90vh;overflow:auto}
+.trade-picker-intro{font-size:.78rem;color:var(--text-muted);line-height:1.5;margin:0 0 14px}
+.trade-picker-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trade-picker-side{min-width:0;border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--card-bg)}
+.trade-picker-side h4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:.95rem}
+.trade-picker-count{font-size:.7rem;color:var(--text-muted);white-space:nowrap}
+.trade-picker-search{box-sizing:border-box;width:100%;padding:10px 11px;margin-bottom:9px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:.8rem}
+.trade-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:310px;overflow:auto;padding:2px}
+.trade-picker-item{min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.trade-picker-item.selected{border-color:var(--purple);background:rgba(124,0,255,.13);box-shadow:inset 0 0 0 1px var(--purple)}
+.trade-picker-item img{width:58px;height:58px;object-fit:contain}
+.trade-picker-item strong{font-size:.68rem;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.trade-picker-item small{font-size:.59rem;color:var(--text-muted);text-align:center}
+.trade-picker-selected{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:22px}
+.trade-picker-chip{font-size:.65rem;background:rgba(124,0,255,.12);border:1px solid var(--purple);border-radius:20px;padding:5px 8px}
+.trade-picker-note{display:grid;gap:6px;margin-top:14px;font-size:.8rem;font-weight:750}
+.trade-picker-note textarea{box-sizing:border-box;width:100%;min-height:75px;resize:vertical;background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:.8rem}
+.trade-picker-actions{display:flex;justify-content:flex-end;margin-top:13px}
+.trade-picker-empty{grid-column:1/-1;color:var(--text-muted);font-size:.72rem;text-align:center;padding:18px 5px}
+@media(max-width:600px){.trade-picker-columns{grid-template-columns:1fr}.trade-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:230px}.trade-picker-item img{width:48px;height:48px}}
+
+
+/* Fortnite Plaza Trading Plaza — visual marketplace refresh */
+#trading-plaza{--tp-yellow:#f5dc52;--tp-ink:#111116;--tp-panel:#19191f;--tp-line:#303038;color:#f5f5f7}
+#trading-plaza .trade-hero{padding:26px 24px;margin:0 0 24px;border:1px solid #3b3b44;border-radius:22px;background:radial-gradient(ellipse at 82% 15%,#31506a 0,transparent 42%),radial-gradient(ellipse at 5% 90%,#523c48 0,transparent 45%),linear-gradient(125deg,#22222b,#15151b 72%);box-shadow:none}
+#trading-plaza .trade-hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #8d8038;border-radius:30px;background:#282719;color:var(--tp-yellow);font-size:.72rem;letter-spacing:.3px}
+#trading-plaza .trade-hero h2{font-size:clamp(2rem,6vw,3.35rem);line-height:1.04;max-width:680px;margin:24px 0 18px;letter-spacing:-1.6px}
+#trading-plaza .trade-hero h2 span{color:var(--tp-yellow)}
+#trading-plaza .trade-hero p{max-width:590px;color:#b9b9c3;font-size:1rem;line-height:1.65}
+#trading-plaza .trade-create-btn{background:var(--tp-yellow);color:#171717;border:0;border-radius:999px;padding:14px 22px;font-size:.95rem;font-weight:900;box-shadow:0 8px 24px #f5dc5230}
+#trading-plaza .trade-browse-btn{background:#17171d;color:#f4f4f5;border:1px solid #383840;border-radius:999px;padding:14px 22px}
+#trading-plaza .trade-market-heading{align-items:center;margin:24px 0 16px}
+#trading-plaza .trade-market-heading h3{font-size:1.65rem;letter-spacing:-.5px}
+#trading-plaza .trade-market-heading p{font-size:.88rem}
+#trading-plaza .trade-summary{gap:9px}
+#trading-plaza .trade-summary>div{background:#19191f;border:1px solid #303038;border-radius:15px;padding:14px}
+#trading-plaza .trade-summary b{font-size:1.35rem;color:var(--tp-yellow)}
+#trading-plaza .trade-summary span{font-size:.74rem;color:#aaaab4}
+#trading-plaza .trade-toolbar input,#trading-plaza .trade-toolbar select{background:#19191f;border-color:#34343d;border-radius:13px;padding:13px 14px}
+#trading-plaza .trade-toolbar button{background:#24242b;border-color:#3a3a43;border-radius:13px}
+#trading-plaza .trade-filter-pills{gap:8px}
+#trading-plaza .trade-filter-pills button{background:#19191f;border-color:#34343d;border-radius:999px;padding:9px 15px;color:#b8b8c2}
+#trading-plaza .trade-filter-pills button.active{background:#f5dc52;color:#171717;border-color:#f5dc52}
+#trading-plaza .trade-switch{background:#19191f;border-color:#303038;border-radius:999px;padding:5px}
+#trading-plaza .trade-switch button{border-radius:999px;padding:11px 17px}
+#trading-plaza .trade-switch button.active{background:#34343c;color:#f5dc52}
+#trading-plaza .trade-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#trading-plaza .trade-card-modern{background:#19191f;border:1px solid #34343d;border-radius:21px;padding:17px;box-shadow:0 10px 28px #0002}
+#trading-plaza .trade-card-modern:hover{border-color:#777044;transform:translateY(-2px)}
+#trading-plaza .trade-userline{display:flex;align-items:center;gap:11px;min-width:0}
+#trading-plaza .trade-avatar{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:50%;background:#34343c;border:2px solid #f5dc52;color:#f5dc52;font-weight:950}
+#trading-plaza .trade-userline strong{display:block;font-size:.9rem}
+#trading-plaza .trade-userline small{display:block;color:#a6a6b0;font-size:.68rem;margin-top:3px}
+#trading-plaza .trade-live-tag{background:#f5dc52;color:#171717;border-radius:999px;padding:6px 10px;font-size:.65rem;font-weight:950}
+#trading-plaza .trade-card-exchange{position:relative;margin:15px 0;padding:14px;border-radius:17px;background:#111116;border:1px solid #25252c}
+#trading-plaza .trade-card-side+.trade-card-side{margin-top:22px}
+#trading-plaza .trade-card-side-title{display:flex;align-items:center;gap:8px;color:#aaaab4;font-size:.82rem;font-weight:850;margin-bottom:10px}
+#trading-plaza .trade-card-side-title span{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:7px;background:#292930;color:#f5f5f7}
+#trading-plaza .trade-card-sprites{display:flex;flex-wrap:wrap;gap:9px}
+#trading-plaza .trade-sprite-tile{width:clamp(82px,10vw,112px);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}
+#trading-plaza .trade-sprite-tile img,.trade-sprite-placeholder{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;background:linear-gradient(145deg,#244b68,#171b27);border:1px solid #34343d;padding:7px}
+#trading-plaza .trade-sprite-tile b{font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+#trading-plaza .trade-sprite-tile small{font-size:.62rem;color:#a6a6b0}
+#trading-plaza .trade-sprite-placeholder{display:grid;place-items:center;font-size:1.6rem;color:#f5dc52}
+#trading-plaza .trade-exchange-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:37px;height:37px;border:1px solid #41414a;border-radius:50%;background:#222229;color:#f5dc52;font-size:1.15rem;z-index:1}
+#trading-plaza .trade-card-note{color:#c4c4cc;background:#222229;border-radius:10px;padding:10px 12px;font-size:.76rem;line-height:1.5}
+#trading-plaza .trade-card-footer{border-top:1px solid #303038;padding-top:12px;margin-top:12px}
+#trading-plaza .trade-card-title{display:block;color:#a5a5af;font-size:.68rem;margin-bottom:9px;overflow-wrap:anywhere}
+#trading-plaza .trade-card-actions{margin-top:0}
+#trading-plaza .trade-card-actions button{border-radius:999px;padding:9px 14px;background:#292930;border-color:#3b3b44}
+#trading-plaza .trade-card-actions .primary{background:#f5dc52;color:#171717;border-color:#f5dc52}
+#trading-plaza .trade-card-actions .danger{color:#ff9b9b}
+#trading-plaza .trade-panel{background:#19191f;border:1px solid #34343d;border-radius:20px;padding:18px}
+#trading-plaza .trade-inbox-filters{background:#111116;border-color:#303038}
+#trading-plaza .trade-inbox-filters button.active{background:#34343c;color:#f5dc52}
+#trading-plaza .trade-inbox-row{padding:15px 4px}
+#trading-plaza .trade-inbox-row strong{font-size:.9rem}
+#trading-plaza .trade-inbox-row small{font-size:.74rem;line-height:1.55}
+#trading-plaza .trade-inbox-row button{border-radius:999px;background:#f5dc52;color:#171717;border:0;padding:9px 16px}
+#trading-plaza .trade-modal-overlay{align-items:flex-end;padding:0}
+#trading-plaza .trade-modal{width:min(100%,760px);max-height:92dvh;border-radius:24px 24px 0 0;background:#19191f;border:1px solid #383840;padding:22px 18px calc(22px + env(safe-area-inset-bottom));}
+#trading-plaza .trade-modal h3{font-size:1.35rem}
+#trading-plaza .trade-post-form .trade-side,#trading-plaza .trade-picker-side{background:#15151b;border:1px solid #34343d;border-radius:19px;padding:16px}
+#trading-plaza .trade-picker-side h4{font-size:1.05rem}
+#trading-plaza .trade-picker-search{background:#101015;border-color:#34343d;border-radius:12px}
+#trading-plaza .trade-picker-item{background:#202027;border-color:#383840;border-radius:13px}
+#trading-plaza .trade-picker-item.selected{border-color:#f5dc52;box-shadow:0 0 0 2px #f5dc5230}
+#trading-plaza .trade-picker-item strong{font-size:.7rem}
+#trading-plaza .trade-picker-actions .primary,#trading-plaza .trade-modal .primary{background:#f5dc52;color:#171717;border:0;border-radius:999px;padding:13px 20px}
+@media(max-width:650px){
+ #trading-plaza .trade-hero{padding:22px 18px;border-radius:19px}
+ #trading-plaza .trade-hero h2{font-size:2.25rem}
+ #trading-plaza .trade-hero p{font-size:.91rem}
+ #trading-plaza .trade-market-heading{align-items:flex-start}
+ #trading-plaza .trade-market-heading>.trade-create-btn{display:none}
+ #trading-plaza .trade-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #trading-plaza .trade-summary>div{text-align:center}
+ #trading-plaza .trade-toolbar{grid-template-columns:1fr 1fr}
+ #trading-plaza .trade-toolbar input{grid-column:1/-1}
+ #trading-plaza .trade-toolbar button{grid-column:auto}
+ #trading-plaza .trade-listing-grid{grid-template-columns:1fr}
+ #trading-plaza .trade-sprite-tile{width:clamp(82px,24vw,112px)}
+ #trading-plaza .trade-switch{border-radius:16px}
+ #trading-plaza .trade-switch button{flex:1;padding:10px 7px;font-size:.7rem}
+ #trading-plaza .trade-modal{max-height:94dvh}
+}
+
+</style>
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#home">
-      <img src="./Images/logo.webp" alt="Fortnite Plaza">
-      <span><b>FORTNITE PLAZA</b><small>COMMUNITY MARKETPLACE</small></span>
-    </a>
-    <div class="side-label">WORKSPACE</div>
-    <nav class="side-nav">
-      <button class="nav-link active" data-page="home"><i>⌂</i>Overview</button>
-      <button class="nav-link" data-page="trading"><i>⇄</i>Trading Plaza</button>
-      <button class="nav-link" data-page="infinite"><i>♛</i>Infinite Plaza</button>
-      <button class="nav-link" data-page="sprites"><i>✦</i>Sprite Plaza</button>
-      <button class="nav-link" data-page="inbox"><i>✉</i>Messages<span id="inboxBadge" class="count-badge">0</span></button>
-      <button class="nav-link" data-page="profile"><i>◉</i>Profile</button>
-      <button class="nav-link moderator-only" data-page="moderation" hidden><i>⚑</i>Moderation</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <a class="back-v1" href="../">← Switch to Plaza V1</a>
-      <div class="side-user">
-        <div class="avatar" id="sideAvatar">?</div>
-        <div><b id="sideName">Guest</b><small id="sideRole">Not signed in</small></div>
-      </div>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
-      <div><div class="eyebrow">FORTNITE PLAZA / V2</div><h1 id="pageTitle">Overview</h1></div>
-      <div class="top-actions">
-        <span class="connection-pill" id="connectionState"><i></i> Connecting</span>
-        <button class="btn btn-primary" id="headerLogin">Sign in</button>
-      </div>
-    </header>
-
-    <section class="page active" id="page-home">
-      <div class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow light">THE COMMUNITY MARKETPLACE</div>
-          <h2>Trade smarter.<br><em>Collect everything.</em></h2>
-          <p>Discover community trades, track your Infinite achievements and manage your Sprite collection in one place.</p>
-          <div class="hero-actions">
-            <button class="btn btn-white" data-go="trading">Explore trades <span>↗</span></button>
-            <button class="btn btn-glass" data-go="infinite">Infinite Plaza</button>
-          </div>
-        </div>
-        <div class="hero-orbit"><div class="orbit-ring"></div><img src="./Images/logo.webp" alt="Fortnite Plaza logo"></div>
-      </div>
-
-      <div class="stats-grid">
-        <article class="stat-card"><span>OPEN TRADES</span><strong id="statTrades">—</strong><small>Community listings</small></article>
-        <article class="stat-card"><span>INFINITE AWARDS</span><strong id="statAwards">—</strong><small>Your completed awards</small></article>
-        <article class="stat-card"><span>SPRITE VARIANTS</span><strong id="statSprites">—</strong><small>In the current catalogue</small></article>
-      </div>
-
-      <div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>Explore the Plaza</h2></div></div>
-      <div class="feature-grid">
-        <button class="feature-card feature-trading" data-go="trading"><span class="feature-icon">⇄</span><b>Trading Plaza</b><small>Browse offers and make deals with other players.</small><span class="feature-arrow">↗</span></button>
-        <button class="feature-card feature-infinite" data-go="infinite"><span class="feature-icon">♛</span><b>Infinite Plaza</b><small>Track the awards you've earned as an Infinite.</small><span class="feature-arrow">↗</span></button>
-        <button class="feature-card feature-sprites" data-go="sprites"><span class="feature-icon">✦</span><b>Sprite Plaza</b><small>Explore the complete Sprite catalogue.</small><span class="feature-arrow">↗</span></button>
-      </div>
-      <div class="section-heading"><div><div class="eyebrow">LATEST</div><h2>Recent trades</h2></div><button class="text-btn" data-go="trading">View marketplace ↗</button></div>
-      <div id="homeTrades" class="trade-grid"><div class="loading-card">Loading live trades…</div></div>
-    </section>
-
-    <section class="page" id="page-trading">
-      <div class="page-intro"><div><div class="eyebrow">PLAYER-TO-PLAYER MARKETPLACE</div><h2>Trading Plaza</h2><p>Browse live offers or publish a trade of your own.</p></div><button class="btn btn-primary" id="createTrade">＋ Create trade</button></div>
-      <div class="market-toolbar">
-        <label class="searchbox"><span>⌕</span><input id="tradeSearch" type="search" placeholder="Search sprites, variants or traders…"></label>
-        <select id="tradeFilter"><option value="all">All trades</option><option value="offering">Offering</option><option value="looking">Looking for</option><option value="trade">Sprite exchange</option></select>
-        <button class="btn btn-secondary" id="refreshTrades">↻ Refresh</button>
-      </div>
-      <div class="market-meta"><span id="tradeStatus">Loading marketplace…</span><span id="tradeTotal">0 listings</span></div>
-      <div id="tradeGrid" class="trade-grid"><div class="loading-card">Loading live trades…</div></div>
-      <div class="pagination"><button class="btn btn-secondary" id="loadMoreTrades">Load more</button></div>
-    </section>
-
-    <section class="page" id="page-infinite">
-      <div class="page-intro"><div><div class="eyebrow">INFINITE ACHIEVEMENTS</div><h2>Infinite Plaza</h2><p>Explore the awards catalogue and mark the achievements you've earned.</p></div></div>
-      <div class="award-summary">
-        <div><span>COMPLETED</span><strong id="awardDone">0</strong></div>
-        <div><span>TOTAL AWARDS</span><strong id="awardTotal">0</strong></div>
-        <div class="award-progress"><span>COMPLETION</span><strong id="awardPercent">0%</strong><div class="progress-track"><i id="awardBar"></i></div></div>
-      </div>
-      <div class="award-tools">
-        <label class="searchbox"><span>⌕</span><input id="awardSearch" type="search" placeholder="Search awards…"></label>
-        <select id="awardFilter"><option value="all">All awards</option><option value="done">Completed</option><option value="todo">Not completed</option></select>
-      </div>
-      <div id="awardList" class="award-list"><div class="loading-card">Loading awards catalogue…</div></div>
-    </section>
-
-    <section class="page" id="page-sprites">
-      <div class="page-intro"><div><div class="eyebrow">COLLECTION DATABASE</div><h2>Sprite Plaza</h2><p>Browse seasons, sprites and available variants.</p></div><span class="catalogue-pill" id="catalogueCount">Loading catalogue…</span></div>
-      <div class="sprite-controls">
-        <label class="searchbox"><span>⌕</span><input id="spriteSearch" type="search" placeholder="Search sprites…"></label>
-        <select id="seasonSelect"><option value="all">All seasons</option></select>
-      </div>
-      <div id="spriteCollectionStats" class="sprite-collection-stats">
-        <span>Obtained <b>0</b></span><span>Mastered <b>0</b></span><span>Lost <b>0</b></span>
-      </div>
-      <div id="spriteGroups" class="sprite-groups"></div>
-      <p class="footnote">Sprite information is loaded from the repository's sprites.js catalogue.</p>
-    </section>
-
-    <section class="page" id="page-inbox">
-      <div class="page-intro"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Messages</h2><p>Trade conversations connected to your account.</p></div><button class="btn btn-secondary" id="refreshInbox">↻ Refresh</button></div>
-      <div id="inboxList" class="inbox-list"><div class="loading-card">Sign in to view conversations.</div></div>
-    </section>
-
-    <section class="page" id="page-profile">
-      <div class="profile-layout">
-        <article class="profile-card"><div class="profile-cover"></div><div class="profile-main">
-          <div class="profile-avatar" id="profileAvatar">?</div><h2 id="profileName">Guest</h2><span class="role-pill" id="profileRole">Guest</span>
-          <p id="profileEmail" class="muted">Sign in to manage your profile.</p>
-          <div class="profile-actions"><button class="btn btn-primary" id="profileLogin">Sign in</button><button class="btn btn-danger" id="profileLogout" hidden>Sign out</button></div>
-        </div></article>
-        <article class="panel profile-details">
-          <div class="eyebrow">ACCOUNT CONNECTIONS</div><h3>Connected accounts</h3>
-          <div class="connection-row"><div class="connection-logo epic-logo">E</div><div><b>Epic Games</b><small id="epicState">Not connected</small></div><button class="btn btn-secondary" id="epicConnect">Connect</button></div>
-          <div class="connection-row"><div class="connection-logo discord-logo">D</div><div><b>Discord</b><small id="discordState">Not connected</small></div><button class="btn btn-secondary" id="discordConnect">Connect</button></div>
-          <div class="notice notice-warn"><b>Epic data access</b><span>The current Epic endpoint authenticates a profile only. Locker contents, Infinite award records and Device Auth are not implemented.</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="page" id="page-moderation">
-      <div class="page-intro"><div><div class="eyebrow">STAFF WORKSPACE</div><h2>Moderation</h2><p>Review community reports. Staff access is determined by the existing profiles.role field.</p></div><button class="btn btn-secondary" id="refreshReports">↻ Refresh</button></div>
-      <div id="reportList" class="report-list"><div class="loading-card">Loading reports…</div></div>
-    </section>
-
-    <footer class="footer"><span>FORTNITE PLAZA V2</span><span>Community-built • Not affiliated with Epic Games</span></footer>
-  </main>
+<div id="login-gate">
+<img src="Images/logo.webp" class="gate-logo" onerror="this.style.display='none'">
+<div class="gate-title">Fortnite<br><span>Plaza</span></div>
+<div class="gate-sub">Create a guest profile or connect Discord to trade with the community.</div>
+<input type="text" id="guestNameInput" class="gate-input" placeholder="Enter Guest Name..." maxlength="15" />
+<button class="gate-btn" onclick="enterAsGuest()">Continue as Guest</button>
+<div class="divider"><span>OR</span></div>
+<button class="epic-signin" type="button" onclick="loginWithDiscord()" aria-label="Continue with Discord"><img class="epic-logo-image" src="Images/discord_icon.webp" alt=""><span class="epic-button-label">Continue with Discord</span></button>
 </div>
 
-<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-  <div class="modal-window" role="dialog" aria-modal="true">
-    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <div id="modalContent"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<h2>Menu</h2>
+<button class="icon-btn" onclick="toggleSidebar()"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button>
+</div>
+<div class="sidebar-content">
+<div class="sidebar-section">
+<div class="sidebar-title">Sections</div>
+<div class="menu-item" onclick="switchTab('home'); toggleSidebar()"><img src="Images/menu_home.webp" class="menu-img" onerror="this.outerHTML='🏠'"> Home</div>
+<div class="menu-item" onclick="switchTab('sprite-plaza'); toggleSidebar()"><img src="Images/menu_sprites.webp" class="menu-img" onerror="this.outerHTML='🖼️'"> Sprite Plaza</div>
+<div class="menu-item" onclick="switchTab('trading-plaza'); toggleSidebar()"><img src="Images/menu_trading.webp" class="menu-img" onerror="this.outerHTML='🔄'"> Trading Plaza</div>
+<div class="menu-item" onclick="switchTab('channels'); toggleSidebar()"><img src="Images/menu_channels.webp" class="menu-img" onerror="this.outerHTML='🌐'"> Channels</div>
+<div class="menu-item" onclick="switchTab('profile'); toggleSidebar()"><img src="Images/menu_profile.webp" class="menu-img" onerror="this.outerHTML='👤'"> Profile</div>
+<div class="menu-item" onclick="switchTab('suggestions'); toggleSidebar()"><img src="Images/menu_suggestions.webp" class="menu-img" alt="" onerror="this.outerHTML='📤'"> Suggestions</div>
+</div>
+<div class="sidebar-section" style="margin-top:auto;">
+<div class="sidebar-title">Themes</div>
+<div class="theme-options">
+<button class="theme-btn active" onclick="setTheme('dark', this)"><span>Dark Mode (Default)</span><div class="color-dot" style="background:#161125;"></div></button>
+<button class="theme-btn" onclick="setTheme('light', this)"><span>Light Mode</span><div class="color-dot" style="background:#FFF; border-color:#ccc;"></div></button>
+</div>
+</div>
+</div>
+</div>
+
+<header>
+<div class="logo-container">
+<img src="Images/logo.webp" class="logo-img" onerror="this.style.display='none'">
+<div class="logo-text">Fortnite<span>Plaza</span></div>
+</div>
+<div class="header-actions">
+<button class="icon-btn" onclick="toggleSidebar()"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="section active" id="home">
+<div class="hero">
+<h1>FORTNITE<br><span>PLAZA</span></h1>
+<p>The ultimate Fortnite sprite collection and trading hub!</p>
+<button class="hero-btn" onclick="switchTab('sprite-plaza')">Explore Sprites →</button>
+</div>
+<div class="menu-grid">
+<div class="menu-card" onclick="switchTab('sprite-plaza')">
+<div class="icon-bg"><img src="Images/menu_sprites.webp" onerror="this.outerHTML='🖼️'"></div>
+<h3>Sprite Plaza</h3><p>Browse and collect<br>Fortnite sprites!</p>
+<div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+</div>
+<div class="menu-card" onclick="switchTab('trading-plaza')">
+<div class="icon-bg"><img src="Images/menu_trading.webp" onerror="this.outerHTML='🔄'"></div>
+<h3>Trading Plaza</h3><p>Under construction<br>Coming back soon!</p>
+<div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+</div>
+<div class="menu-card" onclick="switchTab('channels')">
+<div class="icon-bg"><img src="Images/menu_channels.webp" onerror="this.outerHTML='🌐'"></div>
+<h3>Channels</h3><p>Join our Discord,<br>Telegram, and Bale!</p>
+<div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+</div>
+<div class="menu-card" onclick="switchTab('suggestions')">
+<div class="icon-bg"><img src="Images/menu_suggestions.webp" onerror="this.outerHTML='✦'"></div>
+<h3>Suggestions</h3><p>Share ideas and<br>report bugs!</p>
+<div class="arrow-circle"><svg viewBox="0 0 24 24" style="width:14px;fill:none;stroke:currentColor;stroke-width:2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+</div>
+</div>
+</section>
+
+<!-- SPRITE PLAZA -->
+<section class="section" id="sprite-plaza">
+<div class="season-tabs" id="seasonTabs"></div>
+
+<div class="toolbar">
+<div class="search-wrapper">
+<svg class="search-icon" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<input type="text" id="search" placeholder="Search sprites..." oninput="renderSpritePlaza()" />
+</div>
+<button class="filter-btn" id="filterBtn" onclick="toggleFilterMenu()"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+
+<div class="filter-dropdown" id="filterDropdown">
+<div class="filter-option" onclick="setFilter('all')">All Statuses</div>
+<div class="filter-option" onclick="setFilter('owned')">✅ Have</div>
+<div class="filter-option" onclick="setFilter('mastered')">👑 Mastered</div>
+<div class="filter-option" onclick="setFilter('lost')">👻 Lost</div>
+<div class="filter-option" onclick="setFilter('missing')">❌ Need</div>
+<div class="filter-option" onclick="setFilter('unavailable')">🚫 Not available</div>
+</div>
+</div>
+
+<div class="progress-wrap">
+<div class="progress-text">
+<span id="progressText">0 / 0 variants collected</span>
+<span id="masteredText">0 mastered</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="collection-export">
+  <div class="collection-export-heading">
+    <div><strong>Share your collection</strong><span>Copy a Discord-ready list or a shareable image</span></div>
+    <span class="export-crown">♛</span>
+  </div>
+  <div class="collection-export-actions">
+    <button type="button" class="collection-export-btn text-export" onclick="copyDiscordCollection()"><span>▤</span><span><b>Copy Discord Text</b><small>Formatted sprite table</small></span></button>
+    <button type="button" class="collection-export-btn image-export" onclick="copyCollectionImage()"><span>▧</span><span><b>Download Collection PNG</b><small>Fortnite Plaza collection poster</small></span></button>
+  </div>
+  <p class="export-feedback" id="exportFeedback" aria-live="polite"></p>
+</div>
+
+<div id="spriteSections"></div>
+</section>
+
+<!-- TRADING PLAZA — TEMPORARILY UNDER CONSTRUCTION -->
+<section class="section" id="trading-plaza">
+  <div class="trade-under-construction" style="max-width:760px;margin:12vh auto;padding:48px 24px;text-align:center;border:1px solid var(--border-color,rgba(255,255,255,.12));border-radius:24px;background:var(--card-bg,rgba(255,255,255,.04));">
+    <div style="font-size:3.5rem;margin-bottom:16px;">🚧</div>
+    <h2 style="margin:0 0 12px;font-size:clamp(1.8rem,5vw,2.6rem);">Trading Plaza</h2>
+    <p style="margin:0 auto 18px;max-width:520px;color:var(--text-muted);font-size:1.05rem;line-height:1.7;">The Trading Plaza is currently under construction. We're working on it and will bring it back when it's ready.</p>
+    <span style="display:inline-block;padding:9px 16px;border-radius:999px;background:rgba(255,210,65,.14);color:#f5d64e;font-weight:700;">UNDER CONSTRUCTION</span>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section class="section" id="channels">
+<div class="section-header"><h2>Join Our Community</h2></div>
+<a href="https://discord.gg/qhnKhA5aBs" target="_blank" rel="noopener" class="channel-card">
+<img src="Images/discord_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#5865F2; color:#fff;'>🎮</div>'">
+<div class="channel-info">
+<h3>Discord</h3>
+<p>Join our official server for events and trading.</p>
+</div>
+</a>
+<a href="https://t.me/Fortnite_Plaza_Official" target="_blank" rel="noopener" class="channel-card">
+<img src="Images/telegram_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#0088cc; color:#fff;'>✈️</div>'">
+<div class="channel-info">
+<h3>Telegram</h3>
+<p>Get the latest Fortnite Plaza news and updates.</p>
+</div>
+</a>
+<a href="https://ble.ir/Fortnite_Plaza_Official" target="_blank" rel="noopener" class="channel-card">
+<img src="Images/bale_icon.webp" class="channel-icon" onerror="this.outerHTML='<div class='channel-icon' style='background:#00A693; color:#fff;'>🇮🇷</div>'">
+<div class="channel-info">
+<h3>Bale</h3>
+<p>Iranian community channel for Persian speakers.</p>
+</div>
+</a>
+</section>
+
+<!-- PROFILE -->
+<section class="section" id="profile">
+<div class="profile-header">
+<img src="Images/profile.webp" class="profile-avatar" id="profileAvatar" alt="Profile picture" onerror="this.onerror=null; this.src='https://spritecatch.com/images/sprites/jonesy.webp'">
+<div>
+<div class="profile-name-container">
+<div class="profile-name" id="displayName">Guest</div>
+<img src="Images/verified.webp" class="verified-tick" id="verifiedTick" alt="Verified">
+</div>
+<p style="color:var(--text-muted); font-size:0.85rem;" id="displayType">Guest Account</p>
+</div>
+</div>
+<div class="profile-stats">
+<div class="stat-card"><div class="num" id="pOwned">0</div><div class="lbl">Earned</div></div>
+<div class="stat-card"><div class="num" id="pMastered">0</div><div class="lbl">Mastered</div></div>
+<div class="stat-card"><div class="num" id="pTotal">0</div><div class="lbl">Total</div></div>
+</div>
+
+<div class="profile-progress-card">
+  <div class="profile-progress-top">
+    <span class="profile-progress-title">Collection Progress</span>
+    <span class="profile-progress-value" id="pProgressValue">0%</span>
+  </div>
+  <div class="profile-progress-track"><div class="profile-progress-fill" id="pProgressFill"></div></div>
+  <p class="profile-progress-caption" id="pProgressCaption">0 of 0 variants collected</p>
+</div>
+
+<div class="profile-season-card">
+  <div class="profile-season-heading"><strong>Season progress</strong><span>Collected / available</span></div>
+  <div class="profile-season-grid" id="profileSeasonGrid"></div>
+</div>
+
+<div class="profile-account-note"><span class="profile-account-dot"></span><span id="profileAccountNote">Your collection is saved on this device.</span></div>
+
+<div class="action-btns">
+<input type="file" id="profileAvatarInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
+<button class="action-btn profile-upload-btn" type="button" onclick="document.getElementById('profileAvatarInput').click()">📷 Upload Profile Picture</button>
+<button class="action-btn profile-reset-btn" type="button" onclick="resetProfilePicture()">↩️ Use Default Profile Picture</button>
+<button class="action-btn epic-signin epic-link-action" type="button" onclick="loginWithDiscord()" aria-label="Continue with Discord"><img class="epic-logo-image" src="Images/discord_icon.webp" alt=""><span class="epic-button-label">Continue with Discord</span></button>
+<button class="action-btn btn-suggest" onclick="switchTab('suggestions')">💡 Suggest a Feature / Bug</button>
+<button class="action-btn btn-logout" onclick="logoutUser()">🚪 Sign Out</button>
+</div>
+</section>
+
+<!-- SUGGESTIONS -->
+<section class="section" id="suggestions">
+  <div class="section-header"><h2>Suggestions & Bug Reports</h2></div>
+  <div class="suggestion-panel">
+    <div class="suggestion-intro">
+      <div class="suggestion-icon"><img src="Images/menu_suggestions.webp" alt="" onerror="this.outerHTML='✦'"></div>
+      <div><h3>Help improve Fortnite Plaza</h3><p>Share an idea, report a bug, or tell us what should be improved.</p></div>
+    </div>
+    <label class="suggestion-label" for="suggestionType">Message type</label>
+    <select id="suggestionType" class="suggestion-select">
+      <option value="Suggestion">Feature suggestion</option>
+      <option value="Bug Report">Bug report</option>
+      <option value="Sprite / Tracker">Sprite or tracker issue</option>
+      <option value="Account / Profile">Account or profile issue</option>
+      <option value="Other">Other</option>
+    </select>
+    <label class="suggestion-label" for="suggestionText">Your message</label>
+    <textarea id="suggestionText" maxlength="3000" class="suggestion-textarea" placeholder="Describe your idea or the issue you found..."></textarea>
+    <div class="suggestion-form-bottom"><span id="suggestionCounter">0 / 3000</span><span>Be clear and include steps if reporting a bug</span></div>
+    <button class="suggestion-submit" type="button" onclick="submitSuggestion()"><span>Send suggestion</span><span aria-hidden="true">↗</span></button>
+    <p class="suggestion-note"><span>🔒</span> Your message is sent privately to the Fortnite Plaza team through Telegram and Bale. Your browser will not be redirected.</p>
+    <p class="suggestion-status" id="suggestionStatus" role="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<!-- SPRITE INFORMATION / MASTERY GUIDE -->
+<div class="guide-overlay" id="spriteGuide" onclick="if(event.target===this) closeGuide()">
+  <div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <button class="guide-close" type="button" onclick="closeGuide()" aria-label="Close">×</button>
+    <h2 id="guideTitle">Sprite Guide</h2>
+    <div id="guideRarity" class="sprite-header-rarity"></div>
+    <img id="guideSpriteImage" class="guide-sprite-image" alt="Sprite">
+    <div class="guide-step"><strong>Sprite Ability</strong><p id="guideDescription"></p></div>
+    <div class="guide-step"><strong>Variant Ability</strong><div id="guideVariants" class="guide-variants"></div></div>
   </div>
 </div>
-<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
-<script src="./app.js"></script>
+<!-- MODAL -->
+<div class="modal-overlay" id="spriteModal">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">×</button>
+<img class="modal-img" id="modalImg" src="" alt="">
+<div class="modal-title" id="modalName"></div>
+<div class="modal-rarity" id="modalRarity"></div>
+<div class="modal-desc" id="modalDesc"></div>
+</div>
+</div>
+
+<nav class="bottom-nav">
+<button class="nav-item active" data-target="home" onclick="switchTab('home')"><img src="Images/menu_home.webp" alt="">Home</button>
+<button class="nav-item" data-target="sprite-plaza" onclick="switchTab('sprite-plaza')"><img src="Images/menu_sprites.webp" alt="">Sprites</button>
+<button class="nav-item" data-target="trading-plaza" onclick="switchTab('trading-plaza')"><img src="Images/menu_trading.webp" alt="">Trading</button>
+<button class="nav-item" data-target="channels" onclick="switchTab('channels')"><img src="Images/menu_channels.webp" alt="">Channels</button>
+<button class="nav-item" data-target="profile" onclick="switchTab('profile')"><img src="Images/menu_profile.webp" alt="">Profile</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="sprites.js"></script>
+<script>
+/* ================= CORE NAVIGATION & UI ================= */
+function switchTab(tabId) {
+  const target = document.getElementById(tabId);
+  if (!target) { console.warn("Unknown tab:", tabId); return; }
+  document.querySelectorAll("main .section").forEach(section => section.classList.toggle("active", section.id === tabId));
+  document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.target === tabId));
+  if (tabId === "sprite-plaza") renderSpritePlaza();
+  if (tabId === "profile") renderProfile();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleSidebar(force) {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  if (!sidebar || !overlay) return;
+  const shouldOpen = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
+  sidebar.classList.toggle("open", shouldOpen);
+  overlay.classList.toggle("open", shouldOpen);
+}
+
+function setTheme(theme, button) {
+  if (!["dark", "light"].includes(theme)) return;
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("fortnitePlazaTheme", theme);
+  document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn === button || btn.textContent.toLowerCase().includes(theme)));
+}
+
+function updateProfileUI(name, isVerified, avatar, provider) {
+  const nameEl = document.getElementById("displayName");
+  const typeEl = document.getElementById("displayType");
+  const tick = document.getElementById("verifiedTick");
+  const accountProvider = String(provider || "").toLowerCase();
+  if (nameEl) nameEl.textContent = name || "Guest";
+  if (typeEl) typeEl.textContent = accountProvider === "discord" ? "Discord Login" : (accountProvider === "epic" ? "Epic Games Account" : (isVerified ? "Verified Account" : "Guest Account"));
+  if (tick) tick.style.display = isVerified ? "inline-block" : "none";
+  const avatarEl = document.getElementById("profileAvatar");
+  if (avatarEl) avatarEl.src = avatar || "Images/profile.webp";
+}
+
+function uploadProfilePicture(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { alert("Please choose an image file."); event.target.value = ""; return; }
+  if (file.size > 5 * 1024 * 1024) { alert("Please choose an image smaller than 5 MB."); event.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 512 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      const avatar = canvas.toDataURL("image/jpeg", 0.82);
+      const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
+      saved.avatar = avatar;
+      localStorage.setItem("fortnitePlazaUser", JSON.stringify(saved));
+      const avatarEl = document.getElementById("profileAvatar");
+      if (avatarEl) avatarEl.src = avatar;
+    };
+    image.onerror = () => alert("Could not load that image. Please try another one.");
+    image.src = reader.result;
+  };
+  reader.onerror = () => alert("Could not read that image. Please try again.");
+  reader.readAsDataURL(file);
+}
+
+function resetProfilePicture() {
+  const saved = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}");
+  delete saved.avatar;
+  localStorage.setItem("fortnitePlazaUser", JSON.stringify(saved));
+  const avatarEl = document.getElementById("profileAvatar");
+  if (avatarEl) avatarEl.src = "Images/profile.webp";
+  const input = document.getElementById("profileAvatarInput");
+  if (input) input.value = "";
+}
+
+async function logoutUser() {
+  try { if (window.supabaseClient?.auth) await window.supabaseClient.auth.signOut(); }
+  catch (error) { console.error("Account sign-out failed:", error); }
+  localStorage.removeItem("fortnitePlazaUser");
+  updateProfileUI("Guest", false);
+  const input = document.getElementById("guestNameInput");
+  if (input) input.value = "";
+  document.getElementById("login-gate").classList.remove("hidden");
+  switchTab("home");
+}
+
+/* ================= AUTH & THEME ================= */
+const SITE_NAME = "Fortnite Plaza";
+const SITE_URL = "https://fortniteplaza.vercel.app";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = ["dark", "light"].includes(localStorage.getItem("fortnitePlazaTheme")) ? localStorage.getItem("fortnitePlazaTheme") : "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    if (button.textContent.toLowerCase().includes(savedTheme)) button.classList.add("active");
+  });
+  // Restore a guest profile. Discord sessions are restored by Supabase below.
+  const savedUser = localStorage.getItem("fortnitePlazaUser");
+  if (savedUser) {
+    try {
+      const user = JSON.parse(savedUser);
+      if (user && user.name) {
+        document.getElementById("login-gate").classList.add("hidden");
+        updateProfileUI(user.name, !!user.isVerified, user.avatar || "", user.provider || "");
+      }
+    } catch { localStorage.removeItem("fortnitePlazaUser"); }
+  }
+});
+
+function enterAsGuest() {
+  const nameInput = document.getElementById("guestNameInput").value.trim();
+  if (!nameInput) return alert("Please enter a guest name.");
+  const user = { name: nameInput, isVerified: false, avatar: "" };
+  localStorage.setItem("fortnitePlazaUser", JSON.stringify(user));
+  document.getElementById("login-gate").classList.add("hidden");
+  updateProfileUI(user.name, false);
+}
+
+function loginWithEpic() {
+  window.location.href = "/api/epic?action=login";
+}
+
+// Configure this with your deployed backend endpoint. A static GitHub Pages site
+// cannot securely send the same message to email, Bale and Telegram by itself.
+const SUGGESTION_API_URL = "/api/suggestion";
+const suggestionField = document.getElementById("suggestionText");
+if (suggestionField) {
+  suggestionField.addEventListener("input", () => {
+    const counter = document.getElementById("suggestionCounter");
+    if (counter) counter.textContent = `${suggestionField.value.length} / 3000`;
+  });
+}
+async function submitSuggestion() {
+  const field = document.getElementById("suggestionText");
+  const typeField = document.getElementById("suggestionType");
+  const button = document.querySelector(".suggestion-submit");
+  const status = document.getElementById("suggestionStatus");
+  const message = field.value.trim();
+  if (!message) {
+    if (status) status.textContent = "Please write your message first.";
+    field.focus();
+    return;
+  }
+  if (message.length < 8) {
+    if (status) status.textContent = "Please add a little more detail (at least 8 characters).";
+    field.focus();
+    return;
+  }
+  let user = {};
+  try { user = JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}"); } catch (e) {}
+  button.disabled = true;
+  button.innerHTML = '<span>Sending...</span><span aria-hidden="true">◌</span>';
+  if (status) status.textContent = "Sending your message securely...";
+  try {
+    const response = await fetch(SUGGESTION_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: user.name || "Guest",
+        message,
+        type: typeField ? typeField.value : "Suggestion"
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.error || "Delivery failed");
+    field.value = "";
+    const counter = document.getElementById("suggestionCounter");
+    if (counter) counter.textContent = "0 / 3000";
+    if (status) status.textContent = "✓ Sent successfully! Thanks for helping improve Fortnite Plaza.";
+  } catch (error) {
+    if (status) status.textContent = "Couldn't send your message. Please try again later.";
+  } finally {
+    button.disabled = false;
+    button.innerHTML = '<span>Send suggestion</span><span aria-hidden="true">↗</span>';
+  }
+}
+
+/* ================= STATE ================= */
+const STORAGE_KEY = "fortnitePlaza.vFinal15";
+let store = { ticks: {}, activeSeason: Object.keys(window.SPRITE_DATA || {})[0] || "all", filter: "all" };
+
+function loadStore() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const p = JSON.parse(raw);
+store.ticks = p.ticks || {};
+store.activeSeason = p.activeSeason || Object.keys(window.SPRITE_DATA || {})[0] || "all";
+if (store.activeSeason !== "all" && !window.SPRITE_DATA?.[store.activeSeason]) {
+  store.activeSeason = Object.keys(window.SPRITE_DATA || {})[0] || "all";
+}
+store.filter = p.filter || "all";
+}
+} catch (e) {}
+}
+function saveStore() { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
+
+function getVariantState(spriteId, variantKey) {
+return store.ticks[`${spriteId}_${variantKey}`] || "missing";
+}
+
+function cycleVariantState(spriteId, variantKey) {
+const key = `${spriteId}_${variantKey}`;
+const cur = getVariantState(spriteId, variantKey);
+if (cur === "missing") store.ticks[key] = "owned";
+else if (cur === "owned") store.ticks[key] = "mastered";
+else if (cur === "mastered") store.ticks[key] = "lost";
+else if (cur === "lost") store.ticks[key] = "unavailable";
+else delete store.ticks[key];
+saveStore();
+}
+
+/* ================= FILTERS ================= */
+function toggleFilterMenu() { document.getElementById("filterDropdown").classList.toggle("show"); }
+function setFilter(f) {
+store.filter = f;
+document.getElementById("filterBtn").classList.toggle("active", f !== "all");
+document.getElementById("filterDropdown").classList.remove("show");
+renderSpritePlaza();
+}
+
+const SPRITE_CATEGORY_LABELS = window.SPRITE_CATEGORY_LABELS || {};
+
+function getCategoryLabel(key) {
+  return SPRITE_CATEGORY_LABELS[key] || key.toUpperCase();
+}
+
+function renderSeasonTabs() {
+const wrap = document.getElementById("seasonTabs");
+wrap.innerHTML = "";
+const categories = Object.keys(SPRITE_DATA);
+[["all", "All Seasons"], ...categories.map(key => [key, getCategoryLabel(key)])].forEach(([key, label]) => {
+const btn = document.createElement("button");
+btn.className = "season-tab" + (store.activeSeason === key ? " active" : "");
+btn.textContent = label;
+btn.onclick = () => { store.activeSeason = key; saveStore(); renderSpritePlaza(); };
+wrap.appendChild(btn);
+});
+}
+
+/* ================= DATA ================= */
+const SPRITE_DATA = window.SPRITE_DATA;
+
+;
+
+/* ================= RENDER SPRITES ================= */
+function renderSpritePlaza() {
+  renderSeasonTabs();
+  const container = document.getElementById("spriteSections");
+  container.innerHTML = "";
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  let sprites = [];
+  if (store.activeSeason === "all") {
+    Object.keys(SPRITE_DATA).forEach(key => {
+      sprites = sprites.concat(SPRITE_DATA[key].map(sprite => ({ ...sprite, _season: key })));
+    });
+  } else {
+    sprites = (SPRITE_DATA[store.activeSeason] || []).map(sprite => ({ ...sprite, _season: store.activeSeason }));
+  }
+  const visibleSprites = sprites.filter(sprite => {
+    if (q && !sprite.name.toLowerCase().includes(q)) return false;
+    return store.filter === "all" || sprite.variants.some(variant => getVariantState(sprite.id, variant.key) === store.filter);
+  });
+
+  visibleSprites.forEach(sprite => {
+    const group = document.createElement("div");
+    group.className = "sprite-group";
+    const header = document.createElement("div");
+    header.className = "sprite-header";
+    const collected = sprite.variants.filter(variant => {
+      const state = getVariantState(sprite.id, variant.key);
+      return state === "owned" || state === "mastered";
+    }).length;
+    header.innerHTML = `
+      <div class="sprite-header-dot"></div>
+      <div class="sprite-header-main">
+        <div class="sprite-header-name">${sprite.name}</div>
+        <div class="sprite-header-rarity">${sprite.rarity}</div>
+      </div>
+      <div class="sprite-header-count">${collected}/${sprite.variants.length}</div>
+      <button class="sprite-guide-btn" type="button" aria-label="Open ${sprite.name} guide" title="Sprite information and mastery guide">›</button>`;
+    header.querySelector('.sprite-guide-btn').addEventListener('click', event => {
+      event.stopPropagation();
+      openGuide(sprite);
+    });
+
+    const grid = document.createElement("div");
+    grid.className = "variant-grid";
+    sprite.variants.forEach(variant => {
+      const state = getVariantState(sprite.id, variant.key);
+      if (store.filter !== "all" && state !== store.filter) return;
+      const card = document.createElement("div");
+      card.className = "variant-card";
+      card.dataset.type = variant.key;
+      card.dataset.state = state;
+      // Build variant paths from each sprite's actual BASIC image filename.
+      // C7S3: Images/(name)_(variant).webp — no s3_ prefix.
+      // Gummy uses the filename suffix "candy".
+      // C7S4/mini keep their existing s4_/th_ prefixes from sprite.image.
+      const imageVariantKey = variant.key === 'normal' ? 'basic' : variant.key === 'gummy' ? 'candy' : variant.key;
+      const imgSrc = sprite.image.replace(/_basic\.webp$/i, `_${imageVariantKey}.webp`);
+      const image = document.createElement('img');
+      image.src = imgSrc;
+      image.alt = `${sprite.name} ${variant.name}`;
+      image.onerror = function () { this.onerror = null; this.src = sprite.image; this.style.opacity = '0.5'; };
+      image.addEventListener('click', event => {
+        event.stopPropagation();
+        openModal(sprite.name, sprite.rarity, sprite.desc, sprite.image);
+      });
+      const top = document.createElement('div');
+      top.className = 'variant-card-top';
+      top.innerHTML = `<span class="variant-card-name">${variant.name}</span><span class="variant-card-circle"></span>`;
+      const status = document.createElement('div');
+      status.className = 'variant-card-status';
+      status.textContent = state === 'owned' ? 'OWNED' : state === 'mastered' ? 'MASTERED' : state === 'lost' ? 'LOST' : state === 'unavailable' ? 'NOT AVAILABLE' : 'MISSING';
+      card.append(top, image, status);
+      card.addEventListener('click', () => {
+        cycleVariantState(sprite.id, variant.key);
+        renderSpritePlaza();
+        renderProfile();
+      });
+      grid.appendChild(card);
+    });
+    group.append(header, grid);
+    container.appendChild(group);
+  });
+  if (!visibleSprites.length) {
+    container.innerHTML = '<div class="empty-state">No sprites found matching your filters.</div>';
+  }
+  renderProgress(visibleSprites);
+}
+
+function renderProgress(sprites) {
+  let total = 0, owned = 0, mastered = 0;
+  sprites.forEach(sprite => sprite.variants.forEach(variant => {
+    total++;
+    const state = getVariantState(sprite.id, variant.key);
+    if (state === "owned") owned++;
+    if (state === "mastered") mastered++;
+  }));
+  document.getElementById("progressText").textContent = `${owned + mastered} / ${total} collected`;
+  document.getElementById("masteredText").textContent = `${mastered} mastered`;
+  document.getElementById("progressFill").style.width = total ? ((owned + mastered) / total) * 100 + "%" : "0%";
+}
+
+/* ================= COLLECTION EXPORTS ================= */
+const EXPORT_STATUS = {
+  owned: { icon: "✅", label: "Have" },
+  mastered: { icon: "👑", label: "Mastered" },
+  lost: { icon: "👻", label: "Lost — needs re-summon" },
+  missing: { icon: "❌", label: "Need" },
+  unavailable: { icon: "🚫", label: "Not available" }
+};
+
+function getSelectedCollection() {
+  // Export only the currently selected season. If "All Seasons" is selected,
+  // keep the export scoped to all seasons because that is the active selection.
+  const keys = store.activeSeason === "all" ? Object.keys(SPRITE_DATA) : [store.activeSeason];
+  return keys.filter(key => SPRITE_DATA[key]).map(key => ({
+    key,
+    label: getCategoryLabel(key).toUpperCase(),
+    sprites: SPRITE_DATA[key] || []
+  }));
+}
+
+function getExportVariantColumns(section) {
+  const variants = [];
+  section.sprites.forEach(sprite => sprite.variants.forEach(variant => {
+    if (!variants.some(item => item.key === variant.key)) variants.push(variant);
+  }));
+  return variants;
+}
+
+function makeDiscordCollectionText() {
+  const sections = getSelectedCollection();
+  const lines = [];
+  let collected = 0, total = 0;
+  sections.forEach(section => {
+    const variants = getExportVariantColumns(section);
+    const nameWidth = Math.max(12, ...section.sprites.map(sprite => sprite.name.length));
+    lines.push("|" + variants.map(v => v.name.toUpperCase()).join("|") + "|");
+    lines.push("✅Have", "👑Mastered", "👻Lost — needs re-summon", "❌Need", "🚫Not available");
+    lines.push("----------------------");
+    section.sprites.forEach(sprite => {
+      const cells = variants.map(variant => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        if (!actual) return "—";
+        total++;
+        const state = getVariantState(sprite.id, actual.key);
+        if (state === "owned" || state === "mastered") collected++;
+        return EXPORT_STATUS[state]?.icon || "❌";
+      });
+      lines.push(sprite.name.padEnd(nameWidth) + " |" + cells.join("|") + "|");
+    });
+  });
+  lines.push("", `${collected}/${total} collected · track yours at`, "https://fortniteplaza.vercel.app/");
+  return lines.join("\n");
+}
+
+async function copyDiscordCollection() {
+  const output = makeDiscordCollectionText();
+  const feedback = document.getElementById("exportFeedback");
+  try {
+    await navigator.clipboard.writeText(output);
+    if (feedback) feedback.textContent = "Selected season's Discord text copied!";
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = output;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    if (feedback) feedback.textContent = copied ? "Selected season's text copied!" : "Copy was blocked by your browser.";
+  }
+}
+
+async function buildCollectionCanvas() {
+  const sections = getSelectedCollection();
+  const width = 1600, pad = 76, titleHeight = 290, rowHeight = 62, sectionGap = 54;
+  const layouts = sections.map(section => ({ ...section, variants: getExportVariantColumns(section) }));
+  const maxRows = layouts.reduce((n, section) => n + section.sprites.length, 0);
+  const height = titleHeight + layouts.reduce((sum, section) => sum + 112 + section.sprites.length * rowHeight + sectionGap, 0) + 115;
+  const canvas = document.createElement("canvas");
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  const bg = ctx.createLinearGradient(0, 0, width, height);
+  bg.addColorStop(0, "#11101b"); bg.addColorStop(.55, "#20183a"); bg.addColorStop(1, "#111827");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+  // Subtle framed header, branded only as Fortnite Plaza.
+  ctx.fillStyle = "#8b5cf6"; ctx.fillRect(pad, 48, 8, 166);
+  try {
+    const logo = new Image();
+    logo.src = "Images/logo.webp";
+    await new Promise((resolve, reject) => { logo.onload = resolve; logo.onerror = reject; });
+    ctx.drawImage(logo, pad + 26, 56, 132, 132);
+  } catch (_) { /* Text branding remains if the logo file is unavailable. */ }
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 68px Arial"; ctx.textAlign = "left";
+  ctx.fillText("FORTNITE PLAZA", pad + 184, 112);
+  ctx.fillStyle = "#c4b5fd"; ctx.font = "700 34px Arial";
+  ctx.fillText("SPRITE COLLECTION", pad + 188, 164);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "24px Arial";
+  ctx.fillText("fortniteplaza.vercel.app", pad + 188, 207);
+  let y = titleHeight, total = 0, collected = 0;
+  layouts.forEach(section => {
+    const left = pad, innerWidth = width - pad * 2;
+    ctx.fillStyle = "#a78bfa"; ctx.fillRect(left, y, 7, 42);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 31px Arial"; ctx.fillText(section.label, left + 24, y + 32);
+    y += 62;
+    const nameW = Math.min(390, innerWidth * .30);
+    const colW = (innerWidth - nameW) / Math.max(1, section.variants.length);
+    ctx.fillStyle = "#33284e"; ctx.fillRect(left, y, innerWidth, 54);
+    ctx.fillStyle = "#ddd6fe"; ctx.font = "700 19px Arial"; ctx.textAlign = "left";
+    ctx.fillText("SPRITE", left + 20, y + 35);
+    section.variants.forEach((variant, i) => {
+      ctx.textAlign = "center"; ctx.fillStyle = "#ddd6fe";
+      let label = variant.name.toUpperCase();
+      ctx.font = "700 18px Arial";
+      while (ctx.measureText(label).width > colW - 10 && label.length > 5) label = label.slice(0, -1);
+      ctx.fillText(label, left + nameW + colW * i + colW / 2, y + 35);
+    });
+    y += 54;
+    section.sprites.forEach((sprite, row) => {
+      ctx.fillStyle = row % 2 ? "#1b1930" : "#26213c";
+      ctx.fillRect(left, y, innerWidth, rowHeight);
+      ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.font = "600 22px Arial";
+      ctx.fillText(sprite.name, left + 20, y + 39);
+      section.variants.forEach((variant, i) => {
+        const actual = sprite.variants.find(item => item.key === variant.key);
+        let icon = "—", state = "missing";
+        if (actual) {
+          total++; state = getVariantState(sprite.id, actual.key);
+          icon = EXPORT_STATUS[state]?.icon || "❌";
+          if (state === "owned" || state === "mastered") collected++;
+        }
+        ctx.textAlign = "center"; ctx.font = "27px Arial";
+        ctx.fillStyle = !actual ? "#64748b" : state === "mastered" ? "#facc15" : state === "owned" ? "#4ade80" : state === "lost" ? "#c4b5fd" : state === "unavailable" ? "#94a3b8" : "#fb7185";
+        ctx.fillText(icon, left + nameW + colW * i + colW / 2, y + 40);
+      });
+      y += rowHeight;
+    });
+    y += sectionGap;
+  });
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 32px Arial"; ctx.textAlign = "left";
+  ctx.fillText(`${collected}/${total} COLLECTED`, pad, y + 8);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "22px Arial";
+  ctx.fillText("✅ Have     👑 Mastered     👻 Lost     ❌ Need     🚫 Not available", pad, y + 54);
+  ctx.fillStyle = "#a78bfa"; ctx.font = "20px Arial";
+  ctx.fillText("FORTNITE PLAZA · fortniteplaza.vercel.app", pad, y + 94);
+  return canvas;
+}
+
+async function copyCollectionImage() {
+  const feedback = document.getElementById("exportFeedback");
+  try {
+    const canvas = await buildCollectionCanvas();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("PNG creation failed");
+    const season = store.activeSeason === "all" ? "all-seasons" : store.activeSeason;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = `fortnite-plaza-${season}-collection.png`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (feedback) feedback.textContent = "Your selected-season PNG is downloading.";
+  } catch (error) {
+    if (feedback) feedback.textContent = "Couldn't create the PNG. Please try again.";
+  }
+}
+
+function renderProfile() {
+  let collected = 0, mastered = 0, total = 0;
+  const seasonStats = [];
+  Object.keys(SPRITE_DATA).forEach(key => {
+    const sprites = SPRITE_DATA[key] || [];
+    let seasonTotal = 0, seasonCollected = 0;
+    sprites.forEach(sprite => sprite.variants.forEach(variant => {
+      seasonTotal++;
+      total++;
+      const state = getVariantState(sprite.id, variant.key);
+      if (state === "owned") { collected++; seasonCollected++; }
+      if (state === "mastered") { mastered++; seasonCollected++; }
+    }));
+    seasonStats.push({ label: getCategoryLabel(key), collected: seasonCollected, total: seasonTotal });
+  });
+  document.getElementById("pOwned").textContent = collected;
+  document.getElementById("pMastered").textContent = mastered;
+  document.getElementById("pTotal").textContent = total;
+  const percent = total ? Math.round(((collected + mastered) / total) * 100) : 0;
+  const progressValue = document.getElementById("pProgressValue");
+  const progressFill = document.getElementById("pProgressFill");
+  const progressCaption = document.getElementById("pProgressCaption");
+  if (progressValue) progressValue.textContent = percent + "%";
+  if (progressFill) progressFill.style.width = percent + "%";
+  if (progressCaption) progressCaption.textContent = `${collected + mastered} of ${total} variants collected`;
+  const seasonGrid = document.getElementById("profileSeasonGrid");
+  if (seasonGrid) seasonGrid.innerHTML = seasonStats.map(season => {
+    const pct = season.total ? Math.round(season.collected / season.total * 100) : 0;
+    return `<div class="profile-season-item"><b>${pct}%</b><span>${season.label}</span><div class="profile-season-mini-track"><div class="profile-season-mini-fill" style="width:${pct}%"></div></div><span>${season.collected} / ${season.total} variants</span></div>`;
+  }).join("");
+  const user = (() => { try { return JSON.parse(localStorage.getItem("fortnitePlazaUser") || "{}"); } catch(e) { return {}; } })();
+  const accountNote = document.getElementById("profileAccountNote");
+  if (accountNote) accountNote.textContent = user.provider === "discord" ? "Discord login connected · Collection saved on this device." : (user.provider === "epic" ? "Epic Games account connected · Collection saved on this device." : (user.isVerified ? "Verified account · Collection saved on this device." : "Guest profile · Collection saved on this device."));
+}
+
+/* ================= MODAL ================= */
+function openGuide(sprite) {
+  document.getElementById("guideTitle").textContent = sprite.name;
+  document.getElementById("guideRarity").textContent = sprite.rarity;
+  document.getElementById("guideDescription").textContent = sprite.desc;
+  const guideImage = document.getElementById("guideSpriteImage");
+  guideImage.src = sprite.image;
+  guideImage.onerror = function(){ this.onerror=null; this.style.display="none"; };
+  guideImage.style.display = "block";
+  const variants = document.getElementById("guideVariants");
+  variants.innerHTML = "";
+  sprite.variants.forEach(variant => {
+    const chip = document.createElement("span");
+    chip.className = "guide-variant";
+    chip.textContent = variant.name;
+    variants.appendChild(chip);
+  });
+  document.getElementById("spriteGuide").classList.add("show");
+}
+function closeGuide() { document.getElementById("spriteGuide").classList.remove("show"); }
+
+function openModal(name, rarity, desc, img) {
+document.getElementById("modalName").textContent = name;
+document.getElementById("modalRarity").textContent = rarity;
+document.getElementById("modalDesc").textContent = desc;
+document.getElementById("modalImg").src = img;
+document.getElementById("spriteModal").classList.add("show");
+}
+function closeModal() {
+document.getElementById("spriteModal").classList.remove("show");
+}
+
+/* ================= INIT ================= */
+document.addEventListener("DOMContentLoaded", () => {
+loadStore();
+const savedTheme = localStorage.getItem("fortnitePlazaTheme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+renderSpritePlaza();
+renderProfile();
+switchTab('home');
+document.getElementById("filterBtn").classList.toggle("active", store.filter !== "all");
+    document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.toLowerCase().includes(savedTheme || "dark")));
+});
+
+
+/* ================= TRADING PLAZA — LIVE SUPABASE =================
+   Uses the existing tables: profiles, trade_listings, trade_messages,
+   reports, report_chat_messages, bans and moderation_actions.
+   No localStorage demo listings are created. Database/RLS errors are shown. */
+const tradeDb = window.supabaseClient || null;
+let tradeSession = null;
+let tradeModerator = false;
+let tradeListings = [];
+let tradeProfiles = {};
+let tradeActiveListing = null;
+let tradeMessages = [];
+let tradeView = 'market';
+let tradeLoading = false;
+let tradeAgeFilter = 'all';
+let tradeInboxFilter = 'all';
+const tradeIsModerator = () => tradeModerator;
+const tradeEsc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const tradeTime = value => { try { return new Date(value).toLocaleString(); } catch { return ''; } };
+function tradeSetStatus(message, isError=false){const el=document.getElementById('tradeStatus');if(el){el.textContent=message;el.classList.toggle('error',isError);}}
+function tradeShowModal(title, html){let modal=document.getElementById('tradeModal');if(!modal){modal=document.createElement('div');modal.id='tradeModal';modal.className='trade-modal-overlay';modal.innerHTML='<div class="trade-modal" role="dialog" aria-modal="true"><button class="trade-modal-close" onclick="closeTradeModal()" aria-label="Close">×</button><div id="tradeModalContent"></div></div>';modal.addEventListener('click',e=>{if(e.target===modal)closeTradeModal();});document.body.appendChild(modal);}document.getElementById('tradeModalContent').innerHTML='<h3>'+tradeEsc(title)+'</h3>'+html;modal.classList.add('show');}
+function closeTradeModal(){document.getElementById('tradeModal')?.classList.remove('show');}
+async function tradeGetSession(){if(!tradeDb?.auth){tradeSetStatus('Supabase is not configured. Check supabase-config.js.',true);return null;}const {data,error}=await tradeDb.auth.getSession();if(error){tradeSetStatus(error.message,true);return null;}tradeSession=data.session;return tradeSession;}
+async function loginWithDiscord(){if(!tradeDb?.auth){alert('Supabase configuration is missing.');return;}const {error}=await tradeDb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin+window.location.pathname}});if(error)alert('Discord login failed: '+error.message);}
+async function tradeSyncProfile(){if(!tradeSession?.user)return;const u=tradeSession.user;const meta=u.user_metadata||{};const providers=[...(u.app_metadata?.providers||[]),...(u.identities||[]).map(identity=>identity.provider||'')].map(x=>String(x).toLowerCase());const primaryProvider=String(u.app_metadata?.provider||'').toLowerCase();const provider=primaryProvider==='discord'||providers.includes('discord')?'discord':(primaryProvider==='epic'||providers.includes('epic')?'epic':'discord');const username=meta.full_name||meta.name||meta.username||('Player '+u.id.slice(0,6));const payload={id:u.id,discord_id:meta.provider_id||meta.sub||null,username:String(username).slice(0,60),avatar_url:meta.avatar_url||meta.picture||null,role:'user'};const existing=await tradeDb.from('profiles').select('id,role').eq('id',u.id).maybeSingle();let profileError=existing.error;tradeModerator=!profileError&&!!existing.data&&['moderator','admin','owner'].includes(String(existing.data.role||'').toLowerCase());if(!profileError){if(existing.data){const updated=await tradeDb.from('profiles').update({discord_id:payload.discord_id,username:payload.username,avatar_url:payload.avatar_url}).eq('id',u.id);profileError=updated.error;}else{const inserted=await tradeDb.from('profiles').insert(payload);profileError=inserted.error;}}if(profileError)console.warn('Profile sync:',profileError.message);const saved={name:payload.username,isVerified:true,provider,avatar:payload.avatar_url||'',supabaseUserId:u.id};localStorage.setItem('fortnitePlazaUser',JSON.stringify(saved));if(typeof updateProfileUI==='function')updateProfileUI(saved.name,provider==='discord'||provider==='epic',saved.avatar,provider);document.getElementById('login-gate')?.classList.add('hidden');}
+async function tradeRequireAuth(){const session=await tradeGetSession();if(!session?.user){tradeShowModal('Discord login required','<p class="trade-muted">Sign in with Discord to publish listings, send messages, and report players. Browsing remains available to guests.</p><button class="primary" onclick="loginWithDiscord()">Continue with Discord</button>');return null;}return session.user;}
+function switchTradeView(name,button){tradeView=name;document.querySelectorAll('.trade-switch button').forEach(b=>b.classList.toggle('active',b===button));['market','mine','inbox','moderation'].forEach(v=>document.getElementById('trade'+v[0].toUpperCase()+v.slice(1)+'View')?.classList.toggle('active',v===name));if(name==='mine')renderMyTradeListings();if(name==='inbox')loadTradeInbox();if(name==='moderation')loadTradeReports();}
+async function loadTradeListings(){if(tradeLoading)return;tradeLoading=true;tradeSetStatus('Loading live listings…');try{if(!tradeDb){throw new Error('Supabase is not configured. Add the existing supabase-config.js file.');}await tradeGetSession();const {data,error}=await tradeDb.from('trade_listings').select('id,owner_id,title,description,status,created_at').eq('status','open').order('created_at',{ascending:false}).limit(100);if(error)throw error;tradeListings=data||[];const ids=[...new Set(tradeListings.map(x=>x.owner_id).filter(Boolean))];tradeProfiles={};if(ids.length){const p=await tradeDb.from('profiles').select('id,username,avatar_url,role').in('id',ids);if(!p.error)(p.data||[]).forEach(x=>tradeProfiles[x.id]=x);}renderTradeListings();tradeSetStatus(tradeListings.length+' live listing(s) loaded from Supabase.');if(tradeIsModerator())document.getElementById('tradeModerationTab').hidden=false;}catch(e){tradeSetStatus('Could not load listings: '+(e.message||'Database request failed')+'. Check Supabase RLS policies.',true);document.getElementById('tradeListingGrid').innerHTML='<div class="trade-empty">Live listings are unavailable until the database query is permitted.</div>';}finally{tradeLoading=false;}}
+function parseTradeDescription(raw){const text=String(raw||'');const m=text.match(/^\[(OFFERING|LOOKING)\]\s*/i);return {type:m?(m[1].toLowerCase()==='offering'?'offering':'looking'):'offering',body:m?text.slice(m[0].length):text};}
+function tradeParseSides(raw){
+  const text=String(raw||'');
+  if(!/^\[TRADE\]/i.test(text))return null;
+  const getLine=key=>{const m=text.match(new RegExp('^'+key+':\\s*(.*)$','im'));return m?m[1].trim():'';};
+  const parseList=value=>value?value.split(/,\s*(?=[^,]+(?:\s*\([^)]*\))?$)/).map(part=>{
+    const m=part.match(/^(.*?)\s*\((.*?)\)\s*$/);return {name:(m?m[1]:part).trim(),variant:m?m[2].trim():'Basic'};
+  }).filter(x=>x.name):[];
+  return {give:parseList(getLine('YOU GIVE')),get:parseList(getLine('YOU GET')),note:(text.match(/^NOTE:\s*(.*)$/im)||[])[1]||''};
+}
+function tradeSpriteTile(item){
+  const found=tradePickerItems().find(x=>x.name.toLowerCase()===item.name.toLowerCase()&&x.variant.toLowerCase()===item.variant.toLowerCase())
+    ||tradePickerItems().find(x=>x.name.toLowerCase()===item.name.toLowerCase());
+  return `<div class="trade-sprite-tile">${found?`<img src="${tradeEsc(found.src)}" alt="${tradeEsc(item.name)}" onerror="this.onerror=null;this.src='${tradeEsc(found.fallback)}'">`:'<div class="trade-sprite-placeholder">✦</div>'}<b>${tradeEsc(item.name)}</b><small>${tradeEsc(item.variant)}</small></div>`;
+}
+function tradeSideMarkup(label,items){
+  return `<section class="trade-card-side"><div class="trade-card-side-title">${label}<span>${items.length}</span></div><div class="trade-card-sprites">${items.length?items.map(tradeSpriteTile).join(''):'<span class="trade-muted">Not specified</span>'}</div></section>`;
+}
+function tradeCard(row){
+  const owner=tradeProfiles[row.owner_id]?.username||('Player '+String(row.owner_id||'').slice(0,6));
+  const parsed=parseTradeDescription(row.description),sides=tradeParseSides(row.description);
+  const own=tradeSession?.user?.id===row.owner_id;
+  return `<article class="trade-card trade-card-modern">
+    <div class="trade-card-top"><div class="trade-userline"><span class="trade-avatar">${tradeEsc(owner.slice(0,1).toUpperCase())}</span><div><strong>${tradeEsc(owner)}</strong><small>Fortnite Plaza trader · ${tradeEsc(tradeTime(row.created_at))}</small></div></div><span class="trade-live-tag">OPEN</span></div>
+    ${sides?`<div class="trade-card-exchange">${tradeSideMarkup('You get',sides.get)}<div class="trade-exchange-icon">⇄</div>${tradeSideMarkup('You give',sides.give)}</div>${sides.note?`<p class="trade-card-note">${tradeEsc(sides.note)}</p>`:''}`:`<h3>${tradeEsc(row.title)}</h3><p class="trade-card-legacy">${tradeEsc(parsed.body)}</p>`}
+    <div class="trade-card-footer"><span class="trade-card-title">${tradeEsc(row.title)}</span><div class="trade-card-actions">${own?`<button onclick="closeTradeListing('${tradeEsc(row.id)}')">Close trade</button>`:`<button class="primary" onclick="openTradeChat('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}','${tradeEsc(owner)}')">Message trader</button>`}<button class="danger" onclick="reportTradeListing('${tradeEsc(row.id)}','${tradeEsc(row.owner_id)}')">Report</button></div></div>
+  </article>`;
+}
+function setTradeAgeFilter(value,button){tradeAgeFilter=value;document.querySelectorAll('.trade-filter-pills button').forEach(b=>b.classList.toggle('active',b===button));renderTradeListings();}
+function setTradeTypeFilter(value,button){document.getElementById('tradeFilter').value=value;tradeAgeFilter='all';document.querySelectorAll('.trade-filter-pills button').forEach(b=>b.classList.toggle('active',b===button));renderTradeListings();}
+function renderTradeListings(){const q=(document.getElementById('tradeSearch')?.value||'').trim().toLowerCase();const f=document.getElementById('tradeFilter')?.value||'all';const rows=tradeListings.filter(r=>{const parsed=parseTradeDescription(r.description);const recent=tradeAgeFilter!=='hour'||(Date.now()-new Date(r.created_at).getTime()<=3600000);return (f==='all'||parsed.type===f)&&recent&&(`${r.title} ${parsed.body} ${tradeProfiles[r.owner_id]?.username||''}`).toLowerCase().includes(q);});const grid=document.getElementById('tradeListingGrid');if(grid)grid.innerHTML=rows.length?rows.map(tradeCard).join(''):'<div class="trade-empty">No matching live trades yet. Try another filter or create the first listing.</div>';const mine=tradeListings.filter(x=>x.owner_id===tradeSession?.user?.id).length;document.getElementById('tradeListingCount').textContent=tradeListings.length;document.getElementById('tradeMyCount').textContent=mine;}
+let tradePickerSelection = { give: [], get: [] };
+let tradePickerQueries = { give: '', get: '' };
+function tradePickerItems(){
+  const data=window.SPRITE_DATA||{};const items=[];
+  Object.keys(data).forEach(season=>(data[season]||[]).forEach(sprite=>(sprite.variants||[]).forEach(variant=>{
+    const imageKey=variant.key==='normal'?'basic':variant.key==='gummy'?'candy':variant.key;
+    const src=String(sprite.image||'').replace(/_basic\.webp$/i,'_'+imageKey+'.webp');
+    items.push({key:String(sprite.id)+'|'+String(variant.key),name:sprite.name,variant:variant.name,rarity:sprite.rarity||'',src,fallback:sprite.image||''});
+  })));
+  return items;
+}
+function tradePickerRender(side){
+  const grid=document.getElementById('tradePickerGrid_'+side);if(!grid)return;
+  const selected=tradePickerSelection[side],query=tradePickerQueries[side].trim().toLowerCase();
+  const items=tradePickerItems().filter(x=>!query||(x.name+' '+x.variant+' '+x.rarity).toLowerCase().includes(query));
+  document.getElementById('tradePickerCount_'+side).textContent=selected.length+'/8 selected';
+  grid.innerHTML=items.map(x=>'<button type="button" class="trade-picker-item '+(selected.includes(x.key)?'selected':'')+'" data-side="'+side+'" data-key="'+tradeEsc(x.key)+'" onclick="tradePickerToggleFromButton(this)"><img src="'+tradeEsc(x.src)+'" alt="" onerror="this.onerror=null;this.src=this.dataset.fallback" data-fallback="'+tradeEsc(x.fallback)+'"><strong>'+tradeEsc(x.name)+'</strong><small>'+tradeEsc(x.variant)+'</small></button>').join('')||'<div class="trade-picker-empty">No matching sprites.</div>';
+  const chips=document.getElementById('tradePickerSelected_'+side);
+  chips.innerHTML=selected.map(key=>{const x=tradePickerItems().find(item=>item.key===key);return x?'<span class="trade-picker-chip">'+tradeEsc(x.name)+' · '+tradeEsc(x.variant)+'</span>':'';}).join('')||'<span class="trade-muted">No sprites selected yet.</span>';
+}
+function tradePickerToggleFromButton(button){tradePickerToggle(button.dataset.side,button.dataset.key);}
+function tradePickerToggle(side,key){
+  const list=tradePickerSelection[side],index=list.indexOf(key);
+  if(index>=0)list.splice(index,1);else if(list.length<8)list.push(key);else{alert('You can select up to 8 sprites in each section.');return;}
+  tradePickerRender(side);
+}
+function tradePickerSearch(side,value){tradePickerQueries[side]=value;tradePickerRender(side);}
+function openTradeListingForm(){
+  tradeRequireAuth().then(user=>{
+    if(!user)return;
+    tradePickerSelection={give:[],get:[]};tradePickerQueries={give:'',get:''};
+    tradeShowModal('Post a trade',`<p class="trade-picker-intro">Search the collection and tap sprites to select them. Choose up to 8 variants on each side.</p>
+      <form id="tradeCreateForm" class="trade-form trade-post-form">
+        <div class="trade-picker-columns">
+          <section class="trade-picker-side"><h4>↗ You give <span class="trade-picker-count" id="tradePickerCount_give">0/8 selected</span></h4><input class="trade-picker-search" type="search" placeholder="Search sprites…" oninput="tradePickerSearch('give',this.value)"><div class="trade-picker-grid" id="tradePickerGrid_give"></div><div class="trade-picker-selected" id="tradePickerSelected_give"></div></section>
+          <section class="trade-picker-side"><h4>↙ You get <span class="trade-picker-count" id="tradePickerCount_get">0/8 selected</span></h4><input class="trade-picker-search" type="search" placeholder="Search sprites…" oninput="tradePickerSearch('get',this.value)"><div class="trade-picker-grid" id="tradePickerGrid_get"></div><div class="trade-picker-selected" id="tradePickerSelected_get"></div></section>
+        </div>
+        <label class="trade-picker-note">Add a note <span class="trade-muted">Optional · 500 characters</span><textarea name="note" maxlength="500" placeholder="Add details about your trade…"></textarea></label>
+        <div class="trade-picker-actions"><button class="primary" type="submit">➤ Post trade</button></div>
+      </form><p class="trade-small-note">Your trade will appear in Open trades after publishing.</p>`);
+    tradePickerRender('give');tradePickerRender('get');
+    document.getElementById('tradeCreateForm').onsubmit=async e=>{
+      e.preventDefault();
+      if(!tradePickerSelection.give.length||!tradePickerSelection.get.length){alert('Select at least one sprite in both You give and You get.');return;}
+      const all=tradePickerItems(),names=side=>tradePickerSelection[side].map(key=>{const item=all.find(x=>x.key===key);return item?item.name+' ('+item.variant+')':'';}).filter(Boolean);
+      const give=names('give'),get=names('get'),note=String(new FormData(e.target).get('note')||'').trim();
+      const title=(give.slice(0,2).join(', ')+' ⇄ '+get.slice(0,2).join(', ')).slice(0,90);
+      const description='[TRADE]\nYOU GIVE: '+give.join(', ')+'\nYOU GET: '+get.join(', ')+(note?'\nNOTE: '+note:'');
+      const {error}=await tradeDb.from('trade_listings').insert({owner_id:user.id,title,description,status:'open'});
+      if(error){alert('Could not publish: '+error.message);return;}
+      closeTradeModal();await loadTradeListings();
+    };
+  });
+}
+async function closeTradeListing(id){const user=await tradeRequireAuth();if(!user)return;const {error}=await tradeDb.from('trade_listings').update({status:'closed'}).eq('id',id).eq('owner_id',user.id);if(error){alert('Could not close listing: '+error.message);return;}await loadTradeListings();renderMyTradeListings();}
+function renderMyTradeListings(){const el=document.getElementById('tradeMineList');const rows=tradeListings.filter(x=>x.owner_id===tradeSession?.user?.id);el.innerHTML=rows.length?rows.map(tradeCard).join(''):'<div class="trade-empty">You have not published any listings.</div>';}
+async function openTradeChat(listingId,ownerId,ownerName){const user=await tradeRequireAuth();if(!user)return;tradeActiveListing={id:listingId,ownerId,ownerName};tradeShowModal('Conversation with '+ownerName,'<div class="trade-chat-tools"><button type="button" onclick="reportTradeListing(\''+listingId+'\',\''+ownerId+'\')">⚑ Report player</button></div><div class="trade-chat-log" id="tradeChatLog">Loading messages…</div><form id="tradeChatForm" class="trade-chat-compose"><input class="trade-chat-input" name="message" maxlength="1200" required placeholder="Write a message…"><button class="primary">Send</button></form><p class="trade-small-note">Messages are stored in Supabase and are visible to the conversation participants and authorized moderators.</p>');await loadTradeChat();document.getElementById('tradeChatForm').onsubmit=async e=>{e.preventDefault();const input=e.target.elements.message;const message=input.value.trim();if(!message)return;const {error}=await tradeDb.from('trade_messages').insert({listing_id:listingId,sender_id:user.id,message});if(error){alert('Message failed: '+error.message);return;}input.value='';await loadTradeChat();};}
+async function loadTradeChat(){if(!tradeActiveListing)return;const {data,error}=await tradeDb.from('trade_messages').select('id,listing_id,sender_id,message,created_at').eq('listing_id',tradeActiveListing.id).order('created_at',{ascending:true}).limit(150);const log=document.getElementById('tradeChatLog');if(!log)return;if(error){log.textContent='Could not load conversation: '+error.message;return;}tradeMessages=data||[];log.innerHTML=tradeMessages.length?tradeMessages.map(m=>`<div class="trade-chat-msg ${m.sender_id===tradeSession?.user?.id?'mine':''}">${tradeEsc(m.message)}<small>${tradeEsc(m.sender_id===tradeSession?.user?.id?'You':'Player')} · ${tradeEsc(tradeTime(m.created_at))}</small></div>`).join(''):'<p class="trade-muted">Start the conversation with a message.</p>';log.scrollTop=log.scrollHeight;}
+function setTradeInboxFilter(filter,button){tradeInboxFilter=filter;document.querySelectorAll('.trade-inbox-filters button').forEach(b=>b.classList.toggle('active',b===button));loadTradeInbox();}
+async function loadTradeInbox(){const user=await tradeRequireAuth();if(!user)return;const el=document.getElementById('tradeInbox');el.textContent='Loading conversations…';const {data,error}=await tradeDb.from('trade_messages').select('listing_id,sender_id,message,created_at').order('created_at',{ascending:false}).limit(300);if(error){el.textContent='Could not load messages: '+error.message;return;}const grouped={};(data||[]).forEach(m=>{if(!grouped[m.listing_id])grouped[m.listing_id]=m;});const ids=Object.keys(grouped);let statusMap={};if(ids.length){const listings=await tradeDb.from('trade_listings').select('id,status,owner_id,title').in('id',ids);if(!listings.error)(listings.data||[]).forEach(x=>statusMap[x.id]=x);}const visible=ids.filter(id=>{const status=String(statusMap[id]?.status||'open').toLowerCase();return tradeInboxFilter==='all'||(tradeInboxFilter==='active'&&status==='open')||(tradeInboxFilter==='closed'&&status!=='open');});document.getElementById('tradeMessageCount').textContent=ids.length;document.getElementById('tradeInboxBadge').textContent=ids.length;el.innerHTML=visible.length?visible.map(id=>{const m=grouped[id],listing=statusMap[id]||{};const state=String(listing.status||'open').toLowerCase();return `<div class="trade-inbox-row"><div><strong>${tradeEsc(listing.title||'Trade conversation')}</strong><small>${tradeEsc(m.message.slice(0,100))} · ${tradeEsc(tradeTime(m.created_at))}<br><span class="trade-message-state ${state==='open'?'active':'closed'}">${state==='open'?'Active':'Closed'}</span></small></div><button onclick="openInboxChat('${tradeEsc(id)}')">Open</button></div>`;}).join(''):'<p class="trade-muted">No '+(tradeInboxFilter==='all'?'':'matching ')+tradeInboxFilter+' conversations yet.</p>';}
+
+async function openInboxChat(id){const {data:row,error}=await tradeDb.from('trade_listings').select('id,owner_id,title,status').eq('id',id).maybeSingle();if(error||!row){alert('This conversation is unavailable.');return;}const owner=tradeProfiles[row.owner_id]?.username||'Player';await openTradeChat(id,row.owner_id,owner);}
+async function reportTradeListing(listingId,reportedUserId){const user=await tradeRequireAuth();if(!user)return;tradeShowModal('Report listing','<form id="tradeReportForm" class="trade-form"><label>Reason<select name="category"><option>Scam or misleading listing</option><option>Harassment or abusive behavior</option><option>Inappropriate content</option><option>Impersonation</option><option>Other</option></select></label><label>Details<textarea name="description" maxlength="1500" required placeholder="Explain what happened…"></textarea></label><button class="primary">Submit report</button></form>');document.getElementById('tradeReportForm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const {data,error}=await tradeDb.from('reports').insert({reporter_id:user.id,reported_user_id:reportedUserId,category:String(fd.get('category')),description:'Listing ID: '+listingId+'\n'+String(fd.get('description')).trim(),status:'open'}).select('id').single();if(error){alert('Report failed: '+error.message);return;}const messages=await tradeDb.from('trade_messages').select('sender_id,message,created_at').eq('listing_id',listingId).order('created_at',{ascending:true}).limit(150);if(!messages.error&&messages.data?.length){const evidence=messages.data.map(m=>({report_id:data.id,sender_id:m.sender_id,message:m.message,sent_at:m.created_at}));const saved=await tradeDb.from('report_chat_messages').insert(evidence);if(saved.error)console.warn('Could not attach chat evidence:',saved.error.message);}closeTradeModal();alert('Report submitted to the Fortnite Plaza moderation queue.');};}
+async function loadTradeReports(){const user=await tradeRequireAuth();if(!user)return;if(!tradeIsModerator()){tradeSetStatus('Moderator permissions are required.',true);return;}const el=document.getElementById('tradeReports');el.textContent='Loading reports…';const {data,error}=await tradeDb.from('reports').select('id,reporter_id,reported_user_id,category,description,status,created_at').order('created_at',{ascending:false}).limit(100);if(error){el.textContent='Could not load reports: '+error.message;return;}el.innerHTML=data?.length?data.map(r=>`<div class="trade-report-row"><div><strong>${tradeEsc(r.category)} · ${tradeEsc(r.status)}</strong><small>Report ${tradeEsc(r.id)} · Target ${tradeEsc(r.reported_user_id||'unknown')} · ${tradeEsc(tradeTime(r.created_at))}<br>${tradeEsc(r.description||'')}</small></div><button onclick="viewTradeReportEvidence('${tradeEsc(r.id)}')">View chat</button><button onclick="resolveTradeReport('${tradeEsc(r.id)}')">Resolve</button><button onclick="banTradeReportedUser('${tradeEsc(r.id)}','${tradeEsc(r.reported_user_id||'')}')">Ban</button></div>`).join(''):'<p class="trade-muted">No reports found.</p>';}
+async function viewTradeReportEvidence(id){if(!tradeIsModerator())return alert('Moderator access required.');const {data,error}=await tradeDb.from('report_chat_messages').select('sender_id,message,sent_at').eq('report_id',id).order('sent_at',{ascending:true}).limit(200);if(error){alert('Could not load report conversation: '+error.message);return;}const body=data?.length?'<div class=\"trade-chat-log\">'+data.map(m=>'<div class=\"trade-chat-msg\">'+tradeEsc(m.message)+'<small>'+tradeEsc(m.sender_id||'Unknown user')+' · '+tradeEsc(tradeTime(m.sent_at))+'</small></div>').join('')+'</div>':'<p class=\"trade-muted\">No chat messages were attached to this report.</p>';tradeShowModal('Report conversation evidence',body);}
+async function resolveTradeReport(id){if(!tradeIsModerator())return alert('Moderator access required.');const {error}=await tradeDb.from('reports').update({status:'resolved'}).eq('id',id);if(error){alert('Could not resolve report: '+error.message);return;}await tradeDb.from('moderation_actions').insert({moderator_id:tradeSession.user.id,report_id:id,action:'resolve',notes:'Report marked resolved.'});loadTradeReports();}
+async function banTradeReportedUser(reportId,targetId){if(!tradeIsModerator())return alert('Moderator access required.');if(!targetId)return alert('This report has no target user.');const reason=prompt('Ban reason:');if(!reason)return;const {error}=await tradeDb.from('bans').insert({user_id:targetId,moderator_id:tradeSession.user.id,reason:reason.trim(),expires_at:null});if(error){alert('Ban failed: '+error.message);return;}const action=await tradeDb.from('moderation_actions').insert({moderator_id:tradeSession.user.id,target_user_id:targetId,report_id:reportId,action:'ban',notes:reason.trim()});if(action.error)console.warn('Ban created; audit record failed:',action.error.message);alert('Ban record created. Ensure your server-side access policies enforce bans.');await loadTradeReports();}
+async function initTradeAuth(){if(!tradeDb?.auth){tradeSetStatus('Supabase config is missing.');return;}const {data}=await tradeDb.auth.getSession();tradeSession=data.session;if(tradeSession){await tradeSyncProfile();}if(tradeIsModerator())document.getElementById('tradeModerationTab').hidden=false;tradeDb.auth.onAuthStateChange(async(_event,session)=>{tradeSession=session;if(session){setTimeout(()=>tradeSyncProfile(),0);}else{tradeModerator=false;localStorage.removeItem('fortnitePlazaUser');}if(document.getElementById('trading-plaza')?.classList.contains('active'))loadTradeListings();});}
+document.addEventListener('DOMContentLoaded',()=>{initTradeAuth();});
+
+</script>
 </body>
 </html>
