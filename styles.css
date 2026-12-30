@@ -4,3 +4,32 @@
 @media(max-width:1050px){.main{padding:0 23px}.hero-orbit{right:1%}.sprite-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.sidebar{width:74px;padding:17px 8px}.brand{padding:4px 7px 28px}.brand img{width:42px}.brand span,.side-label,.nav-link:not(.active){font-size:0}.nav-link{justify-content:center;padding:0}.nav-link i{font-size:20px}.nav-link.active{font-size:0}.nav-link.active i{font-size:20px}.nav-link .count-badge{display:none}.side-user{justify-content:center}.side-user>div:last-child,.back-v1{display:none}.main{margin-left:74px;padding:0 16px}.topbar{height:72px}.topbar h1{font-size:19px}.connection-pill{display:none}.mobile-menu{display:block;background:var(--surface2);color:white;border:1px solid var(--line);border-radius:8px;padding:8px}.topbar{gap:9px}.topbar>div:nth-child(2){margin-right:auto}.hero{padding:25px 22px}.hero-orbit{opacity:.35;right:-60px}.hero-copy{max-width:500px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:130px}.trade-grid{grid-template-columns:1fr}.page-intro{align-items:flex-start}.page-intro h2{font-size:20px}.market-toolbar{flex-wrap:wrap}.market-toolbar .searchbox{flex-basis:100%}.award-list{grid-template-columns:1fr}.profile-layout{grid-template-columns:1fr}.sprite-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:460px){.main{padding:0 11px}.hero h2{font-size:31px}.hero p{max-width:90%}.hero-orbit{display:none}.stats-grid{gap:7px}.stat-card{padding:11px}.stat-card span{font-size:8px}.stat-card strong{font-size:20px}.stat-card small{font-size:8px}.award-summary{grid-template-columns:1fr 1fr}.award-progress{grid-column:1/-1}.sprite-grid{grid-template-columns:repeat(2,1fr)}.page-intro{flex-direction:column;align-items:stretch}.page-intro>.btn{align-self:flex-start}.footer{gap:10px;flex-direction:column}.exchange{grid-template-columns:1fr 16px 1fr}}
+
+
+/* V2 collection catalogues */
+.award-card{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .18s,background .18s}
+.award-card.done{border-color:#315f51;background:#101d1a}
+.award-card>img{width:58px;height:58px;object-fit:contain;flex:0 0 58px;border-radius:9px;background:#ffffff08}
+.award-card-copy{display:grid;gap:5px;flex:1;min-width:0}
+.award-card-copy b{font-size:11px;overflow-wrap:anywhere}
+.award-card-copy small{font-size:9px;color:var(--muted)}
+.award-card input{width:18px;height:18px;accent-color:var(--green)}
+.sprite-collection-stats{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.sprite-collection-stats span{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--muted);font-size:10px}
+.sprite-collection-stats b{color:var(--text);margin-left:5px}
+.sprite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sprite-item{text-align:left;padding:12px}
+.sprite-item-head{display:flex;align-items:center;gap:10px}
+.sprite-item-head>img{width:52px;height:52px;object-fit:contain;flex:0 0 52px}
+.sprite-item-head b{font-size:12px}
+.sprite-item-head small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.sprite-description{font-size:10px;line-height:1.5;color:var(--muted);margin:9px 0}
+.sprite-variants{display:grid;gap:6px;margin-top:10px}
+.sprite-variant{display:flex;align-items:center;gap:8px;padding:7px;background:#0d0c15;border:1px solid #2a263c;border-radius:8px;min-width:0}
+.sprite-variant>img{width:35px;height:35px;object-fit:contain;flex:0 0 35px}
+.sprite-variant-info{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:1}
+.sprite-variant-info>b{font-size:10px;overflow-wrap:anywhere}
+.sprite-variant-info select{max-width:125px;min-width:0;height:32px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);color:var(--text);font-size:9px}
+.sprite-variant-info select:disabled{opacity:.55}
+@media(max-width:760px){.sprite-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.award-card>img{width:48px;height:48px;flex-basis:48px}.sprite-variant-info{align-items:flex-start;flex-direction:column}.sprite-variant-info select{max-width:none;width:100%}}
